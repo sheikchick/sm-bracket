@@ -1,4 +1,6 @@
-let stateArray = "[3]"
+const logging = require("./logging.js");
+
+const STATEARRAY = "[3]"
 
 exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) => {
 	fetch('https://api.start.gg/gql/alpha', {
@@ -14,9 +16,22 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 						id
 						name
 						endAt
+						images {
+							type
+							url
+						}
 						events{
 							id
 							name
+							numEntrants
+							rulesetId
+							type
+							teamRosterSize {
+								maxPlayers
+							}
+							videogame {
+								name
+							}
 						}
 					}
 				}
@@ -29,7 +44,11 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 		.then((res) => res.json())
 		.then((result) => {
 			resolve(result.data.tournament)
-		});
+		})
+		.catch((e) => {
+			console.error(e)
+			reject()
+		})
 });
 
 exports.getEventData = (eventID) => new Promise((resolve, reject) => {
@@ -43,6 +62,7 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 			query: `
 				query EventMatches($eventID: ID!){
 					event(id: $eventID){
+						name
 						entrants{
 							pageInfo {
 								total
@@ -54,8 +74,11 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 								totalPages
 							}
 						}
-						teamRosterSize {
-							maxPlayers
+						numEntrants
+						tournament {
+							name
+							slug
+							endAt
 						}
 						updatedAt
 					}
@@ -68,6 +91,7 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 	})
 		.then((res) => res.json())
 		.then((result) => {
+			logging.output(JSON.stringify(result))
 			resolve(result.data.event)
 		});
 });
@@ -89,7 +113,7 @@ exports.getEventSetsPage = (eventID, page) => new Promise((resolve, reject) => {
 							sortType: MAGIC
 							filters: {
 								hideEmpty: ${true}
-								state: ${stateArray}
+								state: ${STATEARRAY}
 							}
 						) {
 							nodes {
@@ -124,14 +148,19 @@ exports.getEventSetsPage = (eventID, page) => new Promise((resolve, reject) => {
 			variables: {
 				eventID: eventID,
 				page: page,
-				perPage: 10
+				perPage: config.pageSize
 			},
 		}),
 	})
 		.then((res) => res.json())
 		.then((result) => {
+			logging.output(JSON.stringify(result))
 			resolve(result)
-		});
+		})
+		.catch((e) => {
+			logging.output(e)
+			reject()
+		})
 });
 
 exports.getSet = (setID) => new Promise((resolve, reject) => {
@@ -177,6 +206,7 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 	})
 		.then((res) => res.json())
 		.then((result) => {
+			logging.output(JSON.stringify(result))
 			resolve(result)
 		});
 });
@@ -195,6 +225,7 @@ exports.getEventAttendeePage = (eventID, page) => new Promise((resolve, reject) 
 						entrants(query:{page: $page, perPage: $perPage}) {
 							nodes {
 								name
+								isDisqualified
 								participants{
 									gamerTag
 									user {
@@ -212,12 +243,13 @@ exports.getEventAttendeePage = (eventID, page) => new Promise((resolve, reject) 
 			variables: {
 				eventID: eventID,
 				page: page,
-				perPage: 10
+				perPage: config.pageSize
 			},
 		}),
 	})
 		.then((res) => res.json())
 		.then((result) => {
+			logging.output(JSON.stringify(result))
 			resolve(result)
 		});
 });

@@ -1,7 +1,8 @@
 const sqlite3 = require('sqlite3').verbose();
-const logging = require("./logging.js");
 const fs = require("fs");
 const path = require('path');
+
+const logging = require("./logging.js");
 
 var dbName;
 var db;
@@ -89,7 +90,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
     ADD VALUES
 */
 
-exports.addTournament = (tournament) => {
+exports.addTournament = (tournament) => new Promise((resolve, reject) => {
     db.run(
         `INSERT INTO Tournament(Slug, Name, Date, Attendees) VALUES (?,?,?,?)`,
         [
@@ -99,11 +100,16 @@ exports.addTournament = (tournament) => {
             tournament.attendees
         ],
         (err) => {
+            if (!err) {
+                resolve()
+            } else {
+                resolve(err)
+            }
         }
     )
-}
+})
 
-exports.addPlayer = (player) => {
+exports.addPlayer = (player) => new Promise((resolve, reject) => {
     db.run(
         `INSERT INTO Player(Slug, Name, Country, Character, Ignore) VALUES (?,?,?,?,?)`,
         [
@@ -116,10 +122,14 @@ exports.addPlayer = (player) => {
         (err) => {
             if (!err) {
                 addNameAlias(player);
+                resolve()
+            } else {
+                resolve(err)
             }
         }
     )
-}
+})
+
 exports.updatePlayer = (player) => new Promise((resolve, reject) => {
     db.all(`SELECT * FROM Player WHERE Slug = ?`,
         player.slug,
@@ -146,10 +156,10 @@ exports.updatePlayer = (player) => new Promise((resolve, reject) => {
                     updatedPlayer.character,
                     updatedPlayer.ignore
                 ], (err) => {
-                    if (err) {
-                        reject()
-                    } else {
+                    if (!err) {
                         resolve()
+                    } else {
+                        resolve(err)
                     }
                 }
             )
@@ -197,15 +207,12 @@ exports.addMatch = (match, progressBar) => new Promise((resolve, reject) => {
         ],
         (err) => {
             if (!err) {
-                progressBar && progressBar.increment()
+                resolve()
             } else {
-                switch (err.errno) {
-                    case 19:
-                        progressBar && progressBar.increment()
-                        break;
-                    default:
-                        console.error(err)
+                if(err.errno !== 19) {
+                    console.error(err)
                 }
+                resolve(err)
             }
         }
     )
@@ -221,18 +228,12 @@ exports.addPlacing = (placing, progressBar) => new Promise((resolve, reject) => 
         ],
         (err) => {
             if (!err) {
-                progressBar && progressBar.increment()
                 resolve()
             } else {
-                switch (err.errno) {
-                    case 19:
-                        progressBar && progressBar.increment()
-                        resolve()
-                        break;
-                    default:
-                        console.error(err)
-                        resolve()
+                if(err.errno !== 19) {
+                    console.error(err)
                 }
+                resolve(err)
             }
         }
     )
@@ -278,6 +279,17 @@ exports.deleteTournament = (tournamentSlug) => new Promise((resolve, reject) => 
     GET VALUES
 */
 
+exports.getAllPlayers = (slug) => new Promise((resolve, reject) => {
+    db.all(`SELECT * FROM Player`,
+        (err, res) => {
+            if (err) {
+                reject(err)
+            } else {
+                resolve(res);
+            }
+        });
+});
+
 exports.getPlayer = (slug) => new Promise((resolve, reject) => {
     db.all(`SELECT * FROM Player WHERE Slug = ?`,
         slug,
@@ -313,6 +325,22 @@ exports.getPlacingsByPlayer = (slug) => new Promise((resolve, reject) => {
             }
         });
 });
+
+exports.getPlayerAttendedTournaments = (playerSlug, tournaments) => new Promise((resolve, reject) => {
+    db.all(`SELECT * FROM TournamentPlacing WHERE TournamentSlug in ${formatArray(tournaments)} AND PlayerSlug = ?`,
+        [...tournaments, playerSlug],
+        (err, res) => {
+            if (err) {
+                reject(err)
+            } else {
+                resolve(res);
+            }
+        });
+});
+
+function formatArray(array) {
+    return `(?${",?".repeat(array.length - 1)})`
+}
 
 exports.getPlayerNameAliases = (slug) => new Promise((resolve, reject) => {
     db.all(`SELECT * FROM NameAlias WHERE PlayerSlug = ?`,
@@ -362,6 +390,31 @@ exports.getMatchesByTournament = (slug) => new Promise((resolve, reject) => {
         });
 });
 
+exports.getMatchesByTournamentJoined = (slug) => new Promise((resolve, reject) => {
+    db.all(`SELECT Match.MatchID AS ID,
+            Match.TournamentSlug AS TournamentSlug,
+            Match.Phase AS Phase,
+            Match.Round AS Round,
+            Match.P1Slug AS P1Slug,
+            P1.Name AS P1Name,
+            Match.P2Slug AS P2Slug,
+            P2.Name AS P2Name,
+            Match.Winner AS Winner,
+            Match.Ignore AS Ignore
+            FROM Match
+            LEFT JOIN Player AS P1 ON Match.P1Slug = P1.Slug
+            LEFT JOIN Player AS P2 ON Match.P2Slug = P2.Slug
+            WHERE Match.TournamentSlug = ?`,
+        slug,
+        (err, res) => {
+            if (err) {
+                reject(err)
+            } else {
+                resolve(res);
+            }
+        });
+});
+
 exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
     db.all(`SELECT * FROM TournamentPlacing WHERE TournamentSlug = ?`,
         slug,
@@ -369,7 +422,6 @@ exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
             if (err) {
                 reject(err)
             } else {
-                console.log(res)
                 resolve(res);
             }
         });
@@ -400,7 +452,7 @@ exports.exportH2H = (filename) => new Promise((resolve, reject) => {
             csvContent += "\r\n"
         }
         const date = new Date().toISOString().split('T')[0].replaceAll("-", "")
-        
+
         fs.writeFile(path.join(this.CSVDIRECTORY, `${date}-${filename}.csv`), csvContent, err => {
             if (err) {
                 console.error(err)
@@ -413,25 +465,46 @@ exports.exportH2H = (filename) => new Promise((resolve, reject) => {
 })
 
 const getScore = (player, opponent) => new Promise((resolve, reject) => {
+    if (player.Slug === opponent.Slug) {
+        resolve("-")
+    }
     let p1Score = 0
     let p2Score = 0
     db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ?`, [player.Slug, opponent.Slug], (err, p1Matches) => {
         for (let match of p1Matches) {
-            if (match.Winner === 1) {
-                p1Score++
-            } else if (match.Winner === 2) {
-                p2Score++
+            if (!match.Ignore) {
+                if (match.Winner === 1) {
+                    p1Score++
+                } else if (match.Winner === 2) {
+                    p2Score++
+                }
             }
         }
         db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ?`, [opponent.Slug, player.Slug], (err, matches) => {
             for (let match of matches) {
-                if (match.Winner === 1) {
-                    p2Score++
-                } else if (match.Winner === 2) {
-                    p1Score++
+                if (!match.Ignore) {
+                    if (match.Winner === 1) {
+                        p2Score++
+                    } else if (match.Winner === 2) {
+                        p1Score++
+                    }
                 }
             }
-            resolve(`${p1Score}--${p2Score}`)
+            resolve(`${p1Score} - ${p2Score}`)
         })
     })
 })
+
+/*
+    SPECIFICS
+*/
+exports.attendedAtLeastOnce = async (events) => {
+    for (let event of events) {
+        let placing = await this.getPlacingsByTournament(event)
+        console.log(placing)
+        if (placing.length > 0) {
+            return (true)
+        }
+    }
+    return (false)
+}

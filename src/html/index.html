@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>sm-bracket</title>
+    <link rel="stylesheet" href="static/css/index.css">
+    <script src="static/js/jquery-3.4.1.min.js"></script>
+    <script src="static/js/index.js" defer></script>
+</head>
+
+<body>
+    <div id="interface">
+        <div class="left-interface">
+            <button class="tab-selector" id="show-tournaments">Tournaments</button>
+            <button class="tab-selector" id="show-players">Players</button>
+            <button class="tab-selector" id="show-sets">Sets</button>
+            <div class="table scroll">
+                <table class="main-table" id="tournaments">
+                    <tr class="header">
+                        <th>Tournament</th>
+                        <th style="width: 6em">Date</th>
+                        <th style="width: 6em"></th>
+                    </tr>
+                </table>
+                <table class="main-table" id="players">
+                    <tr class="header">
+                        <th style="width: 40%">Name</th>
+                        <th style="width: 7%">Slug</th>
+                        <th style="width: 19%">Character</th>
+                        <th style="width: 19%">Country</th>
+                        <th style="width: 5%">Ignore</th>
+                    </tr>
+                </table>
+                <table class="main-table" id="sets">
+                    <tr class="header">
+                        <th colspan="6" id="tournament-sets-name"></th>
+                    </tr>
+                    <tr class="header">
+                        <th>Phase</th>
+                        <th>Round</th>
+                        <th>P1</th>
+                        <th>P2</th>
+                        <th>Winner</th>
+                        <th style="width: 2em">Ignore</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="right-interface">
+            <button class="util" id="add-tournament">Add tournament</button>
+            <button class="util" id="remove-tournament">Remove tournament</button>
+            <hr class="solid">
+            <button class="util" id="export-h2h">Export H2H</button>
+            <button class="util" id="exit">Exit</button>
+        </div>
+    </div>
+    <div id="fullscreen-wrapper">
+        <div id="add-tournament-form" class="add-tournament">
+            <div id="slug-wrapper" class="wrapper">
+                <input type="text" id="tournament-slug" placeholder="Enter start.gg URL / slug">
+                <button id="load-startgg-tournament" class="util">Load</button>
+            </div>
+            <span id="slug-warning">ERROR: Error parsing start.gg URL / slug</span>
+            <div id="tournament-wrapper">
+                <image id="tournament-image"></image>
+                <span id="tournament-name"></span>
+                <span id="tournament-date"></span>
+            </div>
+            <table class="events-table" id="events">
+                <tr class="header">
+                    <th style="width: 40%">Name</th>
+                    <th style="width: 30%">Game</th>
+                    <th style="width: 15%">Entrants</th>
+                    <th style="width: 15%"></th>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>

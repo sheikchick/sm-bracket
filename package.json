@@ -4,20 +4,8 @@
   "description": "Braacket clone for use within UK Melee",
   "main": "src/start.js",
   "bin": "src/start.js",
-  "pkg": {
-    "scripts": [
-      "src/*.js"
-    ],
-    "assets": [
-      "./src/**/*"
-    ],
-    "targets": [
-      "node20-win-x64"
-    ],
-    "outputPath": "dist"
-  },
   "scripts": {
-    "start": "node src/start.js"
+    "start": "electron src/start.js"
   },
   "repository": {
     "type": "git",
@@ -31,6 +19,7 @@
   "homepage": "https://github.com/sheikchick/sm_bracket#readme",
   "dependencies": {
     "cli-progress": "^3.12.0",
+    "electron": "^39.2.7",
     "sqlite3": "^5.1.7"
   }
 }
