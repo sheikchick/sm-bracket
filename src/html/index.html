@@ -6,7 +6,10 @@
     <title>sm-bracket</title>
     <link rel="stylesheet" href="static/css/index.css">
     <script src="static/js/jquery-3.4.1.min.js"></script>
+    <script src="static/js/fontawesome.min.js"></script>
+    <script src="static/js/solid.min.js"></script>
     <script src="static/js/index.js" defer></script>
+    <script src="static/js/tasks.js" defer></script>
 </head>
 
 <body>
@@ -21,6 +24,7 @@
                         <th>Tournament</th>
                         <th style="width: 6em">Date</th>
                         <th style="width: 6em"></th>
+                        <th style="width: 4em"></th>
                     </tr>
                 </table>
                 <table class="main-table" id="players">
@@ -49,10 +53,12 @@
         </div>
         <div class="right-interface">
             <button class="util" id="add-tournament">Add tournament</button>
-            <button class="util" id="remove-tournament">Remove tournament</button>
-            <hr class="solid">
             <button class="util" id="export-h2h">Export H2H</button>
+            <hr class="solid">
+            <button class="util" id="settings">Settings</button>
             <button class="util" id="exit">Exit</button>
+            <div id="in-progress-tasks">
+            </div>
         </div>
     </div>
     <div id="fullscreen-wrapper">
@@ -75,6 +81,29 @@
                     <th style="width: 15%"></th>
                 </tr>
             </table>
+        </div>
+        <div id="delete-tournament-form" class="delete-tournament">
+            <span id="delete-warning">Are you sure you want to delete <span id="delete-tournament-name"></span></span>
+            <div class="delete-wrapper">
+                <button class="delete-tournament no">Keep</button>
+                <button class="delete-tournament yes">Delete</button>
+            </div>
+        </div>
+        <div id="export-h2h-form" class="export-h2h">
+            <div class="export-date-wrapper">
+                <div class="date-wrapper">
+                    <span>Start date</span>
+                    <input type="date" id="date-start" class="export-h2h-date" data-theme="dark" />
+                </div>
+                <div class="date-wrapper">
+                    <span>End date</span>
+                    <input type="date" id="date-end" class="export-h2h-date" />
+                </div>
+            </div>
+            <button id="export-h2h-button">Export H2H data</button>
+        </div>
+        <div id="config-form" class="config">
+            
         </div>
     </div>
 </body>

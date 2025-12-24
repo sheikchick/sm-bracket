@@ -16,7 +16,119 @@ $(document).ready(function () {
         $('.tab-selector').removeClass('selected');
         $(this).addClass('selected');
     })
+    $("body").on("click", "button.load-tournament", function () {
+        let slug = $(this).attr("tournament-slug")
+        let name = $(this).attr("tournament-name")
+        populateSets(slug, name)
+    });
+    //DELETE TOURNAMENT
+    $("body").on("click", "td>button.delete-tournament", function () {
+        let slug = $(this).attr("tournament-slug")
+        let name = $(this).attr("tournament-name")
+        $("#fullscreen-wrapper").css("display", "flex")
+        $("#delete-tournament-form").css("display", "flex")
+        $("#interface").css("opacity", "0.25")
+        $("#delete-tournament-name").text(name)
+        $(".delete-wrapper>.yes").attr({ slug: slug, name: name })
+    });
+    $(".delete-wrapper>.yes").on("click", function () {
+        let slug = $(this).attr("slug")
+        let name = $(this).attr("name")
+        $("#in-progress-tasks").append(createDeleteTournamentTask(slug, name))
+        window.electron.deleteTournament(slug)
+            .then((resp) => {
+                if (resp.error) {
+                    errorDeleteTournamentTask(slug)
+                } else {
+                    completeDeleteTournamentTask(slug)
+                }
+            }).catch((e) => {
+                console.error("Error in deleteTournament")
+                console.error(e)
+                errorDeleteTournamentTask(slug)
+            })
+    });
+    $(".delete-wrapper>.no").on("click", function () {
+        $("#fullscreen-wrapper").hide()
+        $("#interface").css("opacity", "1")
+
+        $("#fullscreen-wrapper>div").hide()
+    });
     /* RIGHT SIDE */
+    $("body").on("click", "div.in-progress-task", function (el) {
+        console.log($(this).attr("completed"))
+        $(this).attr("completed") && $(this).remove()
+    })
+
+    $("#settings").click(function () {
+        window.electron.getConfig()
+            .then((resp) => {
+                $("#fullscreen-wrapper").css("display", "flex")
+                $("#config-form").css("display", "flex")
+                $("#interface").css("opacity", "0.25")
+                $("#config-form").empty()
+                for (let [key, value] of Object.entries(resp)) {
+                    var elem = configElement(key, value)
+                    $("#config-form").append(elem)
+                }
+                $("#config-form").append(`<button id="update-config-button">Update Config</button>`)
+                $("#update-config-button").click(function () {
+                    var currDate = Date.now()
+                    var config = getSettingsObject("#config-form")
+                    $("#fullscreen-wrapper").hide()
+                    $("#interface").css("opacity", "1")
+                    $("#fullscreen-wrapper>div").hide()
+                    $("#in-progress-tasks").append(createUpdateConfigTask(currDate))
+                    window.electron.updateConfig(config)
+                        .then((resp) => {
+                            if (resp.error) {
+                                errorUpdateConfigTask(currDate)
+                            } else {
+                                completeUpdateConfigTask(currDate)
+                                refreshTab()
+                            }
+                        })
+                        .catch((e) => {
+                            console.error("Error in updateConfig")
+                            console.error(e)
+                            errorUpdateConfigTask(currDate)
+                        })
+                })
+            })
+            .catch((e) => {
+                console.error("Error in getConfig")
+                console.error(e)
+            })
+    })
+    $("#export-h2h").click(function () {
+        $("#fullscreen-wrapper").css("display", "flex")
+        $("#export-h2h-form").css("display", "flex")
+        $("#interface").css("opacity", "0.25")
+        $(".export-h2h-date").val("")
+        $("#export-h2h-button").click(function () {
+            var currDate = Date.now()
+            var startDate = new Date($("#date-start").val()).getTime() || null
+            var endDate = new Date($("#date-end").val()).getTime() || null
+            var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
+            $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
+            $("#fullscreen-wrapper").hide()
+            $("#interface").css("opacity", "1")
+            $("#fullscreen-wrapper>div").hide()
+            window.electron.exportH2H(startDate, endDate)
+                .then((resp) => {
+                    if (resp.error) {
+                        errorExportH2HTask(currDate)
+                    } else {
+                        completeExportH2HTask(currDate)
+                    }
+                })
+                .catch((e) => {
+                    console.error("Error in exportH2H")
+                    console.error(e)
+                    errorExportH2HTask(currDate)
+                })
+        })
+    })
     $("#add-tournament").click(function () {
         $("#fullscreen-wrapper").css("display", "flex")
         $("#add-tournament-form").css("display", "flex")
@@ -26,13 +138,6 @@ $(document).ready(function () {
         $("#tournament-wrapper").hide()
         $("#events").hide()
 
-        $("body").on("click", function (el) {
-            if (!Boolean(el.target.closest("#add-tournament-form")) && !el.target.id.includes("add-tournament")) {
-                $("#fullscreen-wrapper").hide()
-                $("#add-tournament-form").hide()
-                $("#interface").css("opacity", "1")
-            }
-        });
         $("#load-startgg-tournament").on("click", function () {
             window.electron.getTournamentEvents(sanitizeInput($("#tournament-slug").val())).then((tournament) => {
                 if (!tournament.hasOwnProperty("events")) {
@@ -75,9 +180,30 @@ $(document).ready(function () {
                     $(".add-event").on("click", function () {
                         let id = $(this).attr("event-id")
                         if (id) {
-                            window.electron.addTournament(id).then((resp) => {
-                                console.log(resp)
-                            })
+                            $("#fullscreen-wrapper").hide()
+                            $("#interface").css("opacity", "1")
+                            $("#fullscreen-wrapper>div").hide()
+                            $("#in-progress-tasks").append(createAddTournamentTask(id, tournament.name))
+                            var refreshInterval = setInterval(() => {
+                                window.electron.tournamentProgress(id).then((resp) => {
+                                    updateAddTournamentTask(id, resp)
+                                })
+                            }, 500)
+                            window.electron.addTournament(id)
+                                .then((resp) => {
+                                    if (resp.error) {
+                                        errorAddTournamentTask(id)
+                                    } else {
+                                        updateAddTournamentTask(id, resp, true)
+                                    }
+                                    clearInterval(refreshInterval)
+                                })
+                                .catch((e) => {
+                                    console.error("Error in addTournament")
+                                    console.error(e)
+                                    errorAddTournamentTask(id)
+                                    clearInterval(refreshInterval)
+                                })
                         }
                     });
                 } catch (e) {
@@ -87,7 +213,17 @@ $(document).ready(function () {
             })
         });
     })
-
+    /* ALERT EXIT HANDLER */
+    $("body").on("mousedown", function (el) {
+        if (el.target.id.includes("fullscreen-wrapper")) {
+            $("#fullscreen-wrapper").hide()
+            $("#interface").css("opacity", "1")
+            $("#fullscreen-wrapper>div").hide()
+        }
+    });
+    $("#exit").click(function () {
+        window.top.close();
+    })
     $("#show-tournaments").click()
 })
 
@@ -108,6 +244,8 @@ function populateTournaments() {
             var cellDate = row.insertCell(1)
             var cellLoad = row.insertCell(2)
             cellLoad.classList.add("centered")
+            var cellDelete = row.insertCell(3)
+            cellDelete.classList.add("centered")
 
             var loadButton = document.createElement("button")
             loadButton.innerHTML = "Load"
@@ -115,16 +253,17 @@ function populateTournaments() {
             loadButton.setAttribute("tournament-name", tournament.Name)
             loadButton.setAttribute("tournament-slug", tournament.Slug)
 
+            var deleteButton = document.createElement("button")
+            deleteButton.innerHTML = `<i class="fa-solid fa-trash-can"></i>`
+            deleteButton.classList.add("delete-tournament")
+            deleteButton.setAttribute("tournament-name", tournament.Name)
+            deleteButton.setAttribute("tournament-slug", tournament.Slug)
+
             cellName.innerHTML = tournament.Name
             cellDate.innerHTML = new Date(tournament.Date * 1000).toLocaleDateString("en-CA") //god bless Canada using YYYY-MM-DD 
             cellLoad.appendChild(loadButton)
+            cellDelete.appendChild(deleteButton)
         }
-        $(".load-tournament").on("click", function () {
-            let slug = $(this).attr("tournament-slug")
-            let name = $(this).attr("tournament-name")
-
-            populateSets(slug, name)
-        });
         $("#tournaments").show()
     })
 }
@@ -160,6 +299,7 @@ function populatePlayers() {
 }
 
 function populateSets(slug, name) {
+    selectedTab = 3
     if (slug) {
         window.electron.loadTournamentSets(slug).then((sets) => {
             sets.sort((a, b) => {
@@ -203,6 +343,52 @@ function populateSets(slug, name) {
     }
 }
 
+function configElement(item, value) {
+    let itemDiv = $("<div class='item'></div>").attr("id", item)
+    itemDiv.append($("<span class='title item'>" + item + "</span>"))
+    switch (value) {
+        case "true":
+            item = $("<input type='checkbox' class='input checkbox'></input>").prop("checked", value)
+            itemDiv.append(item)
+            break;
+        case "false":
+            item = $("<input type='checkbox' class='input checkbox'></input>")
+            itemDiv.append(item)
+            break;
+        default:
+            itemDiv.append($("<input type='text' class='input'></input>").val(value))
+            break;
+    }
+    return itemDiv
+}
+
+const containsDiv = (element) => {
+    for (let x of element) {
+        if ($(x).is("div")) {
+            return true
+        }
+    }
+    return false;
+}
+
+function getSettingsObject(element) {
+    let json = {}
+    if (!containsDiv($(element).children())) {
+        let el = $(element).children()[1]
+        switch ($(el).attr('type')) {
+            case 'checkbox':
+                return el.checked ? "true" : "false";
+            default:
+                return $(el).val();
+        }
+
+    }
+    $(element).children("div").each((k, v) => {
+        json[$(v).attr("id")] = getSettingsObject(v)
+    })
+    return json;
+}
+
 function refreshTab() {
     switch (selectedTab) {
         case 0:
@@ -210,6 +396,8 @@ function refreshTab() {
             break;
         case 1:
             populatePlayers();
+            break;
+        default:
             break;
     }
 }

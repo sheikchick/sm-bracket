@@ -1,4 +1,4 @@
-const fs = require("fs");
+const fs = require("fs/promises");
 const path = require('path');
 
 exports.log = function (str, tag) {
@@ -25,9 +25,7 @@ exports.debugLog = function (str) {
 }
 
 exports.output = function (str) {
-    fs.appendFile(path.join(process.cwd(), "log.txt"), str+`\r\n`, function (err) {
-        if (err) throw err;
-    });
+    fs.appendFile(path.join(process.cwd(), "log.txt"), `[${currentTime()}] ${str}\r\n`)
 }
 
 exports.debug = function (str) {

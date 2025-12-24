@@ -5,5 +5,10 @@ contextBridge.exposeInMainWorld('electron', {
     getAllPlayers: () => ipcRenderer.invoke("getAllPlayers"),
     getTournamentEvents: (slug) => ipcRenderer.invoke("getTournamentEvents", slug),
     addTournament: (id) => ipcRenderer.invoke("addTournament", id),
-    loadTournamentSets: (slug) => ipcRenderer.invoke("loadTournamentSets", slug)
+    tournamentProgress: (id) => ipcRenderer.invoke("tournamentProgress", id),
+    loadTournamentSets: (slug) => ipcRenderer.invoke("loadTournamentSets", slug),
+    deleteTournament: (slug) => ipcRenderer.invoke("deleteTournament", slug),
+    exportH2H: (filePath, startDate, endDate) => ipcRenderer.invoke("exportH2H", filePath, startDate, endDate),
+    getConfig: () => ipcRenderer.invoke("getConfig"),
+    updateConfig: (data) => ipcRenderer.invoke("updateConfig", data)
 })

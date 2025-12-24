@@ -3,8 +3,14 @@
 	--bg-color-2: #1f1f1f;
 	--bg-color-3: #242424;
 	--bg-color-4: #323232;
-	--button-color:	#1f1f2f;
+	--bg-color-5: #424242;
+	--button-color: #1f1f2f;
 	--button-color-hover: #242434;
+	--button-red-color: #2f1f1f;
+	--button-red-color-hover: #342424;
+	--task-complete: #193219;
+	--task-error: #321919;
+	--accent: #351b1b;
 }
 
 @font-face {
@@ -82,21 +88,36 @@
 	font-style: normal;
 }
 
+:not(input):not(textarea),
+:not(input):not(textarea)::after,
+:not(input):not(textarea)::before {
+	-webkit-user-select: none;
+	user-select: none;
+	cursor: default;
+}
+
+input,
+button,
+textarea,
+:focus {
+	outline: none;
+}
+
 /* GENERAL */
 
 html {
 	background-color: var(--bg-color-1);
 	font-family: 'Gilroy', sans-serif;
 	font-weight: 400;
+	color: white;
 }
-
-body {}
 
 #interface {
 	display: flex;
 	flex-direction: row;
 	max-height: 97vh;
 	overflow: hidden;
+	gap: 5px;
 }
 
 .scroll::-webkit-scrollbar {
@@ -217,19 +238,157 @@ td {
 	display: none;
 }
 
+.delete-tournament {
+	background-color: var(--button-red-color);
+}
+
+.delete-tournament:hover {
+	background-color: var(--button-red-color-hover);
+}
+
 /* RIGHT SIDE */
 
 .right-interface {
 	width: 20%;
 	display: flex;
 	flex-direction: column;
-	padding: 0px 5px;
 	margin-top: 5vh;
 	gap: 5px;
 }
 
 .right-interface>hr {
 	width: 100%;
+}
+
+/* TASKS */
+
+#in-progress-tasks {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	height: 100%;
+	background-color: var(--bg-color-1);
+	border-radius: 5px;
+	padding: 5px;
+	gap: 5px;
+}
+
+.in-progress-task {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: calc(100% - 16px);
+	background-color: var(--bg-color-2);
+	border-radius: 5px;
+	padding: 8px;
+	-webkit-box-shadow: inset 0px 25px 0px var(--bg-color-4);
+}
+
+.in-progress-task.completed {
+	-webkit-box-shadow: inset 0px 25px 0px var(--task-complete);
+}
+
+.in-progress-task.error {
+	-webkit-box-shadow: inset 0px 25px 0px var(--task-error);
+}
+
+.task-name {
+	text-align: right;
+	font-size: 12px;
+	font-style: italic;
+}
+
+.in-progress-tournament-name {
+	text-align: center;
+}
+
+.progress-bar-background {
+	width: 100%;
+	background-color: var(--bg-color-4);
+}
+
+.progress-bar {
+	width: 0%;
+	height: 18px;
+}
+
+.progress-bar-label {
+	position: absolute;
+	width: 220px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	color: white;
+	white-space: nowrap;
+	font-size: 14px;
+}
+
+.progress-bar-label>span {
+	padding: 0 5px;
+}
+
+.progress-bar-label>.tag {
+	text-align: left;
+}
+
+.progress-bar-label>.count {
+	text-align: center;
+}
+
+.progress-bar-label>.percent {
+	text-align: right;
+}
+
+.attendees.progress-bar {
+	background-color: #aa0404;
+}
+
+.sets.progress-bar {
+	background-color: #04AA6D;
+}
+
+/* CONFIG / SETTINGS */
+#config-form {
+	display: none;
+	flex-direction: column;
+	background-color: var(--bg-color-3);
+	gap: 1em;
+	color: white;
+	border-radius: 10px;
+	padding: 10px;
+}
+#config-form>.item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+}
+#config-form>.item>input[type="checkbox"] {
+	width: 20%;
+}
+
+/* EXPORT H2H */
+#export-h2h-form {
+	display: none;
+	flex-direction: column;
+	background-color: var(--bg-color-3);
+	gap: 1em;
+	color: white;
+	border-radius: 10px;
+	padding: 10px;
+}
+
+.export-date-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}
+
+.date-wrapper {
+	display: flex;
+	flex-direction: row;
+	gap: 1em;
+	align-items: center;
+	justify-content: flex-end;
 }
 
 /* ADD TOURNAMENT */
@@ -289,4 +448,49 @@ td {
 #tournament-date {
 	font-size: 20px;
 	font-style: italic;
+}
+
+/* DELETE TOURNAMENT */
+#delete-tournament-form {
+	display: none;
+	flex-direction: column;
+	background-color: var(--bg-color-3);
+	gap: 1em;
+	color: white;
+	border-radius: 10px;
+	padding: 10px;
+	font-size: 20px;
+}
+
+#delete-tournament-name {
+	color: rgb(245, 98, 98);
+}
+
+.delete-wrapper {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+}
+
+.delete-wrapper>button {
+	height: 40px;
+	width: 140px;
+}
+
+button.delete-tournament.yes {
+	background-color: var(--bg-color-4);
+}
+
+button.delete-tournament.yes:hover {
+	background-color: var(--bg-color-5);
+}
+
+button.delete-tournament.no {
+	background-color: var(--button-color);
+}
+
+button.delete-tournament.no:hover {
+	background-color: var(--button-color-hover);
 }

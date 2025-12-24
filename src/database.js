@@ -22,7 +22,7 @@ exports.debug = () => {
 }
 
 exports.initDB = (name) => new Promise((resolve, reject) => {
-    dbName = dbName
+    dbName = name
     db = new sqlite3.Database(path.join(this.DBDIRECTORY, `${name}.db`));
 
     db.serialize(() => {
@@ -55,6 +55,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
             P1Slug CHAR(8),
             P2Slug CHAR(8),
             Winner INTEGER,
+            Date INTEGER,
             Ignore BOOLEAN,
             FOREIGN KEY (TournamentSlug) REFERENCES Tournament(Slug),
             FOREIGN KEY (P1Slug) REFERENCES Player(Slug),
@@ -79,7 +80,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
             if (e) {
                 reject(e)
             } else {
-                console.log(`${name}.db initialized`)
+                logging.log(`${name}.db initialized`)
                 resolve();
             }
         })
@@ -192,7 +193,7 @@ exports.getSlugAlias = (slug) => {
 
 //TODO: setSlugAlias
 
-exports.addMatch = (match, progressBar) => new Promise((resolve, reject) => {
+exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
     db.run(
         `INSERT INTO Match(MatchID, TournamentSlug, Phase, Round, P1Slug, P2Slug, Winner, Ignore) VALUES (?,?,?,?,?,?,?,?)`,
         [
@@ -206,10 +207,11 @@ exports.addMatch = (match, progressBar) => new Promise((resolve, reject) => {
             match.ignore || false
         ],
         (err) => {
+            callback()
             if (!err) {
                 resolve()
             } else {
-                if(err.errno !== 19) {
+                if (err.errno !== 19) {
                     console.error(err)
                 }
                 resolve(err)
@@ -218,7 +220,7 @@ exports.addMatch = (match, progressBar) => new Promise((resolve, reject) => {
     )
 })
 
-exports.addPlacing = (placing, progressBar) => new Promise((resolve, reject) => {
+exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
     db.run(
         `REPLACE INTO TournamentPlacing(PlayerSlug, TournamentSlug, Placement) VALUES (?,?,?)`,
         [
@@ -228,11 +230,13 @@ exports.addPlacing = (placing, progressBar) => new Promise((resolve, reject) => 
         ],
         (err) => {
             if (!err) {
+                callback()
                 resolve()
             } else {
-                if(err.errno !== 19) {
+                if (err.errno !== 19) {
                     console.error(err)
                 }
+                callback()
                 resolve(err)
             }
         }
@@ -430,7 +434,7 @@ exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
 /*
     COMPLEX QUERIES
 */
-exports.exportH2H = (filename) => new Promise((resolve, reject) => {
+exports.exportH2H = (dateStart, dateEnd) => new Promise((resolve, reject) => {
     let csvContent = "data:text/csv;charset=utf-8,";
     db.all(`SELECT * FROM Player `, async (err, players) => {
         //Identifier rows
@@ -446,52 +450,47 @@ exports.exportH2H = (filename) => new Promise((resolve, reject) => {
         for (let player of players) {
             csvContent += `${player.Slug},${player.Name}`
             for (let opponent of players) {
-                let score = await getScore(player, opponent)
+                let score = await getScore(player, opponent, dateStart, dateEnd)
                 csvContent += `,${score}`
             }
             csvContent += "\r\n"
         }
-        const date = new Date().toISOString().split('T')[0].replaceAll("-", "")
+        const date = new Date().toISOString().split('.')[0].replaceAll(":","-")
 
-        fs.writeFile(path.join(this.CSVDIRECTORY, `${date}-${filename}.csv`), csvContent, err => {
+        fs.writeFile(path.join(this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent, err => {
             if (err) {
                 console.error(err)
             } else {
-                console.log("\nFinished output!")
-                resolve()
+                logging.log("Finished H2H output!")
+                resolve(`${date}-${global.config.database}.csv`)
             }
         })
     })
 })
 
-const getScore = (player, opponent) => new Promise((resolve, reject) => {
+const getScore = (player, opponent, dateStart = 0, dateEnd = Number.MAX_SAFE_INTEGER) => new Promise((resolve, reject) => {
     if (player.Slug === opponent.Slug) {
         resolve("-")
     }
     let p1Score = 0
     let p2Score = 0
-    db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ?`, [player.Slug, opponent.Slug], (err, p1Matches) => {
-        for (let match of p1Matches) {
+    db.all(`SELECT * FROM Match WHERE (P1Slug = ? AND P2Slug = ?) OR (P1Slug = ? AND P2Slug = ?) AND Date >= ? AND Date <= ?`, [player.Slug, opponent.Slug, opponent.Slug, player.Slug, dateStart, dateEnd], (err, matches) => {
+        for (let match of matches) {
             if (!match.Ignore) {
                 if (match.Winner === 1) {
-                    p1Score++
+                    if (match.P1Slug == player.Slug)
+                        p1Score++
+                    else
+                        p2Score++
                 } else if (match.Winner === 2) {
-                    p2Score++
+                    if (match.P2Slug == player.Slug)
+                        p1Score++
+                    else
+                        p2Score++
                 }
             }
         }
-        db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ?`, [opponent.Slug, player.Slug], (err, matches) => {
-            for (let match of matches) {
-                if (!match.Ignore) {
-                    if (match.Winner === 1) {
-                        p2Score++
-                    } else if (match.Winner === 2) {
-                        p1Score++
-                    }
-                }
-            }
-            resolve(`${p1Score} - ${p2Score}`)
-        })
+        resolve(`${p1Score} - ${p2Score}`)
     })
 })
 
@@ -501,7 +500,6 @@ const getScore = (player, opponent) => new Promise((resolve, reject) => {
 exports.attendedAtLeastOnce = async (events) => {
     for (let event of events) {
         let placing = await this.getPlacingsByTournament(event)
-        console.log(placing)
         if (placing.length > 0) {
             return (true)
         }

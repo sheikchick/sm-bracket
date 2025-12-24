@@ -1,12 +1,23 @@
+var Bottleneck = require("bottleneck/es5");
+
 const logging = require("./logging.js");
 
 const STATEARRAY = "[3]"
 
+global.sggFetchTimestamp = 0
+
+const startggLimiter = new Bottleneck({
+	reservoir: 79, /* start.gg has a cap of 80 requests/min, 1 below for safety */
+	reservoirRefreshAmount: 79,
+	reservoirRefreshAmount: 60 * 1000,
+	maxConcurrent: 10 /* needed for consistency */
+})
+
 exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) => {
-	fetch('https://api.start.gg/gql/alpha', {
+	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
-			'Authorization': 'Bearer ' + config.startggApiKey,
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
@@ -40,9 +51,10 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 				name: tournamentSlug
 			},
 		}),
-	})
+	}))
 		.then((res) => res.json())
 		.then((result) => {
+			logging.output(`getTournamentEvents(${tournamentSlug})`)
 			resolve(result.data.tournament)
 		})
 		.catch((e) => {
@@ -52,10 +64,10 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 });
 
 exports.getEventData = (eventID) => new Promise((resolve, reject) => {
-	fetch('https://api.start.gg/gql/alpha', {
+	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
-			'Authorization': 'Bearer ' + config.startggApiKey,
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
@@ -88,19 +100,19 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 				eventID: eventID
 			},
 		}),
-	})
+	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(JSON.stringify(result))
+			logging.output(`getEventData(${eventID})`)
 			resolve(result.data.event)
 		});
 });
 
-exports.getEventSetsPage = (eventID, page) => new Promise((resolve, reject) => {
-	fetch('https://api.start.gg/gql/alpha', {
+exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve, reject) => {
+	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
-			'Authorization': 'Bearer ' + config.startggApiKey,
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
@@ -148,26 +160,34 @@ exports.getEventSetsPage = (eventID, page) => new Promise((resolve, reject) => {
 			variables: {
 				eventID: eventID,
 				page: page,
-				perPage: config.pageSize
+				perPage: global.config.startggPageSize
 			},
 		}),
-	})
+	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(JSON.stringify(result))
+			logging.output(`getEventSetsPage(${eventID}, ${page})`)
 			resolve(result)
 		})
 		.catch((e) => {
 			logging.output(e)
-			reject()
+			if (attempt === 1) {
+				this.getEventSetsPage(eventID, page, 2).then((resp) => {
+					resolve(resp)
+				}).catch(() => {
+					resolve()
+				})
+			} else {
+				resolve()
+			}
 		})
 });
 
 exports.getSet = (setID) => new Promise((resolve, reject) => {
-	fetch('https://api.start.gg/gql/alpha', {
+	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
-			'Authorization': 'Bearer ' + config.startggApiKey,
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
@@ -203,19 +223,19 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 				setID: setID,
 			},
 		}),
-	})
+	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(JSON.stringify(result))
+			logging.output(`getSet(${setID})`)
 			resolve(result)
 		});
 });
 
-exports.getEventAttendeePage = (eventID, page) => new Promise((resolve, reject) => {
-	fetch('https://api.start.gg/gql/alpha', {
+exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((resolve, reject) => {
+	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
-			'Authorization': 'Bearer ' + config.startggApiKey,
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
@@ -243,13 +263,25 @@ exports.getEventAttendeePage = (eventID, page) => new Promise((resolve, reject) 
 			variables: {
 				eventID: eventID,
 				page: page,
-				perPage: config.pageSize
+				perPage: global.config.startggPageSize
 			},
 		}),
-	})
+	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(JSON.stringify(result))
+			logging.output(`getEventAttendeePage(${eventID}, ${page})`)
 			resolve(result)
-		});
+		})
+		.catch((e) => {
+			logging.output(e)
+			if (attempt === 1) {
+				this.getEventAttendeePage(eventID, page, 2).then((resp) => {
+					resolve(resp)
+				}).catch(() => {
+					resolve()
+				})
+			} else {
+				resolve()
+			}
+		})
 });
