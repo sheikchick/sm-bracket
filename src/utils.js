@@ -10,8 +10,8 @@ exports.extractSlug = (slug) => {
             return (splitUrl[3])
         }
     } catch (e) {
-        console.error("Malformed tournament slug: '" + slug + "'")
-        console.error(e)
+        logging.outputError("Malformed tournament slug: '" + slug + "'")
+        logging.outputError(e)
         return ("")
     }
 }

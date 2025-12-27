@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, session } = require('electron')
 
 const path = require("path")
+require('dotenv').config();
 
 const utils = require("./utils.js");
 const serverConfig = require("./config.js");
@@ -9,24 +10,53 @@ const startgg = require("./startgg.js");
 const logging = require("./logging.js");
 const { Worker } = require('worker_threads');
 
-const ELECTRONPATH = "html/"
+const IS_DEV = process.env.NODE_ENV === "development"
 
+global.rootPath = IS_DEV ?
+    path.join(__dirname, '..') :
+    (process.platform == 'win32' ?
+        process.env.PORTABLE_EXECUTABLE_DIR :
+        path.dirname(process.env.APPIMAGE)
+    );
 global.events = {}
+
+serverConfig.read()
+    .then(() => {
+        logging.log(global.rootPath)
+        database.initDB(global.config.database)
+            .then(() => {
+                app.whenReady().then(() => {
+                    createMainWindow()
+                })
+                //start()
+            }).catch((e) => {
+                logging.outputError(e)
+                logging.outputError("Error accessing .db file. Please ensure the folder has read/write permissions.")
+                process.exit()
+            })
+    })
+    .catch((e) => {
+        logging.outputError(e)
+        logging.outputError("Error reading config. Please ensure config.json exists.")
+        process.exit()
+    })
+
 
 const createMainWindow = () => {
     const win = new BrowserWindow({
         width: 1280,
         height: 720,
         webPreferences: {
-            preload: path.join(process.cwd(), "src", "preload.js"),
+            preload: path.join(__dirname, "preload.js"),
             nodeIntegrationInWorker: true
         },
         fullscreenable: false,
         resizable: false,
-        backgroundColor: "#121212"
+        backgroundColor: "#121212",
+        autoHideMenuBar: true
     })
-    win.loadFile(ELECTRONPATH + 'index.html')
-    win.webContents.openDevTools()
+    win.loadFile(path.join(__dirname, "renderer", 'index.html'))
+    !IS_DEV && win.removeMenu()
 }
 
 /* IPC MAIN */
@@ -36,7 +66,7 @@ ipcMain.handle('getAllTournaments', async () => {
         const tournaments = await database.getAllTournaments()
         return tournaments
     } catch (e) {
-        console.error(e)
+        logging.outputError(e)
         return []
     }
 })
@@ -46,7 +76,7 @@ ipcMain.handle('getAllPlayers', async () => {
         const tournaments = await database.getAllPlayers()
         return tournaments
     } catch (e) {
-        console.error(e)
+        logging.outputError(e)
         return []
     }
 })
@@ -56,8 +86,8 @@ ipcMain.handle('getTournamentEvents', async (invokeEvent, slug) => {
         const events = await startgg.getTournamentEvents(utils.extractSlug(slug))
         return events
     } catch (e) {
-        console.error(e)
-        return {}
+        logging.outputError(e)
+        return {error: e}
     }
 })
 
@@ -67,13 +97,12 @@ ipcMain.handle('tournamentProgress', async (invokeEvent, id) => {
 
 ipcMain.handle('loadTournamentSets', async (invokeEvent, slug) => {
     try {
-        logging.log("Loading sets for " + slug)
+        logging.output("Loading sets for " + slug)
         const sets = await database.getMatchesByTournamentJoined(slug)
-        logging.log("Sets obtained for " + slug)
-        console.log(sets.length)
+        logging.output(sets.length + " sets obtained for " + slug)
         return sets
     } catch (e) {
-        console.error(e)
+        logging.outputError(e)
         return {}
     }
 })
@@ -91,7 +120,7 @@ ipcMain.handle('deleteTournament', async (invokeEvent, slug) => {
 
 ipcMain.handle('addTournament', async (invokeEvent, id) => {
     return new Promise((resolve, reject) => {
-        const worker = new Worker('./src/dbAddTournament.js', {
+        const worker = new Worker(path.join(__dirname, "dbAddTournament.js"), {
             workerData: {
                 id: id,
                 config: global.config
@@ -99,11 +128,11 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
         });
         worker.on('message', (message) => {
             if (message.error) {
-                logging.error(`Error adding tournament!`)
+                logging.outputError(`Error adding tournament!`)
                 global.events[id] = {}
                 resolve(message)
             } else if (message.completed) {
-                logging.log(`Added tournament!`)
+                logging.output(`Added tournament!`)
                 global.events[id] = {}
                 resolve(message)
             } else {
@@ -111,21 +140,21 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
             }
         });
         worker.on('error', (e) => {
-            console.error(e)
+            logging.outputError(e)
             global.events[id] = {}
             reject({ code: -1 })
         });
         worker.on('exit', (code) => {
             if (code !== 0)
                 reject({ code: code });
-            logging.log("addTournament worker exited")
+            logging.output("addTournament worker exited")
         });
     });
 })
 
 ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
     return new Promise((resolve, reject) => {
-        const worker = new Worker('./src/dbExportH2H.js', {
+        const worker = new Worker(path.join(__dirname, "dbExportH2H.js"), {
             workerData: {
                 startDate: startDate,
                 endDate: endDate,
@@ -134,21 +163,21 @@ ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
         });
         worker.on('message', (message) => {
             if (message.error) {
-                logging.error(`Error exporting H2H data`)
+                logging.outputError(`Error exporting H2H data`)
                 resolve(message)
             } else if (message.completed) {
-                logging.log(`Exported H2H to ${message.path}`)
+                logging.output(`Exported H2H to ${message.path}`)
                 resolve(message)
             }
         });
         worker.on('error', (e) => {
-            console.error(e)
+            logging.outputError(e)
             reject({ code: -1 })
         });
         worker.on('exit', (code) => {
             if (code !== 0)
                 reject({ code: code });
-            logging.log("exportH2H worker exited")
+            logging.output("exportH2H worker exited")
         });
     });
 })
@@ -161,36 +190,17 @@ ipcMain.handle('updateConfig', async (invokeEvent, data) => {
     let oldDb = global.config.database
     try {
         await serverConfig.write(data)
-        logging.log("Updated config")
+        logging.output("Updated config")
         if (oldDb !== data.database) {
             await database.initDB(global.config.database)
-            logging.log(`Initialised new DB`)
+            logging.output(`Initialised new DB`)
             return { error: false }
         } else {
-            logging.log(`No new DB`)
+            logging.output(`No new DB`)
             return { error: false }
         }
     } catch (e) {
-        logging.log(`Error updating config - ${e}`)
+        logging.output(`Error updating config - ${e}`)
         return { error: true }
     }
 })
-
-serverConfig.read()
-    .then(() => {
-        database.initDB(global.config.database)
-            .then(() => {
-                app.whenReady().then(() => {
-                    createMainWindow()
-                })
-                //start()
-            }).catch((e) => {
-                console.error(e)
-                console.error("Error accessing .db file. Please ensure the folder has read/write permissions.")
-                process.exit()
-            })
-    })
-    .catch((e) => {
-        console.error("Error reading config. Please ensure config.json exists.")
-        process.exit()
-    })

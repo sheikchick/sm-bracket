@@ -34,6 +34,10 @@ $(document).ready(function () {
     $(".delete-wrapper>.yes").on("click", function () {
         let slug = $(this).attr("slug")
         let name = $(this).attr("name")
+        $("#fullscreen-wrapper").hide()
+        $("#interface").css("opacity", "1")
+
+        $("#fullscreen-wrapper>div").hide()
         $("#in-progress-tasks").append(createDeleteTournamentTask(slug, name))
         window.electron.deleteTournament(slug)
             .then((resp) => {
@@ -56,9 +60,20 @@ $(document).ready(function () {
     });
     /* RIGHT SIDE */
     $("body").on("click", "div.in-progress-task", function (el) {
-        console.log($(this).attr("completed"))
         $(this).attr("completed") && $(this).remove()
     })
+    $("body")
+        .on("mouseenter", "div.in-progress-task", function (el) {
+            if ($(this).attr("completed")) {
+                $(this).children(".in-progress-task-inner").css("opacity", "1")
+                $(this).children(":not(.in-progress-task-inner)").css("filter", "brightness(0.25)")
+            }
+        }).on("mouseleave", "div.in-progress-task", function (el) {
+            if ($(this).attr("completed")) {
+                $(this).children(".in-progress-task-inner").css("opacity", "0")
+                $(this).children(":not(.in-progress-task-inner)").css("filter", "brightness(1)")
+            }
+        })
 
     $("#settings").click(function () {
         window.electron.getConfig()
@@ -105,43 +120,53 @@ $(document).ready(function () {
         $("#export-h2h-form").css("display", "flex")
         $("#interface").css("opacity", "0.25")
         $(".export-h2h-date").val("")
-        $("#export-h2h-button").click(function () {
-            var currDate = Date.now()
-            var startDate = new Date($("#date-start").val()).getTime() || null
-            var endDate = new Date($("#date-end").val()).getTime() || null
-            var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
-            $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
-            $("#fullscreen-wrapper").hide()
-            $("#interface").css("opacity", "1")
-            $("#fullscreen-wrapper>div").hide()
-            window.electron.exportH2H(startDate, endDate)
-                .then((resp) => {
-                    if (resp.error) {
-                        errorExportH2HTask(currDate)
-                    } else {
-                        completeExportH2HTask(currDate)
-                    }
-                })
-                .catch((e) => {
-                    console.error("Error in exportH2H")
-                    console.error(e)
+    })
+    $("#export-h2h-button").click(function () {
+        var currDate = Date.now()
+        var startDate = new Date($("#date-start").val()).getTime() || null
+        var endDate = new Date($("#date-end").val()).getTime() || null
+        var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
+        $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
+        console.log("Export")
+        $("#fullscreen-wrapper").hide()
+        $("#interface").css("opacity", "1")
+        $("#fullscreen-wrapper>div").hide()
+        window.electron.exportH2H(startDate, endDate)
+            .then((resp) => {
+                if (resp.error) {
                     errorExportH2HTask(currDate)
-                })
-        })
+                } else {
+                    completeExportH2HTask(currDate)
+                }
+            })
+            .catch((e) => {
+                console.error("Error in exportH2H")
+                console.error(e)
+                errorExportH2HTask(currDate)
+            })
     })
     $("#add-tournament").click(function () {
         $("#fullscreen-wrapper").css("display", "flex")
         $("#add-tournament-form").css("display", "flex")
         $("#interface").css("opacity", "0.25")
 
+        $("#api-warning").hide()
         $("#slug-warning").hide()
         $("#tournament-wrapper").hide()
         $("#events").hide()
-
-        $("#load-startgg-tournament").on("click", function () {
-            window.electron.getTournamentEvents(sanitizeInput($("#tournament-slug").val())).then((tournament) => {
-                if (!tournament.hasOwnProperty("events")) {
-                    $("#slug-warning").show()
+    })
+    $("#load-startgg-tournament").on("click", function () {
+        console.log("Add tournament")
+        window.electron.getTournamentEvents(sanitizeInput($("#tournament-slug").val()))
+            .then((tournament) => {
+                console.log(tournament)
+                if (tournament.hasOwnProperty("error")) {
+                    if (tournament.error === 0) {
+                        $("#api-warning").show()
+                    }
+                    else if (tournament.error === 1) {
+                        $("#slug-warning").show()
+                    }
                     return
                 }
                 try {
@@ -171,48 +196,48 @@ $(document).ready(function () {
                         submitButton.innerHTML = "Add"
                         submitButton.classList.add("add-event")
                         submitButton.setAttribute("event-id", event.id)
+                        submitButton.setAttribute("tournament-name", tournament.name)
 
                         cellName.innerHTML = event.name
                         cellType.innerHTML = `${event?.videogame?.name || "Unknown"} - ${event?.type === 1 ? "1v1" : "Teams"}`
                         cellEntrants.innerHTML = event.numEntrants
                         cellSubmit.appendChild(submitButton)
                     }
-                    $(".add-event").on("click", function () {
-                        let id = $(this).attr("event-id")
-                        if (id) {
-                            $("#fullscreen-wrapper").hide()
-                            $("#interface").css("opacity", "1")
-                            $("#fullscreen-wrapper>div").hide()
-                            $("#in-progress-tasks").append(createAddTournamentTask(id, tournament.name))
-                            var refreshInterval = setInterval(() => {
-                                window.electron.tournamentProgress(id).then((resp) => {
-                                    updateAddTournamentTask(id, resp)
-                                })
-                            }, 500)
-                            window.electron.addTournament(id)
-                                .then((resp) => {
-                                    if (resp.error) {
-                                        errorAddTournamentTask(id)
-                                    } else {
-                                        updateAddTournamentTask(id, resp, true)
-                                    }
-                                    clearInterval(refreshInterval)
-                                })
-                                .catch((e) => {
-                                    console.error("Error in addTournament")
-                                    console.error(e)
-                                    errorAddTournamentTask(id)
-                                    clearInterval(refreshInterval)
-                                })
-                        }
-                    });
                 } catch (e) {
                     console.log(e)
                     $("#slug-warning").hide()
                 }
             })
-        });
-    })
+    });
+    $("body").on("click", ".add-event", function () {
+        let id = $(this).attr("event-id")
+        if (id) {
+            $("#fullscreen-wrapper").hide()
+            $("#interface").css("opacity", "1")
+            $("#fullscreen-wrapper>div").hide()
+            $("#in-progress-tasks").append(createAddTournamentTask(id, $(this).attr("tournament-name") || "Add tournament"))
+            var refreshInterval = setInterval(() => {
+                window.electron.tournamentProgress(id).then((resp) => {
+                    updateAddTournamentTask(id, resp)
+                })
+            }, 500)
+            window.electron.addTournament(id)
+                .then((resp) => {
+                    if (resp.error) {
+                        errorAddTournamentTask(id)
+                    } else {
+                        updateAddTournamentTask(id, resp, true)
+                    }
+                    clearInterval(refreshInterval)
+                })
+                .catch((e) => {
+                    console.error("Error in addTournament")
+                    console.error(e)
+                    errorAddTournamentTask(id)
+                    clearInterval(refreshInterval)
+                })
+        }
+    });
     /* ALERT EXIT HANDLER */
     $("body").on("mousedown", function (el) {
         if (el.target.id.includes("fullscreen-wrapper")) {

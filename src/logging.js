@@ -10,29 +10,34 @@ exports.info = function (str) {
 }
 
 exports.warn = function (str) {
-    console.error(`[${currentTime()}] WARN: ${str}`);
+    console.log(`[${currentTime()}] WARN: ${str}`);
 }
 
 exports.error = function (str) {
-
     console.error(`[${currentTime()}] ERROR: ${str}`);
 }
 
 exports.debugLog = function (str) {
-    if (config["Slippi"]["Debug Mode"] === "true") {
-        console.log(`[${currentTime()}] DEBUG: ${str}`);
+    if (global.config && global.config.debug === "true") {
+        logging.output(`[${currentTime()}] DEBUG: ${str}`);
     }
 }
 
 exports.output = function (str) {
-    fs.appendFile(path.join(process.cwd(), "log.txt"), `[${currentTime()}] ${str}\r\n`)
+    this.log(str)
+    fs.appendFile(path.join(global.rootPath, "log.txt"), `[${currentTime()}] INFO: ${str}\r\n`)
+}
+
+exports.outputError = function (str) {
+    this.error(str)
+    fs.appendFile(path.join(global.rootPath, "log.txt"), `[${currentTime()}] ERROR: ${str}\r\n`)
 }
 
 exports.debug = function (str) {
-    if (config["Slippi"]["Debug Mode"] === "true") {
+    if (global.config && global.config.debug === "true") {
         e = new Error
-        console.log(`[${currentTime()}] DEBUG: ${str}`);
-        console.error(e.stack)  //to print the stack trace to get line numbers
+        logging.output(`[${currentTime()}] DEBUG: ${str}`);
+        logging.outputError(e.stack)  //to print the stack trace to get line numbers
     }
 }
 

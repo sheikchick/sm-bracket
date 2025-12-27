@@ -14,7 +14,7 @@ exports.debug = () => {
     db.all(`SELECT * FROM Player `, (err, res) => {
         for (let player of res) {
             db.all(`SELECT * FROM Match WHERE P1Slug = ? OR P2Slug = ?`, [player.Slug, player.Slug], (err, res) => {
-                console.log(`[${player.Slug}] ${player.Name} - ${res.length}`)
+                logging.output(`[${player.Slug}] ${player.Name} - ${res.length}`)
             })
         }
     })
@@ -23,7 +23,8 @@ exports.debug = () => {
 
 exports.initDB = (name) => new Promise((resolve, reject) => {
     dbName = name
-    db = new sqlite3.Database(path.join(this.DBDIRECTORY, `${name}.db`));
+
+    db = new sqlite3.Database(path.join(global.rootPath, this.DBDIRECTORY, `${name}.db`));
 
     db.serialize(() => {
         db.run(`
@@ -80,7 +81,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
             if (e) {
                 reject(e)
             } else {
-                logging.log(`${name}.db initialized`)
+                logging.output(`${name}.db initialized`)
                 resolve();
             }
         })
@@ -212,7 +213,7 @@ exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
                 resolve()
             } else {
                 if (err.errno !== 19) {
-                    console.error(err)
+                    logging.outputError(err)
                 }
                 resolve(err)
             }
@@ -234,7 +235,7 @@ exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
                 resolve()
             } else {
                 if (err.errno !== 19) {
-                    console.error(err)
+                    logging.outputError(err)
                 }
                 callback()
                 resolve(err)
@@ -457,11 +458,11 @@ exports.exportH2H = (dateStart, dateEnd) => new Promise((resolve, reject) => {
         }
         const date = new Date().toISOString().split('.')[0].replaceAll(":","-")
 
-        fs.writeFile(path.join(this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent, err => {
+        fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent, err => {
             if (err) {
-                console.error(err)
+                logging.outputError(err)
             } else {
-                logging.log("Finished H2H output!")
+                logging.output("Finished H2H output!")
                 resolve(`${date}-${global.config.database}.csv`)
             }
         })

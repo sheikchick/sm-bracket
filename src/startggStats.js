@@ -72,10 +72,10 @@ const getSets = (playerSlug, date, pageNo, maxPageNo) => new Promise((resolve, r
         .then((result) => {
             clearTimeout(submitTimeout)
             if (typeof result.errors !== "undefined") {
-                console.error(result.errors)
+                logging.outputError(result.errors)
                 reject(result.errors);
             } else {
-                console.log("Page Number: " + pageNo)
+                logging.output("Page Number: " + pageNo)
                 let user = result.data.user
 
                 for (let set of user.player.sets.nodes) {
@@ -159,7 +159,7 @@ const getSets = (playerSlug, date, pageNo, maxPageNo) => new Promise((resolve, r
             }
         })
         .catch((e) => {
-            console.error(e)
+            logging.outputError(e)
         })
     }, 500)//to avoid timeouts on large sets
 });
@@ -170,8 +170,8 @@ const getSets = (playerSlug, date, pageNo, maxPageNo) => new Promise((resolve, r
 */
 if (require.main === module) {
     if (argv.length < 4) {
-        console.log("USAGE: node main.js <slug> <start-date>")
-        console.log("Where dates are in the form YYYY-MM-DD")
+        logging.output("USAGE: node main.js <slug> <start-date>")
+        logging.output("Where dates are in the form YYYY-MM-DD")
         process.exit(0)
     }
 
@@ -182,7 +182,7 @@ if (require.main === module) {
         .then((gamerTag) => {
             fs.writeFile(`${gamerTag}-${slug}.csv`, csvContent, err => {
                 if (err) {
-                    console.error(err)
+                    logging.outputError(err)
                 } else {
                     for(let [key, opponent] of Object.entries(opponents)) {
                         let w = 0;
@@ -191,11 +191,11 @@ if (require.main === module) {
                             set.winner ? w++ : l++
                         }
                     }
-                    console.log("Done")
+                    logging.output("Done")
                 }
             })
         })
         .catch((e) => {
-            console.error(e)
+            logging.outputError(e)
         })
 }

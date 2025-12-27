@@ -14,14 +14,15 @@ const startggLimiter = new Bottleneck({
 })
 
 exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) => {
-	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
-		method: 'POST',
-		headers: {
-			'Authorization': 'Bearer ' + global.config.startggApiKey,
-			'Content-Type': 'application/json',
-		},
-		body: JSON.stringify({
-			query: `
+	if (global.config.startggApiKey) {
+		startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
+			method: 'POST',
+			headers: {
+				'Authorization': 'Bearer ' + global.config.startggApiKey,
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({
+				query: `
 				query TournamentEvents($name:String!){
 					tournament(slug:$name){
 						id
@@ -47,20 +48,22 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 					}
 				}
 			`,
-			variables: {
-				name: tournamentSlug
-			},
-		}),
-	}))
-		.then((res) => res.json())
-		.then((result) => {
-			logging.output(`getTournamentEvents(${tournamentSlug})`)
-			resolve(result.data.tournament)
-		})
-		.catch((e) => {
-			console.error(e)
-			reject()
-		})
+				variables: {
+					name: tournamentSlug
+				},
+			}),
+		}))
+			.then((res) => res.json())
+			.then((result) => {
+				resolve(result.data.tournament)
+			})
+			.catch((e) => {
+				logging.outputError(e)
+				reject(1)
+			})
+	} else {
+		reject(0) 
+	}
 });
 
 exports.getEventData = (eventID) => new Promise((resolve, reject) => {
@@ -103,7 +106,6 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(`getEventData(${eventID})`)
 			resolve(result.data.event)
 		});
 });
@@ -166,11 +168,9 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(`getEventSetsPage(${eventID}, ${page})`)
 			resolve(result)
 		})
 		.catch((e) => {
-			logging.output(e)
 			if (attempt === 1) {
 				this.getEventSetsPage(eventID, page, 2).then((resp) => {
 					resolve(resp)
@@ -226,7 +226,6 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(`getSet(${setID})`)
 			resolve(result)
 		});
 });
@@ -269,11 +268,9 @@ exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((reso
 	}))
 		.then((res) => res.json())
 		.then((result) => {
-			logging.output(`getEventAttendeePage(${eventID}, ${page})`)
 			resolve(result)
 		})
 		.catch((e) => {
-			logging.output(e)
 			if (attempt === 1) {
 				this.getEventAttendeePage(eventID, page, 2).then((resp) => {
 					resolve(resp)

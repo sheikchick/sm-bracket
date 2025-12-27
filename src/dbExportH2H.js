@@ -1,12 +1,21 @@
 const { parentPort, workerData } = require('worker_threads');
+const path = require("path")
 
 const startgg = require("./startgg.js");
 const database = require("./database.js");
 const logging = require("./logging.js")
 
-global.config = workerData.config
+const IS_DEV = process.env.NODE_ENV === "development"
 
-logging.log("Export H2H Worker started")
+global.config = workerData.config
+global.rootPath = IS_DEV ?
+    path.join(__dirname, '..') :
+    (process.platform == 'win32' ?
+        process.env.PORTABLE_EXECUTABLE_DIR :
+        path.dirname(process.env.APPIMAGE)
+    );
+
+logging.output("Export H2H Worker started")
 database.initDB(global.config.database).then(async () => {
     var resp = await database.exportH2H(workerData.startDate, workerData.endDate);
     parentPort.postMessage({
@@ -14,12 +23,12 @@ database.initDB(global.config.database).then(async () => {
         completed: true,
         path: resp
     });
-    logging.log("Export H2H Worker ended")
+    logging.output("Export H2H Worker ended")
 }).catch((e) => {
     parentPort.postMessage({
         error: true,
         completed: true
     });
-    console.log(e)
-    logging.error("Error when exporting H2H")
+    logging.output(e)
+    logging.outputError("Error when exporting H2H")
 })

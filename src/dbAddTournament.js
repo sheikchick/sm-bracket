@@ -1,12 +1,21 @@
 const { parentPort, workerData } = require('worker_threads');
+const path = require("path")
 
 const startgg = require("./startgg.js");
 const database = require("./database.js");
 const logging = require("./logging.js")
 
-global.config = workerData.config
+const IS_DEV = process.env.NODE_ENV === "development"
 
-logging.log("Add Tournament Worker started")
+global.config = workerData.config
+global.rootPath = IS_DEV ?
+    path.join(__dirname, '..') :
+    (process.platform == 'win32' ?
+        process.env.PORTABLE_EXECUTABLE_DIR :
+        path.dirname(process.env.APPIMAGE)
+    );
+
+logging.output("Add Tournament Worker started")
 database.initDB(global.config.database).then(async () => {
     const info = setInterval(() => {
         parentPort.postMessage({
@@ -36,13 +45,13 @@ database.initDB(global.config.database).then(async () => {
         error: false,
         completed: true
     });
-    logging.log("Add Tournament Worker ended")
+    logging.output("Add Tournament Worker ended")
 }).catch((e) => {
     parentPort.postMessage({
         error: true,
         completed: true
     });
-    logging.error("Error when adding tournament")
+    logging.outputError("Error when adding tournament")
 })
 
 const addTournament = async (eventID) => {
@@ -62,7 +71,7 @@ const addTournament = async (eventID) => {
         attendees: eventData.numEntrants
     })
 
-    logging.log(`Adding ${eventData.tournament.name} - ${eventData.name}`)
+    logging.output(`Adding ${eventData.tournament.name} - ${eventData.name}`)
 
     const sggPromises = []
     for (let sPage = 1; sPage <= maxSetPages; sPage++) {

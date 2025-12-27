@@ -53,7 +53,9 @@ ffmpeg/
 #########
 *.bak
 desktop.ini
+data/
 extras/
 csv/
 config.json
 out/
+dist/

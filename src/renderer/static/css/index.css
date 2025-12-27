@@ -276,6 +276,7 @@ td {
 
 .in-progress-task {
 	display: flex;
+	position: relative;
 	flex-direction: column;
 	gap: 10px;
 	width: calc(100% - 16px);
@@ -283,6 +284,19 @@ td {
 	border-radius: 5px;
 	padding: 8px;
 	-webkit-box-shadow: inset 0px 25px 0px var(--bg-color-4);
+}
+
+.in-progress-task-inner {
+	opacity: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(100% - 16px);
+	position: absolute;
+	z-index: 10;
+	text-align: left;
+	font-size: 12px;
+	font-style: italic;
 }
 
 .in-progress-task.completed {
@@ -425,6 +439,7 @@ td {
 	width: 320px;
 }
 
+#api-warning,
 #slug-warning {
 	color: rgb(245, 98, 98);
 }

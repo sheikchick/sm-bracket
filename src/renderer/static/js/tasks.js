@@ -1,5 +1,8 @@
 function createAddTournamentTask(tournamentSlug, tournamentName) {
     return `<div class="in-progress-task" id="ip-${tournamentSlug}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
                 <span class="task-name">Task - Add Tournament</span>
                 <span class="in-progress-tournament-name">${tournamentName}</span>
                 <div class="attendees progress-bar-background">
@@ -60,6 +63,9 @@ function errorAddTournamentTask(tournamentSlug) {
 
 function createDeleteTournamentTask(tournamentSlug, tournamentName) {
     return `<div class="in-progress-task" id="ip-${tournamentSlug}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
                 <span class="task-name">Task - Delete Tournament</span>
                 <span class="in-progress-tournament-name">${tournamentName}</span>
             </div>`
@@ -81,6 +87,9 @@ function errorDeleteTournamentTask(tournamentSlug) {
 
 function createExportH2HTask(date, taskString) {
     return `<div class="in-progress-task" id="ip-export-h2h-${date}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
                 <span class="task-name">Task - Export H2H</span>
                 <span class="in-progress-tournament-name">${taskString}</span>
             </div>`
@@ -102,6 +111,9 @@ function errorExportH2HTask(date) {
 
 function createUpdateConfigTask(date) {
     return `<div class="in-progress-task" id="ip-update-config-${date}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
                 <span class="task-name">Task - Update Config</span>
                 <span class="in-progress-tournament-name>Update Config</span>
             </div>`

@@ -1,13 +1,35 @@
 {
-  "name": "sm_bracket",
+  "name": "sm-bracket",
+  "productName": "sm-bracket",
   "version": "0.0.1",
-  "description": "Braacket clone for use within UK Melee",
-  "main": "src/start.js",
-  "bin": "src/start.js",
+  "description": "sm-bracket",
+  "main": "src/main.js",
+  "bin": "src/main.js",
   "scripts": {
-    "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make"
+    "start": "electron src/main.js",
+    "app:dir": "electron-builder --dir ",
+    "package": "electron-builder"
+  },
+  "build": {
+    "appId": "com.sheikchick.sm-bracket",
+    "productName": "sm-bracket",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    }
   },
   "repository": {
     "type": "git",
@@ -21,19 +43,11 @@
   "homepage": "https://github.com/sheikchick/sm_bracket#readme",
   "dependencies": {
     "bottleneck": "^2.19.5",
-    "cli-progress": "^3.12.0",
-    "electron-squirrel-startup": "^1.0.1",
+    "dotenv": "^17.2.3",
     "sqlite3": "^5.1.7"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^7.10.2",
-    "@electron-forge/maker-deb": "^7.10.2",
-    "@electron-forge/maker-rpm": "^7.10.2",
-    "@electron-forge/maker-squirrel": "^7.10.2",
-    "@electron-forge/maker-zip": "^7.10.2",
-    "@electron-forge/plugin-auto-unpack-natives": "^7.10.2",
-    "@electron-forge/plugin-fuses": "^7.10.2",
-    "@electron/fuses": "^1.8.0",
-    "electron": "^39.2.7"
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
   }
 }
