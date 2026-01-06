@@ -1,0 +1,439 @@
+[22:02:58.246] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:02:59.704] INFO: default.db initialized
+[22:03:07.184] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[22:03:07.185] INFO: Updated config
+[22:03:07.367] INFO: uk2025.db initialized
+[22:03:07.367] INFO: Initialised new DB
+[22:03:42.200] INFO: Add Tournament Worker started
+[22:03:42.204] INFO: uk2025.db initialized
+[22:03:42.944] INFO: Adding Front Runners #26 - Melee Singles
+[22:03:48.430] INFO: Add Tournament Worker ended
+[22:03:48.430] INFO: Added tournament!
+[22:03:48.756] INFO: addTournament worker exited
+[22:03:59.123] INFO: Add Tournament Worker started
+[22:03:59.127] INFO: uk2025.db initialized
+[22:03:59.828] INFO: Adding Bristol's Basement: Diamond & Pearl - Melee Singles
+[22:04:04.975] INFO: Add Tournament Worker ended
+[22:04:04.975] INFO: Added tournament!
+[22:04:04.979] INFO: addTournament worker exited
+[22:04:14.755] INFO: Add Tournament Worker started
+[22:04:14.759] INFO: uk2025.db initialized
+[22:04:15.561] INFO: Adding Kingdom 7 - Melee Singles
+[22:04:21.339] INFO: Add Tournament Worker ended
+[22:04:21.341] INFO: Added tournament!
+[22:04:21.344] INFO: addTournament worker exited
+[22:04:44.324] INFO: Add Tournament Worker started
+[22:04:44.328] INFO: uk2025.db initialized
+[22:04:45.098] INFO: Adding STITCHEDUP‎ 2 - Melee Singles
+[22:04:57.501] INFO: Add Tournament Worker ended
+[22:04:57.501] INFO: Added tournament!
+[22:04:57.504] INFO: addTournament worker exited
+[22:05:21.720] INFO: Add Tournament Worker started
+[22:05:21.724] INFO: uk2025.db initialized
+[22:05:22.480] INFO: Adding Front Runners #27 - Melee Singles
+[22:05:26.262] INFO: Add Tournament Worker ended
+[22:05:26.262] INFO: Added tournament!
+[22:05:26.265] INFO: addTournament worker exited
+[22:05:37.049] INFO: Add Tournament Worker started
+[22:05:37.052] INFO: uk2025.db initialized
+[22:05:37.948] INFO: Adding Craicdown 5 - Melee Singles (1v1)
+[22:05:42.799] INFO: Add Tournament Worker ended
+[22:05:42.799] INFO: Added tournament!
+[22:05:42.802] INFO: addTournament worker exited
+[22:05:48.440] INFO: Add Tournament Worker started
+[22:05:48.444] INFO: uk2025.db initialized
+[22:05:49.171] INFO: Adding QUARTERED 26: ALL IN - Melee Singles
+[22:05:59.213] INFO: Add Tournament Worker ended
+[22:05:59.213] INFO: Added tournament!
+[22:05:59.216] INFO: addTournament worker exited
+[22:06:02.676] INFO: Add Tournament Worker started
+[22:06:02.679] INFO: uk2025.db initialized
+[22:06:03.487] INFO: Adding Blockbuster 3 - Melee Singles
+[22:06:09.925] INFO: Add Tournament Worker ended
+[22:06:09.926] INFO: Added tournament!
+[22:06:09.928] INFO: addTournament worker exited
+[22:06:19.472] INFO: Add Tournament Worker started
+[22:06:19.476] INFO: uk2025.db initialized
+[22:06:20.141] INFO: Adding Smoked - Melee Singles
+[22:06:38.638] INFO: Add Tournament Worker ended
+[22:06:38.638] INFO: Added tournament!
+[22:06:38.641] INFO: addTournament worker exited
+[22:06:48.065] INFO: Add Tournament Worker started
+[22:06:48.069] INFO: uk2025.db initialized
+[22:06:48.821] INFO: Adding Bristol's Basement 2: Episode Two - Melee Singles
+[22:06:56.686] INFO: Add Tournament Worker ended
+[22:06:56.686] INFO: Added tournament!
+[22:06:56.689] INFO: addTournament worker exited
+[22:07:08.390] INFO: Add Tournament Worker started
+[22:07:08.394] INFO: uk2025.db initialized
+[22:07:09.035] INFO: Adding Scrublands - Melee Singles
+[22:07:14.346] INFO: Add Tournament Worker ended
+[22:07:14.346] INFO: Added tournament!
+[22:07:14.349] INFO: addTournament worker exited
+[22:07:24.455] INFO: Add Tournament Worker started
+[22:07:24.459] INFO: uk2025.db initialized
+[22:07:25.207] INFO: Adding SLAM 2 be Continued... - Melee Singles
+[22:07:30.501] INFO: Add Tournament Worker ended
+[22:07:30.501] INFO: Added tournament!
+[22:07:30.504] INFO: addTournament worker exited
+[22:07:47.468] INFO: Add Tournament Worker started
+[22:07:47.472] INFO: uk2025.db initialized
+[22:07:48.230] INFO: Adding Craicdown 6 - Melee Singles (1v1)
+[22:07:55.171] INFO: Add Tournament Worker ended
+[22:07:55.172] INFO: Added tournament!
+[22:07:55.174] INFO: addTournament worker exited
+[22:08:08.259] INFO: Add Tournament Worker started
+[22:08:08.262] INFO: uk2025.db initialized
+[22:08:08.903] INFO: Adding Bristol's Basement and the Giant Egg - Melee Singles
+[22:08:14.023] INFO: Add Tournament Worker ended
+[22:08:14.023] INFO: Added tournament!
+[22:08:14.027] INFO: addTournament worker exited
+[22:08:55.563] INFO: Add Tournament Worker started
+[22:08:55.566] INFO: uk2025.db initialized
+[22:08:56.276] INFO: Adding The North Awakens V - Melee Singles
+[22:09:04.195] INFO: Added tournament!
+[22:09:04.194] INFO: Add Tournament Worker ended
+[22:09:04.334] INFO: addTournament worker exited
+[22:09:21.602] INFO: Add Tournament Worker started
+[22:09:21.606] INFO: uk2025.db initialized
+[22:09:22.421] INFO: Adding Brewery - Melee Singles
+[22:09:33.227] INFO: Add Tournament Worker ended
+[22:09:33.227] INFO: Added tournament!
+[22:09:33.230] INFO: addTournament worker exited
+[22:09:38.901] INFO: Add Tournament Worker started
+[22:09:38.905] INFO: uk2025.db initialized
+[22:09:39.650] INFO: Adding Back to the Valleys - Melee Singles
+[22:09:45.597] INFO: Add Tournament Worker ended
+[22:09:45.598] INFO: Added tournament!
+[22:09:45.600] INFO: addTournament worker exited
+[22:10:01.402] INFO: Add Tournament Worker started
+[22:10:01.405] INFO: uk2025.db initialized
+[22:10:02.002] INFO: Adding Project D - Side Bracket - Melee Singles [32 Cap]
+[22:10:05.403] INFO: Add Tournament Worker ended
+[22:10:05.403] INFO: Added tournament!
+[22:10:05.405] INFO: addTournament worker exited
+[22:10:21.185] INFO: Add Tournament Worker started
+[22:10:21.189] INFO: uk2025.db initialized
+[22:10:21.977] INFO: Adding Front Runners #29 - Melee Singles
+[22:10:27.342] INFO: Added tournament!
+[22:10:27.341] INFO: Add Tournament Worker ended
+[22:10:27.345] INFO: addTournament worker exited
+[22:10:36.565] INFO: Add Tournament Worker started
+[22:10:36.569] INFO: uk2025.db initialized
+[22:10:37.356] INFO: Adding Advantage State '25 - Super Smash Bros. Melee
+[22:10:42.502] INFO: Added tournament!
+[22:10:42.502] INFO: Add Tournament Worker ended
+[22:10:42.505] INFO: addTournament worker exited
+[22:10:52.756] INFO: Add Tournament Worker started
+[22:10:52.760] INFO: uk2025.db initialized
+[22:10:53.607] INFO: Adding Craicdown 7 - Melee Singles (1v1)
+[22:10:58.330] INFO: Add Tournament Worker ended
+[22:10:58.330] INFO: Added tournament!
+[22:10:58.333] INFO: addTournament worker exited
+[22:11:18.747] INFO: Add Tournament Worker started
+[22:11:18.750] INFO: uk2025.db initialized
+[22:11:19.502] INFO: Adding Bristol's Basement: Mountain of Faith - Melee Singles
+[22:11:27.171] INFO: Add Tournament Worker ended
+[22:11:27.171] INFO: Added tournament!
+[22:11:27.174] INFO: addTournament worker exited
+[22:12:10.599] INFO: Add Tournament Worker started
+[22:12:10.602] INFO: uk2025.db initialized
+[22:12:11.359] INFO: Adding STITCHED UP 3 - Melee Pro & Intermediate Singles
+[22:12:19.357] INFO: Added tournament!
+[22:12:19.357] INFO: Add Tournament Worker ended
+[22:12:19.360] INFO: addTournament worker exited
+[22:12:21.140] INFO: Add Tournament Worker started
+[22:12:21.144] INFO: uk2025.db initialized
+[22:12:21.781] INFO: Adding Storm X - Melee Singles
+[22:12:33.800] INFO: Add Tournament Worker ended
+[22:12:33.800] INFO: Added tournament!
+[22:12:33.839] INFO: addTournament worker exited
+[22:12:38.775] INFO: Add Tournament Worker started
+[22:12:38.779] INFO: uk2025.db initialized
+[22:12:39.936] INFO: Adding Front Runners #30 - Melee Singles
+[22:12:47.852] INFO: Add Tournament Worker ended
+[22:12:47.853] INFO: Added tournament!
+[22:12:47.882] INFO: addTournament worker exited
+[22:13:02.638] INFO: Add Tournament Worker started
+[22:13:02.642] INFO: uk2025.db initialized
+[22:13:03.414] INFO: Adding Avant Trois: Rebelote - Singles
+[22:13:30.558] INFO: Add Tournament Worker ended
+[22:13:30.558] INFO: Added tournament!
+[22:13:30.562] INFO: addTournament worker exited
+[22:13:43.453] INFO: Add Tournament Worker started
+[22:13:43.457] INFO: uk2025.db initialized
+[22:13:44.299] INFO: Adding SLAM 3 - Summer Begins - Melee Singles
+[22:13:49.015] INFO: Add Tournament Worker ended
+[22:13:49.016] INFO: Added tournament!
+[22:13:49.018] INFO: addTournament worker exited
+[22:14:17.726] INFO: Add Tournament Worker started
+[22:14:17.729] INFO: uk2025.db initialized
+[22:14:18.399] INFO: Adding Craicdown 8 - Melee Singles (1v1)
+[22:14:24.369] INFO: Add Tournament Worker ended
+[22:14:24.369] INFO: Added tournament!
+[22:14:24.371] INFO: addTournament worker exited
+[22:15:12.318] INFO: Add Tournament Worker started
+[22:15:12.322] INFO: uk2025.db initialized
+[22:15:13.247] INFO: Adding Front Runners #31 - Melee Singles
+[22:15:16.757] INFO: Add Tournament Worker ended
+[22:15:16.757] INFO: Added tournament!
+[22:15:16.760] INFO: addTournament worker exited
+[22:15:30.409] INFO: Add Tournament Worker started
+[22:15:30.413] INFO: uk2025.db initialized
+[22:15:31.120] INFO: Adding Wild Atlantic Wavedash - Melee Singles
+[22:15:38.554] INFO: Add Tournament Worker ended
+[22:15:38.554] INFO: Added tournament!
+[22:15:38.556] INFO: addTournament worker exited
+[22:16:26.712] INFO: Add Tournament Worker started
+[22:16:26.716] INFO: uk2025.db initialized
+[22:16:27.606] INFO: Adding Four Quarters Presents: The Plunge Pool - Melee Singles
+[22:16:38.225] INFO: Add Tournament Worker ended
+[22:16:38.225] INFO: Added tournament!
+[22:16:38.227] INFO: addTournament worker exited
+[22:17:12.245] INFO: Add Tournament Worker started
+[22:17:12.249] INFO: uk2025.db initialized
+[22:17:12.858] INFO: Adding Let's Drink The Pool - Melee Singles
+[22:18:14.261] INFO: Add Tournament Worker ended
+[22:18:14.261] INFO: Added tournament!
+[22:18:14.264] INFO: addTournament worker exited
+[22:18:29.447] INFO: Add Tournament Worker started
+[22:18:29.450] INFO: uk2025.db initialized
+[22:18:30.084] INFO: Adding Scummit 5: Scumset - Melee Singles
+[22:19:16.223] INFO: Add Tournament Worker ended
+[22:19:16.224] INFO: Added tournament!
+[22:19:16.227] INFO: addTournament worker exited
+[22:20:10.791] INFO: Add Tournament Worker started
+[22:20:10.795] INFO: uk2025.db initialized
+[22:20:11.471] INFO: Adding Bristol's Basement: Wrath of the Lich King Classic - Melee Singles
+[22:20:16.930] INFO: Add Tournament Worker ended
+[22:20:16.930] INFO: Added tournament!
+[22:20:16.933] INFO: addTournament worker exited
+[22:20:27.446] INFO: Add Tournament Worker started
+[22:20:27.450] INFO: uk2025.db initialized
+[22:20:28.201] INFO: Adding Mutiny - Melee Singles
+[22:20:34.425] INFO: Add Tournament Worker ended
+[22:20:34.425] INFO: Added tournament!
+[22:20:34.428] INFO: addTournament worker exited
+[22:20:40.917] INFO: Add Tournament Worker started
+[22:20:40.921] INFO: uk2025.db initialized
+[22:20:41.857] INFO: Adding Turf War 3 - Melee Singles
+[22:20:53.106] INFO: Add Tournament Worker ended
+[22:20:53.106] INFO: Added tournament!
+[22:20:53.140] INFO: addTournament worker exited
+[22:21:06.083] INFO: Add Tournament Worker started
+[22:21:06.086] INFO: uk2025.db initialized
+[22:21:06.914] INFO: Adding Run It Down - Melee Singles
+[22:21:13.698] INFO: Add Tournament Worker ended
+[22:21:13.698] INFO: Added tournament!
+[22:21:13.700] INFO: addTournament worker exited
+[22:21:31.037] INFO: Add Tournament Worker started
+[22:21:31.041] INFO: uk2025.db initialized
+[22:21:31.757] INFO: Adding Front Runners #32 - Melee Singles
+[22:21:37.497] INFO: Add Tournament Worker ended
+[22:21:37.497] INFO: Added tournament!
+[22:21:37.499] INFO: addTournament worker exited
+[22:21:54.125] INFO: Add Tournament Worker started
+[22:21:54.129] INFO: uk2025.db initialized
+[22:21:54.893] INFO: Adding Arcadia 3: UK Melee Arcadian - Melee Singles
+[22:22:07.673] INFO: Add Tournament Worker ended
+[22:22:07.673] INFO: Added tournament!
+[22:22:07.675] INFO: addTournament worker exited
+[22:22:20.330] INFO: Add Tournament Worker started
+[22:22:20.333] INFO: uk2025.db initialized
+[22:22:21.163] INFO: Adding HIGH PERCENT 3 - Melee Singles
+[22:22:31.555] INFO: Add Tournament Worker ended
+[22:22:31.555] INFO: Added tournament!
+[22:22:31.558] INFO: addTournament worker exited
+[22:23:39.061] INFO: Add Tournament Worker started
+[22:23:39.064] INFO: uk2025.db initialized
+[22:23:39.970] INFO: Adding Bristol's Basement: Pretty Derby - Melee Singles
+[22:23:48.929] INFO: Added tournament!
+[22:23:48.929] INFO: Add Tournament Worker ended
+[22:23:48.932] INFO: addTournament worker exited
+[22:25:32.001] INFO: Add Tournament Worker started
+[22:25:32.004] INFO: uk2025.db initialized
+[22:25:32.729] INFO: Adding The North Awakens VI - Melee Singles
+[22:25:42.710] INFO: Added tournament!
+[22:25:42.710] INFO: Add Tournament Worker ended
+[22:25:42.713] INFO: addTournament worker exited
+[22:25:48.664] INFO: Add Tournament Worker started
+[22:25:48.667] INFO: uk2025.db initialized
+[22:25:49.342] INFO: Adding Front Runners #33 - Melee Singles
+[22:25:54.134] INFO: Add Tournament Worker ended
+[22:25:54.134] INFO: Added tournament!
+[22:25:54.136] INFO: addTournament worker exited
+[22:26:13.076] INFO: Add Tournament Worker started
+[22:26:13.080] INFO: uk2025.db initialized
+[22:26:13.679] INFO: Adding Sungrove - Melee Singles Gold/Silver
+[22:26:27.905] INFO: Add Tournament Worker ended
+[22:26:27.905] INFO: Added tournament!
+[22:26:27.908] INFO: addTournament worker exited
+[22:26:41.541] INFO: Add Tournament Worker started
+[22:26:41.544] INFO: uk2025.db initialized
+[22:26:42.213] INFO: Adding Craicdown 11 - Melee Singles (1v1)
+[22:26:48.734] INFO: Add Tournament Worker ended
+[22:26:48.734] INFO: Added tournament!
+[22:26:48.736] INFO: addTournament worker exited
+[22:27:06.598] INFO: Add Tournament Worker started
+[22:27:06.602] INFO: uk2025.db initialized
+[22:27:07.264] INFO: Adding Bristol's Basement: Shadowbringers ᶠᶦⁿᵃˡ ᶠᵃⁿᵗᵃˢʸ ¹⁴ ᵒⁿˡᶦⁿᵉ - Melee Singles
+[22:27:13.033] INFO: Add Tournament Worker ended
+[22:27:13.034] INFO: Added tournament!
+[22:27:13.071] INFO: addTournament worker exited
+[22:27:23.305] INFO: Add Tournament Worker started
+[22:27:23.309] INFO: uk2025.db initialized
+[22:27:24.227] INFO: Adding Teaghlach - Melee Singles
+[22:28:05.420] INFO: Add Tournament Worker ended
+[22:28:05.420] INFO: Added tournament!
+[22:28:05.424] INFO: addTournament worker exited
+[22:28:42.577] INFO: Add Tournament Worker started
+[22:28:42.581] INFO: uk2025.db initialized
+[22:28:43.430] INFO: Adding SLAM 6 - The Last One (of the year) - Melee Singles
+[22:28:50.188] INFO: Add Tournament Worker ended
+[22:28:50.189] INFO: Added tournament!
+[22:28:50.191] INFO: addTournament worker exited
+[22:29:04.880] INFO: Add Tournament Worker started
+[22:29:04.883] INFO: uk2025.db initialized
+[22:29:05.636] INFO: Adding Front Runners #34 - Melee Singles
+[22:29:10.591] INFO: Add Tournament Worker ended
+[22:29:10.591] INFO: Added tournament!
+[22:29:10.593] INFO: addTournament worker exited
+[22:29:19.177] INFO: Add Tournament Worker started
+[22:29:19.181] INFO: uk2025.db initialized
+[22:29:19.926] INFO: Adding Craicdown 12 - Melee Singles (1v1)
+[22:29:25.222] INFO: Add Tournament Worker ended
+[22:29:25.222] INFO: Added tournament!
+[22:29:25.225] INFO: addTournament worker exited
+[22:29:53.357] INFO: Add Tournament Worker started
+[22:29:53.361] INFO: uk2025.db initialized
+[22:29:54.088] INFO: Adding Bristol's Basement: Night of 100 Frights - Melee Singles
+[22:30:01.492] INFO: Add Tournament Worker ended
+[22:30:01.492] INFO: Added tournament!
+[22:30:01.495] INFO: addTournament worker exited
+[22:30:40.581] INFO: Add Tournament Worker started
+[22:30:40.585] INFO: uk2025.db initialized
+[22:30:41.695] INFO: Adding Braveheart Brawl 2025 - Melee Singles
+[22:30:49.933] INFO: Add Tournament Worker ended
+[22:30:49.933] INFO: Added tournament!
+[22:30:49.935] INFO: addTournament worker exited
+[22:31:02.133] INFO: Add Tournament Worker started
+[22:31:02.136] INFO: uk2025.db initialized
+[22:31:02.818] INFO: Adding Midlands Invitational 3: there's something about Matt - Melee Singles
+[22:31:09.601] INFO: Add Tournament Worker ended
+[22:31:09.601] INFO: Added tournament!
+[22:31:09.604] INFO: addTournament worker exited
+[22:31:14.167] INFO: Add Tournament Worker started
+[22:31:14.170] INFO: uk2025.db initialized
+[22:31:14.811] INFO: Adding Front Runners #35 - Melee Singles
+[22:31:16.862] ERROR: Error when adding tournament
+[22:31:16.863] ERROR: Error adding tournament!
+[22:31:55.529] INFO: Add Tournament Worker started
+[22:31:55.533] INFO: uk2025.db initialized
+[22:31:55.998] INFO: Adding Front Runners #35 - Melee Singles
+[22:31:56.468] ERROR: Error adding tournament!
+[22:31:56.468] ERROR: Error when adding tournament
+[22:33:07.331] INFO: Add Tournament Worker started
+[22:33:07.335] INFO: uk2025.db initialized
+[22:33:07.858] INFO: Adding Front Runners #35 - Melee Singles
+[22:33:09.500] ERROR: Error adding tournament!
+[22:33:09.500] ERROR: Error when adding tournament
+[22:33:54.923] INFO: Add Tournament Worker started
+[22:33:54.927] INFO: uk2025.db initialized
+[22:33:55.668] INFO: Adding Swansea Smackdown 2 - Melee Singles
+[22:34:00.724] INFO: Add Tournament Worker ended
+[22:34:00.724] INFO: Added tournament!
+[22:34:00.726] INFO: addTournament worker exited
+[22:34:11.829] INFO: Add Tournament Worker started
+[22:34:11.833] INFO: uk2025.db initialized
+[22:34:12.605] INFO: Adding Craicdown 13 - Melee Singles (1v1)
+[22:34:26.402] INFO: Add Tournament Worker ended
+[22:34:26.403] INFO: Added tournament!
+[22:34:26.405] INFO: addTournament worker exited
+[22:34:44.625] INFO: Add Tournament Worker started
+[22:34:44.629] INFO: uk2025.db initialized
+[22:34:45.417] INFO: Adding Bristol's Basement: Wild Rift - Melee Singles
+[22:34:49.697] INFO: Add Tournament Worker ended
+[22:34:49.698] INFO: Added tournament!
+[22:34:49.700] INFO: addTournament worker exited
+[22:34:58.011] INFO: Add Tournament Worker started
+[22:34:58.015] INFO: uk2025.db initialized
+[22:34:58.630] INFO: Adding STITCHED UP 4 - Melee Singles
+[22:35:11.270] INFO: Add Tournament Worker ended
+[22:35:11.270] INFO: Added tournament!
+[22:35:11.273] INFO: addTournament worker exited
+[22:35:19.340] INFO: Add Tournament Worker started
+[22:35:19.344] INFO: uk2025.db initialized
+[22:35:19.952] INFO: Adding Athina: Shipwrecked - Melee Singles
+[22:35:39.073] INFO: Add Tournament Worker ended
+[22:35:39.073] INFO: Added tournament!
+[22:35:39.279] INFO: addTournament worker exited
+[22:36:01.831] INFO: Add Tournament Worker started
+[22:36:01.835] INFO: uk2025.db initialized
+[22:36:02.517] INFO: Adding Bristol's The Basement Before Christmas 3: Die Hard - Melee Singles
+[22:36:09.293] INFO: Add Tournament Worker ended
+[22:36:09.293] INFO: Added tournament!
+[22:36:09.296] INFO: addTournament worker exited
+[22:38:13.254] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:38:13.259] INFO: uk2025.db initialized
+[22:38:20.391] INFO: Add Tournament Worker started
+[22:38:20.395] INFO: uk2025.db initialized
+[22:38:21.117] INFO: Adding Front Runners #35 - Melee Singles
+[22:38:21.621] ERROR: Error when adding tournament
+[22:38:21.622] ERROR: TypeError: Cannot read properties of undefined (reading 'entrant')
+[22:38:21.622] ERROR: Error adding tournament!
+[22:39:41.460] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:39:41.466] INFO: uk2025.db initialized
+[22:39:48.460] INFO: Add Tournament Worker started
+[22:39:48.464] INFO: uk2025.db initialized
+[22:39:49.174] INFO: Adding Front Runners #35 - Melee Singles
+[22:39:50.849] ERROR: Error when adding tournament
+[22:39:50.849] ERROR: ReferenceError: entrant is not defined
+[22:39:50.849] ERROR: Error adding tournament!
+[22:40:24.963] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:40:24.970] INFO: uk2025.db initialized
+[22:40:31.624] INFO: Add Tournament Worker started
+[22:40:31.628] INFO: uk2025.db initialized
+[22:40:32.371] INFO: Adding Front Runners #35 - Melee Singles
+[22:40:32.851] ERROR: Error when adding tournament
+[22:40:32.851] ERROR: TypeError: Cannot read properties of undefined (reading 'entrant')
+[22:40:32.852] ERROR: Error adding tournament!
+[22:41:29.188] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:41:29.202] INFO: uk2025.db initialized
+[22:41:34.997] INFO: Add Tournament Worker started
+[22:41:35.000] INFO: uk2025.db initialized
+[22:41:35.519] INFO: Adding Front Runners #35 - Melee Singles
+[22:42:10.885] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:42:10.897] INFO: uk2025.db initialized
+[22:42:17.952] INFO: Add Tournament Worker started
+[22:42:17.956] INFO: uk2025.db initialized
+[22:42:18.462] INFO: Adding Front Runners #35 - Melee Singles
+[22:42:19.067] ERROR: Error when adding tournament
+[22:42:19.067] ERROR: Error adding tournament!
+[22:43:13.731] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:43:13.738] INFO: uk2025.db initialized
+[22:43:20.500] INFO: Add Tournament Worker started
+[22:43:20.503] INFO: uk2025.db initialized
+[22:43:21.002] INFO: Adding Front Runners #35 - Melee Singles
+[22:43:25.954] INFO: Add Tournament Worker ended
+[22:43:25.954] INFO: Added tournament!
+[22:43:25.957] INFO: addTournament worker exited
+[22:44:19.065] INFO: Export H2H Worker started
+[22:44:19.069] INFO: uk2025.db initialized
+[22:49:44.885] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[22:49:44.890] INFO: uk2025.db initialized
+[22:49:47.707] INFO: Export H2H Worker started
+[22:49:47.711] INFO: uk2025.db initialized
+[22:57:49.089] INFO: Finished H2H output!
+[22:57:49.089] INFO: Export H2H Worker ended
+[22:57:49.089] INFO: Exported H2H to 2025-12-31T22-57-49-uk2025.csv
+[22:57:49.093] INFO: exportH2H worker exited
+[21:06:52.130] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[21:06:52.264] INFO: uk2025.db initialized
+[21:07:05.320] INFO: Add Tournament Worker started
+[21:07:05.324] INFO: uk2025.db initialized
+[21:07:05.918] INFO: Adding Big Fish 100 - Melee Singles
+[21:07:11.405] INFO: Added tournament!
+[21:07:11.404] INFO: Add Tournament Worker ended
+[21:07:11.455] INFO: addTournament worker exited
+[21:25:35.040] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[21:25:35.045] INFO: uk2025.db initialized

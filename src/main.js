@@ -156,8 +156,8 @@ ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
     return new Promise((resolve, reject) => {
         const worker = new Worker(path.join(__dirname, "dbExportH2H.js"), {
             workerData: {
-                startDate: startDate,
-                endDate: endDate,
+                startDate: startDate || 0,
+                endDate: endDate ||  Number.MAX_SAFE_INTEGER,
                 config: global.config
             },
         });

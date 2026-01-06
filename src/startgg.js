@@ -153,6 +153,7 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 									}
 								}
 								displayScore
+								completedAt
 								winnerId
 							}
 						}

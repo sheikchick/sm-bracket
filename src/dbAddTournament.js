@@ -52,6 +52,7 @@ database.initDB(global.config.database).then(async () => {
         completed: true
     });
     logging.outputError("Error when adding tournament")
+    console.error(e)
 })
 
 const addTournament = async (eventID) => {
@@ -79,7 +80,7 @@ const addTournament = async (eventID) => {
             if(eventResult.data.hasOwnProperty("event")) {
             return Promise.all(eventResult.data.event.sets.nodes.map((set) => {
                 /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually ecist */
-                if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null)) {
+                if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null) && set.slots.length >= 2) {
                     database.addPlayer({
                         slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
                         name: set.slots[0].entrant.participants[0].gamerTag || set.slots[0].entrant.name
@@ -97,7 +98,7 @@ const addTournament = async (eventID) => {
                         p1slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
                         p2slug: set.slots[1].entrant.participants[0].user?.discriminator || "00000000",
                         winner: set.winnerId === set.slots[0].entrant.id ? 1 : 2,
-                        time: set.completedAt,
+                        date: set.completedAt,
                         ignore: false
                     }, () => { global.numSets++ })
                 } else {

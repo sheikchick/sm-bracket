@@ -59,3 +59,8 @@ csv/
 config.json
 out/
 dist/
+misc/
+stats/
+startggStats.js
+reader.js
+players.js
