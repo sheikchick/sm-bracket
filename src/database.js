@@ -1,5 +1,5 @@
 const sqlite3 = require('sqlite3').verbose();
-const fs = require("fs");
+const fs = require("node:fs/promises");
 const path = require('path');
 
 const logging = require("./logging.js");
@@ -441,38 +441,43 @@ exports.exportH2H = (startDate, endDate) => new Promise((resolve, reject) => {
     let csvContent = "data:text/csv;charset=utf-8,";
     let n1 = 0
     let n2 = 0
-    db.all(`SELECT * FROM Player `, async (err, players) => {
-        //Identifier rows
-        n1 = players.length
-        for (let player of players) {
-            csvContent += `,${player.Slug}`;
-        }
-        csvContent += "\r\n,"
-        for (let player of players) {
-            csvContent += `,${player.Name.replaceAll(",", "")}`;
-        }
-        csvContent += "\r\n"
-        //Player rows
-        for (let player of players) {
-            csvContent += `${player.Slug},${player.Name.replaceAll(",", "")}`
-            for (let opponent of players) {
-                let score = await getScore(player, opponent, startDate, endDate)
-                csvContent += `,${score}`
+    fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true }).then(() => {
+        db.all(`SELECT * FROM Player `, async (err, players) => {
+            //Identifier rows
+            n1 = players.length
+            for (let player of players) {
+                csvContent += `,${player.Slug}`;
+            }
+            csvContent += "\r\n,"
+            for (let player of players) {
+                csvContent += `,${player.Name.replaceAll(",", "")}`;
             }
             csvContent += "\r\n"
-            console.log(`${++n2}/${n1}`)
-        }
-        const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
-
-        fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent, err => {
-            if (err) {
-                logging.outputError(err)
-            } else {
-                logging.output("Finished H2H output!")
-                resolve(`${date}-${global.config.database}.csv`)
+            //Player rows
+            for (let player of players) {
+                csvContent += `${player.Slug},${player.Name.replaceAll(",", "")}`
+                for (let opponent of players) {
+                    let score = await getScore(player, opponent, startDate, endDate)
+                    csvContent += `,${score}`
+                }
+                csvContent += "\r\n"
+                console.log(`${++n2}/${n1}`)
             }
+            const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
+
+            fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent)
+                .then(() => {
+                    logging.output("Finished H2H output!")
+                    resolve(`${date}-${global.config.database}.csv`)
+                })
+                .catch(e => {
+                    logging.outputError(e)
+                })
         })
     })
+        .catch(e => {
+            logging.outputError(e)
+        })
 })
 
 const getScore = (player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INTEGER) => new Promise((resolve, reject) => {
@@ -481,24 +486,20 @@ const getScore = (player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INT
     }
     let p1Score = 0
     let p2Score = 0
-    db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Date BETWEEN ? AND ?`, [player.Slug, opponent.Slug, startDate, endDate], (err, p1Matches) => {
+    db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Ignore = ? AND Date BETWEEN ? AND ?`, [player.Slug, opponent.Slug, false, startDate, endDate], (err, p1Matches) => {
         for (let match of p1Matches) {
-            if (!match.Ignore) {
-                if (match.Winner === 1) {
-                    p1Score++
-                } else if (match.Winner === 2) {
-                    p2Score++
-                }
+            if (match.Winner === 1) {
+                p1Score++
+            } else if (match.Winner === 2) {
+                p2Score++
             }
         }
-        db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Date BETWEEN ? AND ?`, [opponent.Slug, player.Slug, startDate, endDate], (err, matches) => {
+        db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Ignore = ? AND Date BETWEEN ? AND ?`, [opponent.Slug, player.Slug, false, startDate, endDate], (err, matches) => {
             for (let match of matches) {
-                if (!match.Ignore) {
-                    if (match.Winner === 1) {
-                        p2Score++
-                    } else if (match.Winner === 2) {
-                        p1Score++
-                    }
+                if (match.Winner === 1) {
+                    p2Score++
+                } else if (match.Winner === 2) {
+                    p1Score++
                 }
             }
             resolve(`${p1Score} - ${p2Score}`)

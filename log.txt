@@ -437,3 +437,99 @@
 [21:07:11.455] INFO: addTournament worker exited
 [21:25:35.040] INFO: Config read - D:\SSBM\sm_bracket\config.json
 [21:25:35.045] INFO: uk2025.db initialized
+[23:26:22.542] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:26:22.548] INFO: uk2025.db initialized
+[23:26:36.781] INFO: Export H2H Worker started
+[23:26:36.785] INFO: uk2025.db initialized
+[23:34:55.317] INFO: Finished H2H output!
+[23:34:55.317] INFO: Export H2H Worker ended
+[23:34:55.318] INFO: Exported H2H to 2026-01-21T23-34-55-uk2025.csv
+[23:34:55.323] INFO: exportH2H worker exited
+[23:36:18.617] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:36:18.623] INFO: uk2025.db initialized
+[23:36:20.879] INFO: Export H2H Worker started
+[23:36:20.884] INFO: uk2025.db initialized
+[23:37:32.339] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:37:32.345] INFO: uk2025.db initialized
+[23:37:34.604] INFO: Export H2H Worker started
+[23:37:34.607] INFO: uk2025.db initialized
+[23:38:06.483] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:38:06.489] INFO: uk2025.db initialized
+[23:38:08.374] INFO: Export H2H Worker started
+[23:38:08.378] INFO: uk2025.db initialized
+[23:38:46.286] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:38:46.291] INFO: uk2025.db initialized
+[23:38:52.885] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:38:52.890] INFO: uk2025.db initialized
+[23:38:54.596] INFO: Export H2H Worker started
+[23:38:54.600] INFO: uk2025.db initialized
+[23:39:09.256] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:39:09.268] INFO: uk2025.db initialized
+[23:39:10.974] INFO: Export H2H Worker started
+[23:39:10.978] INFO: uk2025.db initialized
+[23:39:34.337] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:39:34.342] INFO: uk2025.db initialized
+[23:39:36.245] INFO: Export H2H Worker started
+[23:39:36.249] INFO: uk2025.db initialized
+[23:40:40.962] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:40:40.968] INFO: uk2025.db initialized
+[23:40:43.405] INFO: Export H2H Worker started
+[23:40:43.409] INFO: uk2025.db initialized
+[23:40:59.044] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:40:59.049] INFO: uk2025.db initialized
+[23:41:00.804] INFO: Export H2H Worker started
+[23:41:00.808] INFO: uk2025.db initialized
+[23:47:24.375] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:47:24.390] INFO: uk2025.db initialized
+[23:47:26.481] INFO: Export H2H Worker started
+[23:47:26.485] INFO: uk2025.db initialized
+[23:48:12.837] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:48:12.845] INFO: uk2025.db initialized
+[23:48:16.203] INFO: Export H2H Worker started
+[23:48:16.207] INFO: uk2025.db initialized
+[23:49:48.317] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:49:48.335] INFO: uk2025.db initialized
+[23:49:52.377] INFO: Export H2H Worker started
+[23:49:52.381] INFO: uk2025.db initialized
+[23:55:14.168] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:55:14.173] INFO: uk2025.db initialized
+[23:55:17.009] INFO: Export H2H Worker started
+[23:55:17.012] INFO: uk2025.db initialized
+[23:56:31.193] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:56:31.210] INFO: uk2025.db initialized
+[23:56:42.295] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[23:56:42.295] INFO: Updated config
+[23:56:42.499] INFO: scotland2025.db initialized
+[23:56:42.499] INFO: Initialised new DB
+[23:57:35.753] INFO: Add Tournament Worker started
+[23:57:35.756] INFO: scotland2025.db initialized
+[23:57:36.322] INFO: Adding Merchant City Melee #2 - Melee Singles
+[23:57:38.771] INFO: Add Tournament Worker ended
+[23:57:38.772] INFO: Added tournament!
+[23:57:38.775] INFO: addTournament worker exited
+[23:57:44.894] INFO: Add Tournament Worker started
+[23:57:44.897] INFO: scotland2025.db initialized
+[23:57:45.713] INFO: Adding Merchant City Melee #3 - Melee Singles
+[23:57:50.322] INFO: Add Tournament Worker ended
+[23:57:50.322] INFO: Added tournament!
+[23:57:50.324] INFO: addTournament worker exited
+[23:57:53.677] INFO: Export H2H Worker started
+[23:57:53.681] INFO: scotland2025.db initialized
+[23:57:53.976] ERROR: ReferenceError: nq is not defined
+[23:57:53.976] INFO: exportH2H worker exited
+[23:58:06.135] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[23:58:06.140] INFO: scotland2025.db initialized
+[23:58:08.156] INFO: Export H2H Worker started
+[23:58:08.160] INFO: scotland2025.db initialized
+[23:58:08.457] INFO: Finished H2H output!
+[23:58:08.458] INFO: Export H2H Worker ended
+[23:58:08.458] INFO: Exported H2H to 2026-01-21T23-58-08-scotland2025.csv
+[23:58:08.461] INFO: exportH2H worker exited
+[17:12:10.045] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:12:11.165] INFO: scotland2025.db initialized
+[17:12:15.554] INFO: Export H2H Worker started
+[17:12:15.558] INFO: scotland2025.db initialized
+[17:12:15.946] INFO: Finished H2H output!
+[17:12:15.946] INFO: Export H2H Worker ended
+[17:12:15.946] INFO: Exported H2H to 2026-01-22T17-12-15-scotland2025.csv
+[17:12:16.004] INFO: exportH2H worker exited
