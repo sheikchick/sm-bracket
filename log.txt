@@ -533,3 +533,105 @@
 [17:12:15.946] INFO: Export H2H Worker ended
 [17:12:15.946] INFO: Exported H2H to 2026-01-22T17-12-15-scotland2025.csv
 [17:12:16.004] INFO: exportH2H worker exited
+[17:32:07.456] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:32:07.734] INFO: scotland2025.db initialized
+[17:32:12.718] INFO: Export H2H Worker started
+[17:32:12.722] INFO: scotland2025.db initialized
+[17:32:13.133] INFO: Finished H2H output!
+[17:32:13.133] INFO: Export H2H Worker ended
+[17:32:13.134] INFO: Exported H2H to 2026-01-22T17-32-13-scotland2025.csv
+[17:32:13.179] INFO: exportH2H worker exited
+[17:32:57.201] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:32:57.209] INFO: scotland2025.db initialized
+[17:32:59.507] INFO: Export H2H Worker started
+[17:32:59.511] INFO: scotland2025.db initialized
+[17:32:59.561] ERROR: TypeError: player.Name.replaceall is not a function
+[17:32:59.564] INFO: exportH2H worker exited
+[17:33:07.559] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:33:07.564] INFO: scotland2025.db initialized
+[17:33:09.433] INFO: Export H2H Worker started
+[17:33:09.437] INFO: scotland2025.db initialized
+[17:33:09.755] INFO: Finished H2H output!
+[17:33:09.756] INFO: Export H2H Worker ended
+[17:33:09.756] INFO: Exported H2H to 2026-01-22T17-33-09-scotland2025.csv
+[17:33:09.759] INFO: exportH2H worker exited
+[17:34:01.367] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:34:01.371] INFO: scotland2025.db initialized
+[17:34:03.491] INFO: Export H2H Worker started
+[17:34:03.495] INFO: scotland2025.db initialized
+[17:34:03.797] INFO: Finished H2H output!
+[17:34:03.797] INFO: Export H2H Worker ended
+[17:34:03.797] INFO: Exported H2H to 2026-01-22T17-34-03-scotland2025.csv
+[17:34:03.799] INFO: exportH2H worker exited
+[17:35:17.369] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:35:17.377] INFO: scotland2025.db initialized
+[17:35:21.055] INFO: Loading sets for merchant-city-melee-3
+[17:35:21.056] INFO: 69 sets obtained for merchant-city-melee-3
+[17:35:36.875] INFO: Loading sets for merchant-city-melee-3
+[17:35:36.876] INFO: 69 sets obtained for merchant-city-melee-3
+[17:46:55.129] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:46:55.134] INFO: scotland2025.db initialized
+[17:47:13.204] INFO: Loading sets for merchant-city-melee-3
+[17:47:13.206] INFO: 69 sets obtained for merchant-city-melee-3
+[17:47:33.049] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[17:47:33.049] INFO: Updated config
+[17:47:33.238] INFO: test.db initialized
+[17:47:33.238] INFO: Initialised new DB
+[17:49:26.586] INFO: Add Tournament Worker started
+[17:49:26.589] INFO: test.db initialized
+[17:49:27.180] INFO: Adding sm-stream test tournament - FD Starter
+[17:49:28.096] INFO: Add Tournament Worker ended
+[17:49:28.097] INFO: Added tournament!
+[17:49:28.099] INFO: addTournament worker exited
+[17:49:34.829] INFO: Export H2H Worker started
+[17:49:34.833] INFO: test.db initialized
+[17:49:34.838] INFO: Finished H2H output!
+[17:49:34.838] INFO: Export H2H Worker ended
+[17:49:34.838] INFO: Exported H2H to 2026-01-22T17-49-34-test.csv
+[17:49:34.840] INFO: exportH2H worker exited
+[17:50:46.971] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[17:50:46.971] INFO: Updated config
+[17:50:46.973] INFO: scotland2025.db initialized
+[17:50:46.973] INFO: Initialised new DB
+[17:50:51.084] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[17:50:51.084] INFO: Updated config
+[17:50:51.247] INFO: scotland25.db initialized
+[17:50:51.247] INFO: Initialised new DB
+[17:51:13.797] INFO: Config wrote - D:\SSBM\sm_bracket\config.json
+[17:51:13.797] INFO: Updated config
+[17:51:13.799] INFO: test.db initialized
+[17:51:13.799] INFO: Initialised new DB
+[17:51:22.758] INFO: Export H2H Worker started
+[17:51:22.762] INFO: test.db initialized
+[17:51:22.769] INFO: Finished H2H output!
+[17:51:22.769] INFO: Export H2H Worker ended
+[17:51:22.769] INFO: Exported H2H to 2026-01-22T17-51-22-test.csv
+[17:51:22.771] INFO: exportH2H worker exited
+[17:51:40.398] INFO: Export H2H Worker started
+[17:51:40.402] INFO: test.db initialized
+[17:51:40.415] INFO: Finished H2H output!
+[17:51:40.415] INFO: Export H2H Worker ended
+[17:51:40.416] INFO: Exported H2H to 2026-01-22T17-51-40-test.csv
+[17:51:40.418] INFO: exportH2H worker exited
+[17:51:44.000] INFO: Export H2H Worker started
+[17:51:44.004] INFO: test.db initialized
+[17:51:44.009] INFO: Finished H2H output!
+[17:51:44.009] INFO: Export H2H Worker ended
+[17:51:44.010] INFO: Exported H2H to 2026-01-22T17-51-44-test.csv
+[17:51:44.012] INFO: exportH2H worker exited
+[17:53:05.256] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:53:05.260] INFO: test.db initialized
+[17:53:09.004] INFO: Export H2H Worker started
+[17:53:09.007] INFO: test.db initialized
+[17:53:09.013] INFO: Finished H2H output!
+[17:53:09.013] INFO: Export H2H Worker ended
+[17:53:09.013] INFO: Exported H2H to 2026-01-22T17-53-09-test.csv
+[17:53:09.016] INFO: exportH2H worker exited
+[17:53:24.225] INFO: Config read - D:\SSBM\sm_bracket\config.json
+[17:53:24.229] INFO: test.db initialized
+[17:53:32.322] INFO: Export H2H Worker started
+[17:53:32.326] INFO: test.db initialized
+[17:53:32.332] INFO: Finished H2H output!
+[17:53:32.332] INFO: Export H2H Worker ended
+[17:53:32.332] INFO: Exported H2H to 2026-01-22T17-53-32-test.csv
+[17:53:32.334] INFO: exportH2H worker exited

@@ -1,7 +1,7 @@
 {
   "name": "sm-bracket",
   "productName": "sm-bracket",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "sm-bracket",
   "main": "src/main.js",
   "bin": "src/main.js",

@@ -153,11 +153,12 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
 })
 
 ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
+    console.log(startDate)
     return new Promise((resolve, reject) => {
         const worker = new Worker(path.join(__dirname, "dbExportH2H.js"), {
             workerData: {
-                startDate: startDate || 0,
-                endDate: endDate ||  Number.MAX_SAFE_INTEGER,
+                startDate: startDate/1000 || 0,
+                endDate: endDate/1000 ||  Number.MAX_SAFE_INTEGER,
                 config: global.config
             },
         });
