@@ -8,7 +8,7 @@ contextBridge.exposeInMainWorld('electron', {
     tournamentProgress: (id) => ipcRenderer.invoke("tournamentProgress", id),
     loadTournamentSets: (slug) => ipcRenderer.invoke("loadTournamentSets", slug),
     deleteTournament: (slug) => ipcRenderer.invoke("deleteTournament", slug),
-    exportH2H: (filePath, startDate, endDate) => ipcRenderer.invoke("exportH2H", filePath, startDate, endDate), //??? filePath
+    exportH2H: (startDate, endDate, yBound, xBound) => ipcRenderer.invoke("exportH2H", startDate, endDate, yBound, xBound), //??? filePath
     calculateGlicko: () => ipcRenderer.invoke("calculateGlicko"),
     getConfig: () => ipcRenderer.invoke("getConfig"),
     updateConfig: (data) => ipcRenderer.invoke("updateConfig", data)

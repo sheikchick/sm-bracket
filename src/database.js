@@ -1,4 +1,3 @@
-const sqlite3 = require('sqlite3').verbose();
 const fs = require("node:fs/promises");
 const path = require('path');
 
@@ -10,83 +9,70 @@ var db;
 exports.CSVDIRECTORY = "csv/";
 exports.DBDIRECTORY = "data/";
 
-exports.debug = () => {
-    db.all(`SELECT * FROM Player `, (err, res) => {
-        for (let player of res) {
-            db.all(`SELECT * FROM Match WHERE P1Slug = ? OR P2Slug = ?`, [player.Slug, player.Slug], (err, res) => {
-                logging.output(`[${player.Slug}] ${player.Name} - ${res.length}`)
-            })
-        }
-    })
-
-}
-
 exports.initDB = (name) => new Promise((resolve, reject) => {
     dbName = name
-
-    db = new sqlite3.Database(path.join(global.rootPath, this.DBDIRECTORY, `${name}.db`));
-
-    db.serialize(() => {
-        db.run(`
-        CREATE TABLE if NOT EXISTS Player (
-            Slug CHAR(8) PRIMARY KEY,
-            Name TEXT,
-            Country TEXT,
-            Character INTEGER,
-            Rating INTEGER,
-            Ignore BOOLEAN
-        )`, (e) => { e && reject(e) })
-        db.run(`
-        CREATE TABLE if NOT EXISTS NameAlias (
-            Slug CHAR(8),
-            Name TEXT,
-            PRIMARY KEY (Slug, Name),
-            FOREIGN KEY (Slug) REFERENCES Player(Slug)
-        )`, (e) => { e && reject(e) })
-        db.run(`
-        CREATE TABLE if NOT EXISTS SlugAlias (
-            MappedSlug CHAR(8) PRIMARY KEY,
-            MainSlug CHAR(8) NOT NULL,
-            FOREIGN KEY (MainSlug) REFERENCES Player(Slug)
-        )`, (e) => { e && reject(e) })
-        db.run(`CREATE TABLE if NOT EXISTS Match (
-            MatchID TEXT PRIMARY KEY,
-            TournamentSlug TEXT,
-            Phase TEXT,
-            Round TEXT,
-            P1Slug CHAR(8),
-            P2Slug CHAR(8),
-            Winner INTEGER,
-            Date INTEGER,
-            Ignore BOOLEAN,
-            FOREIGN KEY (TournamentSlug) REFERENCES Tournament(Slug),
-            FOREIGN KEY (P1Slug) REFERENCES Player(Slug),
-            FOREIGN KEY (P1Slug) REFERENCES Player(Slug)
-        )`, (e) => { e && reject(e) })
-        db.run(`
-        CREATE TABLE if NOT EXISTS Tournament (
-            Slug TEXT PRIMARY KEY,
-            Name TEXT,
-            Date TEXT,
-            Attendees INTEGER
-        )`, (e) => { e && reject(e) })
-        db.run(`
-        CREATE TABLE if NOT EXISTS TournamentPlacing (
-            PlayerSlug CHAR(8),
-            TournamentSlug TEXT,
-            Placement INTEGER,
-            PRIMARY KEY (PlayerSlug, TournamentSlug),
-            FOREIGN KEY (PlayerSlug) REFERENCES Player(Slug),
-            FOREIGN KEY (TournamentSlug) REFERENCES Tournament(Slug)
-        );`, (e) => {
-            if (e) {
-                reject(e)
-            } else {
-                logging.output(`${name}.db initialized`)
-                resolve();
-            }
-        })
-    })
+    db = require("better-sqlite3")(path.join(global.rootPath, this.DBDIRECTORY, `${name}.db`))
+    db.pragma('journal_mode = WAL');
+    try {
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS Player (
+                slug CHAR(8) PRIMARY KEY,
+                name TEXT,
+                country TEXT,
+                character INTEGER,
+                rating INTEGER,
+                ignore BOOLEAN
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS NameAlias (
+                slug CHAR(8),
+                name TEXT,
+                PRIMARY KEY (slug, name),
+                FOREIGN KEY (slug) REFERENCES Player(slug)
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS SlugAlias (
+                mappedSlug CHAR(8) PRIMARY KEY,
+                mainSlug CHAR(8) NOT NULL,
+                FOREIGN KEY (mainSlug) REFERENCES Player(slug)
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS Tournament (
+                slug TEXT PRIMARY KEY,
+                name TEXT,
+                date TEXT,
+                attendees INTEGER
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS Match (
+                matchId TEXT PRIMARY KEY,
+                tournamentSlug TEXT,
+                phase TEXT,
+                round TEXT,
+                p1Slug CHAR(8),
+                p2Slug CHAR(8),
+                winner INTEGER,
+                date INTEGER,
+                ignore BOOLEAN,
+                FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug),
+                FOREIGN KEY (p1Slug) REFERENCES Player(slug),
+                FOREIGN KEY (p1Slug) REFERENCES Player(slug)
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS TournamentPlacing (
+                playerSlug CHAR(8),
+                tournamentSlug TEXT,
+                placement INTEGER,
+                PRIMARY KEY (playerSlug, tournamentSlug),
+                FOREIGN KEY (playerSlug) REFERENCES Player(slug),
+                FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug)
+            );`).run()
+        logging.output(`${name}.db initialized`)
+        resolve()
+    } catch (err) {
+        logging.output(`${name}.db failed to initialize`)
+        reject()
+    }
 });
 
 /*
@@ -94,175 +80,131 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
 */
 
 exports.addTournament = (tournament) => new Promise((resolve, reject) => {
-    db.run(
-        `INSERT INTO Tournament(Slug, Name, Date, Attendees) VALUES (?,?,?,?)`,
-        [
-            tournament.slug,
-            tournament.name,
-            tournament.date,
-            tournament.attendees
-        ],
-        (err) => {
-            if (!err) {
-                resolve()
-            } else {
-                resolve(err)
-            }
-        }
-    )
+    try {
+        db.prepare(`INSERT INTO Tournament(slug, name, date, attendees) VALUES (?,?,?,?)`)
+            .run(
+                tournament.slug,
+                tournament.name,
+                tournament.date,
+                tournament.attendees
+            )
+        resolve()
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 })
 
 exports.addPlayer = (player) => new Promise((resolve, reject) => {
-    db.run(
-        `INSERT INTO Player(Slug, Name, Country, Character, Rating, Ignore) VALUES (?,?,?,?,?,?)`,
-        [
-            player.slug || "00000000",
-            player.slug ? player.name : "",
-            player.country || null,
-            player.character || 0,
-            player.rating || 0,
-            player.ignore || false
-        ],
-        (err) => {
-            if (!err) {
-                addNameAlias(player);
-                resolve()
-            } else {
-                resolve(err)
-            }
-        }
-    )
+    try {
+        db.prepare(`INSERT INTO Player(slug, name, country, character, rating, ignore) VALUES (?,?,?,?,?,?)`)
+            .run(
+                player.slug || "00000000",
+                player.slug ? player.name : "",
+                player.country || null,
+                player.character || 0,
+                player.rating || 0,
+                player.ignore ? 0 : 1
+            )
+        addNameAlias(player);
+        resolve()
+    } catch (err) {
+        resolve(err)
+    }
 })
 
 exports.updatePlayer = (player) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Player WHERE Slug = ?`,
-        player.slug,
-        (err, res) => {
-            let updated = 0
-            let updatedPlayer = player;
-            if (res.length > 0) {
-                updated = 1
-                updatedPlayer = {
-                    slug: res[0].Slug,
-                    name: player.name || res[0].Name,
-                    country: player.country || res[0].Country,
-                    character: player.character || res[0].Character,
-                    rating: player.rating || res[0].Rating,
-                    ignore: player.ignore || res[0].Color
-                }
-            }
-            addNameAlias(player);
-            db.run(
-                `REPLACE INTO Player(Slug, Name, Country, Character, Rating, Ignore) VALUES (?,?,?,?,?,?)`,
-                [
-                    updatedPlayer.slug,
-                    updatedPlayer.name,
-                    updatedPlayer.country,
-                    updatedPlayer.character,
-                    updatedPlayer.rating,
-                    updatedPlayer.ignore
-                ], (err) => {
-                    if (!err) {
-                        resolve()
-                    } else {
-                        resolve(err)
-                    }
-                }
-            )
-        })
+    try {
+        let dbPlayer = db.prepare(`SELECT * FROM Player WHERE slug = ?`)
+            .get(player.slug)
+        dbPlayer = { ...dbPlayer, ...player }
+        db.prepare(`REPLACE INTO Player(slug, name, country, character, rating, ignore) VALUES (?,?,?,?,?,?)`).run(
+            dbPlayer.slug,
+            dbPlayer.name,
+            dbPlayer.country,
+            dbPlayer.character,
+            dbPlayer.rating,
+            dbPlayer.ignore
+        )
+        resolve()
+    } catch (err) {
+        resolve(err)
+    }
 });
 
 //Faster query for simply updating ratings
 exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
-    db.run(`UPDATE Player SET Rating = ? WHERE Slug = ?`,
-        [
-            player.rating,
-            player.slug
-        ], (err) => {
-            if (!err) {
-                resolve()
-            } else {
-                resolve(err)
-            }
-        }
-    )
+    try {
+        db.prepare(`UPDATE Player SET Rating = ? WHERE slug = ?`)
+            .run(
+                player.rating,
+                player.slug
+            )
+        resolve()
+    } catch (err) {
+        resolve(err)
+    }
 });
 
 const addNameAlias = (player) => {
-    db.run(
-        `INSERT INTO NameAlias(Slug, Name) VALUES (?,?)`,
-        [
-            player.slug,
-            player.name
-        ],
-        (err) => {
-        }
-    )
+    try {
+        db.prepare(`INSERT INTO NameAlias(slug, name) VALUES (?,?)`)
+            .run(
+                player.slug,
+                player.name
+            )
+    } catch (err) {
+        console.error(err)
+    }
 }
 
 exports.getSlugAlias = (slug) => {
-    db.get(`SELECT * FROM SlugAlias WHERE MappedSlug = ?`,
-        slug,
-        (err) => {
-            if (err) {
-                resolve(slug)
-            } else {
-                resolve(res.MainSlug || slug);
-            }
-        });
+    try {
+        let mainSlug = db.prepare(`SELECT mainSlug FROM SlugAlias WHERE mappedSlug = ?`).get(slug)
+        return (mainSlug || slug)
+    } catch (err) {
+        return (slug)
+    }
 }
 
 //TODO: setSlugAlias
 
 exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
-    db.run(
-        `INSERT INTO Match(MatchID, TournamentSlug, Phase, Round, P1Slug, P2Slug, Winner, Date, Ignore) VALUES (?,?,?,?,?,?,?,?,?)`,
-        [
-            match.matchID,
-            match.tournamentSlug,
-            match.phase,
-            match.round,
-            match.p1slug,
-            match.p2slug,
-            match.winner,
-            match.date,
-            match.ignore || false
-        ],
-        (err) => {
-            callback()
-            if (!err) {
-                resolve()
-            } else {
-                if (err.errno !== 19) {
-                    logging.outputError(err)
-                }
-                resolve(err)
-            }
-        }
-    )
+    try {
+        db.prepare(`INSERT INTO Match(matchId, tournamentSlug, phase, round, p1Slug, p2Slug, winner, date, ignore) VALUES (?,?,?,?,?,?,?,?,?)`)
+            .run(
+                match.matchId,
+                match.tournamentSlug,
+                match.phase,
+                match.round,
+                match.p1Slug,
+                match.p2Slug,
+                match.winner,
+                match.date,
+                match.ignore ? 1 : 0
+            )
+        callback()
+        resolve()
+    } catch (err) {
+        callback()
+        resolve(err)
+    }
 })
 
 exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
-    db.run(
-        `REPLACE INTO TournamentPlacing(PlayerSlug, TournamentSlug, Placement) VALUES (?,?,?)`,
-        [
-            placing.playerSlug,
-            placing.tournamentSlug,
-            placing.placement,
-        ],
-        (err) => {
-            if (!err) {
-                callback()
-                resolve()
-            } else {
-                if (err.errno !== 19) {
-                    logging.outputError(err)
-                }
-                callback()
-                resolve(err)
-            }
-        }
-    )
+    try {
+        db.prepare(`REPLACE INTO TournamentPlacing(playerSlug, tournamentSlug, placement) VALUES (?,?,?)`)
+            .run(
+                placing.playerSlug,
+                placing.tournamentSlug,
+                placing.placement,
+            )
+        callback()
+        resolve()
+    } catch (err) {
+        callback()
+        resolve(err)
+    }
 })
 
 /*
@@ -270,276 +212,243 @@ exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
 */
 
 exports.deleteTournament = (tournamentSlug) => new Promise((resolve, reject) => {
-    //This is silly but db.serialize() kinda sucks
-    db.run(`DELETE FROM TournamentPlacing WHERE TournamentSlug = ?`,
-        tournamentSlug,
-        function (e) {
-            if (e) {
-                reject(e)
-            } else {
-                db.run(`DELETE FROM Match WHERE TournamentSlug = ?`,
-                    tournamentSlug,
-                    function (e) {
-                        if (e) {
-                            reject(e)
-                        } else {
-                            db.run(`DELETE FROM Tournament WHERE Slug = ?`,
-                                tournamentSlug,
-                                function (e) {
-                                    if (e) {
-                                        reject(e)
-                                    } else {
-                                        resolve()
-                                    }
-                                }
-                            )
-                        }
-                    }
-                )
-            }
-        }
-    )
+    try {
+        db.prepare(`DELETE FROM TournamentPlacing WHERE tournamentSlug = ?`).run(tournamentSlug)
+        db.prepare(`DELETE FROM Match WHERE tournamentSlug = ?`).run(tournamentSlug)
+        db.prepare(`DELETE FROM Tournament WHERE slug = ?`).run(tournamentSlug)
+        resolve()
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 })
 
 exports.resetPlayerRatings = () => new Promise((resolve, reject) => {
-    db.all(`UPDATE Player SET Rating = 0`,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        db.prepare(`UPDATE Player SET rating = 0`).run()
+        resolve()
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 /*
     GET VALUES
 */
 
-exports.getAllPlayers = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Player ORDER BY Name`,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+exports.getAllPlayers = () => new Promise((resolve, reject) => {
+    try {
+        let players = db.prepare(`SELECT * FROM Player ORDER BY name`).all()
+        resolve(players)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
 exports.getPlayer = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Player WHERE Slug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let player = db.prepare(`SELECT * FROM Player WHERE slug = ?`)
+            .get(slug)
+        resolve(player)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
 exports.getPlayerMatches = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Player WHERE Slug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let matches = db.prepare(`SELECT * FROM Match WHERE p1Slug = ? OR p2Slug = ?`)
+            .all(slug, slug)
+        resolve(matches)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 exports.getPlacingsByPlayer = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM TournamentPlacing WHERE PlayerSlug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let placings = db.prepare(`SELECT * FROM TournamentPlacing WHERE playerSlug = ?`)
+            .all(slug)
+        resolve(placings)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 exports.getPlayerAttendedTournaments = (playerSlug, tournaments) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM TournamentPlacing WHERE TournamentSlug in ${formatArray(tournaments)} AND PlayerSlug = ?`,
-        [...tournaments, playerSlug],
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        db.prepare(`SELECT * FROM TournamentPlacing WHERE tournamentSlug in ${formatArray(tournaments)} AND playerSlug = ?`)
+            .all(
+                ...tournaments,
+                playerSlug
+            )
+        resolve()
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
-function formatArray(array) {
-    return `(?${",?".repeat(array.length - 1)})`
+function formatArray(a) {
+    return `(?${",?".repeat(a.length - 1)})`
 }
 
 exports.getPlayerNameAliases = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM NameAlias WHERE PlayerSlug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let aliases = db.prepare(`SELECT * FROM nameAlias WHERE playerSlug = ?`)
+            .all(slug)
+        resolve(aliases)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
 exports.getAllTournaments = () => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Tournament ORDER BY Date`,
-        [],
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let tournaments = db.prepare(`SELECT * FROM Tournament ORDER BY date`).all()
+        resolve(tournaments)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
 exports.getTournament = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Tournament WHERE Slug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let tournament = db.prepare(`SELECT * FROM Tournament WHERE slug = ?`)
+            .get(slug)
+        resolve(tournament)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
 });
 
 exports.getMatchesByTournament = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Match WHERE TournamentSlug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let matches = db.prepare(`SELECT * FROM Match WHERE tournamentSlug = ?`)
+            .all(slug)
+        resolve(matches)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 exports.getMatchesByTournamentJoined = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT Match.MatchID AS ID,
-            Match.TournamentSlug AS TournamentSlug,
-            Match.Phase AS Phase,
-            Match.Round AS Round,
-            Match.P1Slug AS P1Slug,
-            P1.Name AS P1Name,
-            Match.P2Slug AS P2Slug,
-            P2.Name AS P2Name,
-            Match.Winner AS Winner,
-            Match.Ignore AS Ignore
+    try {
+        let matches = db.prepare(
+            `SELECT Match.matchId AS id,
+            Match.tournamentSlug AS tournamentSlug,
+            Match.phase AS phase,
+            Match.round AS round,
+            Match.p1Slug AS p1Slug,
+            p1.name AS p1Name,
+            Match.p2Slug AS p2Slug,
+            p2.name AS p2Name,
+            Match.winner AS winner,
+            Match.ignore AS ignore
             FROM Match
-            LEFT JOIN Player AS P1 ON Match.P1Slug = P1.Slug
-            LEFT JOIN Player AS P2 ON Match.P2Slug = P2.Slug
-            WHERE Match.TournamentSlug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+            LEFT JOIN Player AS p1 ON Match.p1Slug = p1.slug
+            LEFT JOIN Player AS p2 ON Match.p2Slug = p2.slug
+            WHERE Match.tournamentSlug = ?`)
+            .all(slug)
+        resolve(matches)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM TournamentPlacing WHERE TournamentSlug = ?`,
-        slug,
-        (err, res) => {
-            if (err) {
-                reject(err)
-            } else {
-                resolve(res);
-            }
-        });
+    try {
+        let placings = db.prepare(`SELECT * FROM TournamentPlacing WHERE tournamentSlug = ?`)
+            .all(slug)
+        resolve(placings)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
 });
 
 /*
     COMPLEX QUERIES
 */
-exports.exportH2H = (startDate, endDate) => new Promise((resolve, reject) => {
+exports.exportH2H = (startDate, endDate, yBound=0, xBound=0) => new Promise((resolve, reject) => {
+    var startTime = Date.now()
     let csvContent = ",";
-    let n1 = 0
-    let n2 = 0
     fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true }).then(() => {
         //we only care about Rating > 0 as these are players with sets
-        db.all(`SELECT * FROM Player WHERE Rating > 0 `, async (err, players) => {
-            players.sort((a, b) => {
-                return b.Rating - a.Rating
-            })
-            //Identifier rows
-            n1 = players.length
-            for (let player of players) {
-                csvContent += `,${player.Slug}`;
-            }
-            csvContent += "\r\n,"
-            for (let player of players) {
-                csvContent += `,${player.Name.replaceAll(",", "")}`;
+        let players = db.prepare(`SELECT * FROM Player WHERE rating > 0 ORDER BY rating`).all()
+        //Identifier rows
+        let xPlayers = xBound > 0 ? players.slice(0,xBound) : players
+        for (let player of xPlayers) {
+            csvContent += `,${player.slug}`;
+        }
+        csvContent += "\r\n,"
+        for (let player of players) {
+            csvContent += `,${player.name.replaceAll(",", "")}`;
+        }
+        csvContent += "\r\n"
+        //Player rows
+        let yPlayers = yBound > 0 ? players.slice(0,yBound) : players
+        for (let player of yPlayers) {
+            csvContent += `${player.slug},${player.name.replaceAll(",", "")}`
+            for (let opponent of xPlayers) {
+                let score = getScore(player, opponent, startDate, endDate)
+                csvContent += `,${score}`
             }
             csvContent += "\r\n"
-            //Player rows
-            for (let player of players) {
-                csvContent += `${player.Slug},${player.Name.replaceAll(",", "")}`
-                for (let opponent of players) {
-                    let score = await getScore(player, opponent, startDate, endDate)
-                    csvContent += `,${score}`
-                }
-                csvContent += "\r\n"
-                //console.log(`${++n2}/${n1}`)
-            }
-            const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
+        }
+        const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
 
-            fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent)
-                .then(() => {
-                    logging.output("Finished H2H output!")
-                    resolve(`${date}-${global.config.database}.csv`)
-                })
-                .catch(e => {
-                    logging.outputError(e)
-                })
-        })
+        fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent)
+            .then(() => {
+                logging.output("Finished H2H output!")
+                var endTime = Date.now()
+                logging.log(`Export H2H took ${Math.round((endTime - startTime) / 100) / 10} seconds`)
+                resolve(`${date}-${global.config.database}.csv`)
+            })
+            .catch(e => {
+                logging.outputError(e)
+            })
     })
-        .catch(e => {
-            logging.outputError(e)
+        .catch(err => {
+            console.error(err)
         })
 })
 
-const getScore = (player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INTEGER) => new Promise((resolve, reject) => {
-    if (player.Slug === opponent.Slug) {
-        resolve("-")
+function getScore(player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INTEGER) {
+    if (player.slug === opponent.slug) {
+        return ("-")
     }
     let p1Score = 0
     let p2Score = 0
-    db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Ignore = ? AND Date BETWEEN ? AND ?`, [player.Slug, opponent.Slug, false, startDate, endDate], (err, p1Matches) => {
-        for (let match of p1Matches) {
-            if (match.Winner === 1) {
-                p1Score++
-            } else if (match.Winner === 2) {
-                p2Score++
-            }
+    let matches = db.prepare(`SELECT * FROM Match WHERE ((p1Slug = ? AND p2Slug = ?) OR (p1Slug = ? AND p2Slug = ?)) AND ignore = ? AND (date BETWEEN ? AND ?)`)
+        .all(
+            player.slug,
+            opponent.slug,
+            opponent.slug,
+            player.slug,
+            0,
+            startDate,
+            endDate
+        )
+    for (let match of matches) {
+        if ((match.p1Slug = player.slug && match.winner === 1) || (match.p2Slug = player.slug && match.winner === 2)) {
+            p1Score++
+        } else if ((match.p1Slug = opponent.slug && match.winner === 1) || (match.p2Slug = opponent.slug && match.winner === 2)) {
+            p2Score++
         }
-        db.all(`SELECT * FROM Match WHERE P1Slug = ? AND P2Slug = ? AND Ignore = ? AND Date BETWEEN ? AND ?`, [opponent.Slug, player.Slug, false, startDate, endDate], (err, matches) => {
-            for (let match of matches) {
-                if (match.Winner === 1) {
-                    p2Score++
-                } else if (match.Winner === 2) {
-                    p1Score++
-                }
-            }
-            resolve(`${p1Score} - ${p2Score}`)
-        })
-    })
-})
+    }
+    return (`${p1Score} - ${p2Score}`)
+}
 
 
 

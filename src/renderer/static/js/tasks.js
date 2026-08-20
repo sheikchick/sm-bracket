@@ -75,7 +75,7 @@ function completeDeleteTournamentTask(tournamentSlug) {
     $(`#ip-${tournamentSlug}`).attr({ completed: true })
     $(`#ip-${tournamentSlug}`).addClass("completed")
     $(`#ip-${tournamentSlug}>.task-name`).text(`Completed Task - Delete Tournament`)
-    $(`#ip-${tournamentSlug}>.task-string`).text(`Error deleting '${tournamentSlug}'`)
+    $(`#ip-${tournamentSlug}>.task-string`).text(`'${tournamentSlug}' deleted`)
     refreshTab()
 }
 
@@ -83,7 +83,7 @@ function errorDeleteTournamentTask(tournamentSlug) {
     $(`#ip-${tournamentSlug}`).attr({ completed: true })
     $(`#ip-${tournamentSlug}`).addClass("error")
     $(`#ip-${tournamentSlug}>.task-name`).text(`Error in Task - Delete Tournament`)
-    $(`#ip-${tournamentSlug}>.task-string`).text(`'${tournamentSlug}' deleted`)
+    $(`#ip-${tournamentSlug}>.task-string`).text(`Error deleting '${tournamentSlug}'`)
     refreshTab()
 }
 

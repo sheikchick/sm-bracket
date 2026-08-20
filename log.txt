@@ -1742,3 +1742,882 @@
 [18:40:28.108] INFO: uk26test.db initialized
 [18:41:00.599] INFO: Glicko calculated
 [18:41:00.604] INFO: calculateGlicko worker exited
+[20:48:11.493] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:48:11.759] INFO: bettersqliteTest1.db initialized
+[20:48:12.901] ERROR: SqliteError: no such table: Tournament
+[20:49:17.180] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:49:17.195] INFO: bettersqliteTest1.db initialized
+[20:49:17.439] ERROR: SqliteError: no such table: Tournament
+[20:49:32.189] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:49:32.205] INFO: bettersqliteTest1.db initialized
+[20:49:32.434] ERROR: SqliteError: no such table: Tournament
+[20:54:35.027] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:54:35.042] INFO: bettersqliteTest1.db initialized
+[20:54:35.277] ERROR: SqliteError: no such table: Tournament
+[20:56:04.606] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:56:04.788] INFO: bettersqliteTest1.db initialized
+[20:56:20.816] INFO: Add Tournament Worker started
+[20:56:20.827] INFO: bettersqliteTest1.db initialized
+[20:56:21.900] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[20:56:30.430] INFO: Add Tournament Worker ended
+[20:56:30.430] INFO: Added tournament!
+[20:56:30.439] INFO: addTournament worker exited
+[20:56:40.103] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[20:56:40.103] INFO: 0 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[20:58:31.350] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:58:31.370] INFO: bettersqliteTest1.db initialized
+[20:58:47.323] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:58:47.491] INFO: bettersqliteTest1.db initialized
+[20:58:59.268] INFO: Add Tournament Worker started
+[20:58:59.280] INFO: bettersqliteTest1.db initialized
+[20:59:00.491] INFO: Adding sm-stream test tournament - Melee Singles
+[20:59:01.051] INFO: Add Tournament Worker ended
+[20:59:01.052] INFO: Added tournament!
+[20:59:01.056] INFO: addTournament worker exited
+[21:00:38.715] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:00:38.905] INFO: bettersqliteTest1.db initialized
+[21:00:57.249] INFO: Add Tournament Worker started
+[21:00:57.261] INFO: bettersqliteTest1.db initialized
+[21:00:57.917] INFO: Adding sm-stream test tournament - Melee Singles
+[21:00:59.505] INFO: Add Tournament Worker ended
+[21:00:59.505] INFO: Added tournament!
+[21:00:59.510] INFO: addTournament worker exited
+[21:01:11.858] INFO: Loading sets for sm-stream-test-tournament
+[21:01:11.859] INFO: 5 sets obtained for sm-stream-test-tournament
+[21:02:21.959] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:02:22.123] INFO: bettersqliteTest1.db initialized
+[21:02:30.160] INFO: Add Tournament Worker started
+[21:02:30.172] INFO: bettersqliteTest1.db initialized
+[21:02:30.906] INFO: Adding sm-stream test tournament - Melee Singles
+[21:02:32.470] INFO: Add Tournament Worker ended
+[21:02:32.470] INFO: Added tournament!
+[21:02:32.474] INFO: addTournament worker exited
+[21:02:34.174] INFO: Calculate Glicko Worker started
+[21:02:34.185] INFO: bettersqliteTest1.db initialized
+[21:02:34.300] INFO: Glicko calculated
+[21:02:34.303] INFO: calculateGlicko worker exited
+[21:14:35.560] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:14:35.576] INFO: bettersqliteTest1.db initialized
+[21:14:40.305] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:14:40.502] INFO: bettersqliteTest1.db initialized
+[21:15:00.370] INFO: Add Tournament Worker started
+[21:15:00.382] INFO: bettersqliteTest1.db initialized
+[21:15:01.814] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[21:17:32.625] INFO: Add Tournament Worker ended
+[21:17:32.626] INFO: Added tournament!
+[21:17:32.631] INFO: addTournament worker exited
+[21:17:53.653] INFO: Calculate Glicko Worker started
+[21:17:53.664] INFO: bettersqliteTest1.db initialized
+[21:18:21.791] INFO: Glicko calculated
+[21:18:21.794] INFO: calculateGlicko worker exited
+[21:20:26.499] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:20:26.514] INFO: bettersqliteTest1.db initialized
+[21:20:34.681] INFO: Add Tournament Worker started
+[21:20:34.693] INFO: bettersqliteTest1.db initialized
+[21:20:35.630] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[21:22:07.962] INFO: Add Tournament Worker ended
+[21:22:07.962] INFO: Added tournament!
+[21:22:07.966] INFO: addTournament worker exited
+[21:22:13.203] INFO: Calculate Glicko Worker started
+[21:22:45.995] INFO: Glicko calculated
+[21:22:13.214] INFO: bettersqliteTest1.db initialized
+[21:22:46.001] INFO: calculateGlicko worker exited
+[21:22:52.141] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:22:52.156] INFO: bettersqliteTest1.db initialized
+[21:22:54.396] INFO: Calculate Glicko Worker started
+[21:22:54.408] INFO: bettersqliteTest1.db initialized
+[21:23:22.395] INFO: Glicko calculated
+[21:23:22.425] INFO: calculateGlicko worker exited
+[21:25:11.728] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:25:11.743] INFO: bettersqliteTest1.db initialized
+[21:26:09.920] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:26:09.961] INFO: bettersqliteTest1.db initialized
+[21:26:40.059] INFO: Glicko calculated
+[21:26:12.135] INFO: Calculate Glicko Worker started
+[21:26:12.147] INFO: bettersqliteTest1.db initialized
+[21:26:40.086] INFO: calculateGlicko worker exited
+[21:27:17.532] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:27:17.547] INFO: bettersqliteTest1.db initialized
+[21:27:18.685] INFO: Calculate Glicko Worker started
+[21:27:18.696] INFO: bettersqliteTest1.db initialized
+[21:27:46.799] INFO: Glicko calculated
+[21:27:46.822] INFO: calculateGlicko worker exited
+[21:28:33.171] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:28:33.186] INFO: bettersqliteTest1.db initialized
+[21:29:10.542] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:29:10.587] INFO: bettersqliteTest1.db initialized
+[21:31:38.333] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:31:38.362] INFO: bettersqliteTest1.db initialized
+[21:31:54.112] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:31:54.127] INFO: bettersqliteTest1.db initialized
+[21:34:23.783] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:34:23.798] INFO: bettersqliteTest1.db initialized
+[21:35:47.203] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:35:47.218] INFO: bettersqliteTest1.db initialized
+[21:35:58.032] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:35:58.048] INFO: bettersqliteTest1.db initialized
+[21:37:14.623] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:37:14.637] INFO: bettersqliteTest1.db initialized
+[21:38:30.654] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:38:30.670] INFO: bettersqliteTest1.db initialized
+[21:38:59.157] INFO: Glicko calculated
+[21:38:31.621] INFO: Calculate Glicko Worker started
+[21:38:31.633] INFO: bettersqliteTest1.db initialized
+[21:38:59.224] INFO: calculateGlicko worker exited
+[21:39:10.701] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:39:10.749] INFO: bettersqliteTest1.db initialized
+[21:39:11.992] INFO: Calculate Glicko Worker started
+[21:39:12.012] INFO: bettersqliteTest1.db initialized
+[21:39:12.074] INFO: Glicko calculated
+[21:39:12.141] INFO: calculateGlicko worker exited
+[21:40:53.389] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:40:53.405] INFO: bettersqliteTest1.db initialized
+[21:41:01.435] INFO: Calculate Glicko Worker started
+[21:41:01.452] INFO: bettersqliteTest1.db initialized
+[21:41:01.520] INFO: Glicko calculated
+[21:41:01.578] INFO: calculateGlicko worker exited
+[21:43:41.538] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:43:41.561] INFO: bettersqliteTest1.db initialized
+[21:43:55.247] INFO: Add Tournament Worker started
+[21:43:55.264] INFO: bettersqliteTest1.db initialized
+[21:43:56.078] INFO: Adding Supernova 2026 - Melee - 1v1 Singles
+[21:46:20.184] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:46:20.201] INFO: bettersqliteTest1.db initialized
+[21:46:47.758] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[21:46:47.758] INFO: Updated config
+[21:46:47.758] INFO: No new DB
+[21:46:54.515] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:46:54.544] INFO: bettersqliteTest1.db initialized
+[21:47:04.520] INFO: Add Tournament Worker started
+[21:47:04.545] INFO: bettersqliteTest1.db initialized
+[21:47:05.884] INFO: Adding Supernova 2026 - Melee - 1v1 Singles
+[21:47:14.714] INFO: Add Tournament Worker ended
+[21:47:14.714] INFO: Added tournament!
+[21:47:14.719] INFO: addTournament worker exited
+[21:47:20.276] INFO: Calculate Glicko Worker started
+[21:47:20.288] INFO: bettersqliteTest1.db initialized
+[21:47:20.727] INFO: Glicko calculated
+[21:47:20.864] INFO: calculateGlicko worker exited
+[21:47:27.250] INFO: Glicko calculated
+[21:47:26.840] INFO: Calculate Glicko Worker started
+[21:47:26.851] INFO: bettersqliteTest1.db initialized
+[21:47:27.287] INFO: Export H2H Worker started
+[21:47:27.300] INFO: bettersqliteTest1.db initialized
+[21:47:27.392] INFO: calculateGlicko worker exited
+[21:47:27.396] INFO: exportH2H worker exited
+[21:47:45.263] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:47:45.282] INFO: bettersqliteTest1.db initialized
+[21:47:56.324] INFO: Glicko calculated
+[21:47:55.937] INFO: Calculate Glicko Worker started
+[21:47:55.956] INFO: bettersqliteTest1.db initialized
+[21:47:56.473] INFO: calculateGlicko worker exited
+[21:47:56.506] INFO: Export H2H Worker started
+[21:47:56.518] INFO: bettersqliteTest1.db initialized
+[21:51:50.885] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:51:50.911] INFO: bettersqliteTest1.db initialized
+[21:51:53.560] INFO: Calculate Glicko Worker started
+[21:51:53.580] INFO: bettersqliteTest1.db initialized
+[21:51:53.857] INFO: Glicko calculated
+[21:51:53.861] INFO: calculateGlicko worker exited
+[21:51:53.887] INFO: Export H2H Worker started
+[21:51:53.898] INFO: bettersqliteTest1.db initialized
+[21:52:16.398] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:52:16.414] INFO: bettersqliteTest1.db initialized
+[21:52:24.219] INFO: Calculate Glicko Worker started
+[21:52:24.236] INFO: bettersqliteTest1.db initialized
+[21:52:24.525] INFO: Glicko calculated
+[21:52:24.530] INFO: calculateGlicko worker exited
+[21:52:24.570] INFO: bettersqliteTest1.db initialized
+[21:52:24.558] INFO: Export H2H Worker started
+[21:52:35.880] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:52:35.896] INFO: bettersqliteTest1.db initialized
+[21:52:37.619] INFO: Calculate Glicko Worker started
+[21:52:37.637] INFO: bettersqliteTest1.db initialized
+[21:52:37.891] INFO: Glicko calculated
+[21:52:37.895] INFO: calculateGlicko worker exited
+[21:52:37.922] INFO: Export H2H Worker started
+[21:52:37.933] INFO: bettersqliteTest1.db initialized
+[21:54:24.842] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:54:24.857] INFO: bettersqliteTest1.db initialized
+[21:54:26.951] INFO: Export H2H Worker started
+[21:54:26.968] INFO: bettersqliteTest1.db initialized
+[21:54:57.912] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:54:57.928] INFO: bettersqliteTest1.db initialized
+[21:54:59.493] INFO: Export H2H Worker started
+[21:54:59.511] INFO: bettersqliteTest1.db initialized
+[21:55:36.400] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:55:36.415] INFO: bettersqliteTest1.db initialized
+[21:55:38.052] INFO: Export H2H Worker started
+[21:55:38.071] INFO: bettersqliteTest1.db initialized
+[21:57:12.132] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:57:12.155] INFO: bettersqliteTest1.db initialized
+[21:57:13.897] INFO: Export H2H Worker started
+[21:57:13.917] INFO: bettersqliteTest1.db initialized
+[21:57:13.920] INFO: exportH2H worker exited
+[21:57:20.682] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:57:20.697] INFO: bettersqliteTest1.db initialized
+[21:57:21.650] INFO: Calculate Glicko Worker started
+[21:57:21.667] INFO: bettersqliteTest1.db initialized
+[21:57:22.125] INFO: Glicko calculated
+[21:57:22.130] INFO: calculateGlicko worker exited
+[21:57:23.670] INFO: Export H2H Worker started
+[21:57:23.681] INFO: bettersqliteTest1.db initialized
+[21:57:39.108] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:57:39.126] INFO: bettersqliteTest1.db initialized
+[21:57:41.401] INFO: Export H2H Worker started
+[21:57:41.418] INFO: bettersqliteTest1.db initialized
+[21:58:27.950] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:58:27.973] INFO: bettersqliteTest1.db initialized
+[21:58:31.886] INFO: Export H2H Worker started
+[21:58:31.904] INFO: bettersqliteTest1.db initialized
+[21:59:19.331] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:59:19.353] INFO: bettersqliteTest1.db initialized
+[21:59:21.144] INFO: Export H2H Worker started
+[21:59:21.163] INFO: bettersqliteTest1.db initialized
+[21:59:21.169] INFO: exportH2H worker exited
+[21:59:50.018] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:59:50.035] INFO: bettersqliteTest1.db initialized
+[21:59:51.762] INFO: Export H2H Worker started
+[21:59:51.780] INFO: bettersqliteTest1.db initialized
+[22:00:05.065] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:00:05.080] INFO: bettersqliteTest1.db initialized
+[22:00:07.700] INFO: Export H2H Worker started
+[22:00:07.717] INFO: bettersqliteTest1.db initialized
+[22:00:07.723] INFO: exportH2H worker exited
+[22:00:58.368] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:00:58.384] INFO: bettersqliteTest1.db initialized
+[22:03:13.388] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:03:13.409] INFO: bettersqliteTest1.db initialized
+[22:11:05.968] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:11:05.987] INFO: bettersqliteTest1.db initialized
+[22:11:27.897] INFO: Calculate Glicko Worker started
+[22:11:27.909] INFO: bettersqliteTest1.db initialized
+[22:11:28.302] INFO: Glicko calculated
+[22:11:28.306] INFO: calculateGlicko worker exited
+[22:11:31.552] INFO: Export H2H Worker started
+[22:11:31.563] INFO: bettersqliteTest1.db initialized
+[22:15:38.217] INFO: Finished H2H output!
+[22:15:38.217] INFO: Exported H2H to 2026-08-20T21-15-06-bettersqliteTest1.csv
+[22:15:38.241] INFO: exportH2H worker exited
+[22:47:50.860] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:47:50.876] INFO: bettersqliteTest1.db initialized
+[22:48:57.109] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:48:57.125] INFO: bettersqliteTest1.db initialized
+[22:49:51.642] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:49:51.657] INFO: bettersqliteTest1.db initialized
+[22:49:58.971] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:49:58.985] INFO: bettersqliteTest1.db initialized
+[22:50:37.882] INFO: Calculate Glicko Worker started
+[22:50:37.893] INFO: bettersqliteTest1.db initialized
+[22:50:38.274] INFO: Glicko calculated
+[22:50:38.280] INFO: calculateGlicko worker exited
+[22:50:38.309] INFO: Export H2H Worker started
+[22:50:38.320] INFO: bettersqliteTest1.db initialized
+[22:50:49.004] INFO: Finished H2H output!
+[22:50:49.005] INFO: Exported H2H to 2026-08-20T21-50-48-bettersqliteTest1.csv
+[22:50:49.028] INFO: exportH2H worker exited
+[23:01:42.443] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:01:42.459] INFO: bettersqliteTest1.db initialized
+[23:02:16.562] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:02:16.577] INFO: bettersqliteTest1.db initialized
+[23:02:59.122] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:02:59.136] INFO: bettersqliteTest1.db initialized
+[23:05:01.809] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:05:01.823] INFO: bettersqliteTest1.db initialized
+[23:07:18.043] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:07:18.058] INFO: bettersqliteTest1.db initialized
+[23:08:17.301] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:08:17.317] INFO: bettersqliteTest1.db initialized
+[23:09:16.929] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:09:16.944] INFO: bettersqliteTest1.db initialized
+[23:10:25.476] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:10:25.491] INFO: bettersqliteTest1.db initialized
+[23:11:11.815] INFO: bettersqliteTest1.db initialized
+[23:11:11.801] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:12:27.367] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:12:27.381] INFO: bettersqliteTest1.db initialized
+[23:12:43.453] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:12:43.469] INFO: bettersqliteTest1.db initialized
+[23:12:57.265] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:12:57.281] INFO: bettersqliteTest1.db initialized
+[23:13:58.705] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:13:58.722] INFO: bettersqliteTest1.db initialized
+[23:15:02.717] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:15:02.732] INFO: bettersqliteTest1.db initialized
+[23:15:58.002] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:15:58.019] INFO: bettersqliteTest1.db initialized
+[23:17:50.813] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:17:50.827] INFO: bettersqliteTest1.db initialized
+[23:18:44.461] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:18:44.476] INFO: bettersqliteTest1.db initialized
+[23:18:49.541] INFO: Calculate Glicko Worker started
+[23:18:49.552] INFO: bettersqliteTest1.db initialized
+[23:18:49.553] INFO: Glicko calculated
+[23:18:49.557] INFO: calculateGlicko worker exited
+[23:19:07.992] INFO: Add Tournament Worker started
+[23:19:08.004] INFO: bettersqliteTest1.db initialized
+[23:19:09.219] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[23:19:16.512] INFO: Add Tournament Worker ended
+[23:19:16.512] INFO: Added tournament!
+[23:19:16.518] INFO: addTournament worker exited
+[23:19:20.569] INFO: Calculate Glicko Worker started
+[23:19:20.581] INFO: bettersqliteTest1.db initialized
+[23:19:20.601] INFO: Glicko calculated
+[23:19:20.604] INFO: calculateGlicko worker exited
+[23:20:57.453] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:20:57.468] INFO: bettersqliteTest1.db initialized
+[23:21:20.531] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:21:20.533] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:24:53.694] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:24:53.710] INFO: bettersqliteTest1.db initialized
+[23:24:54.950] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:24:54.948] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:28:14.125] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:28:14.142] INFO: bettersqliteTest1.db initialized
+[23:28:20.053] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:28:20.055] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:28:54.094] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:28:54.112] INFO: bettersqliteTest1.db initialized
+[23:28:56.969] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:28:56.971] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:29:47.041] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:29:47.056] INFO: bettersqliteTest1.db initialized
+[23:29:49.066] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:29:49.068] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:31:46.591] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:31:46.606] INFO: bettersqliteTest1.db initialized
+[23:31:47.953] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:31:47.955] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:34.300] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:32:34.317] INFO: bettersqliteTest1.db initialized
+[23:32:35.924] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:35.927] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:37.314] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:37.315] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:39.743] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:39.745] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:42.008] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:32:42.010] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:34:47.488] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:34:47.503] INFO: bettersqliteTest1.db initialized
+[23:34:51.205] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:34:51.207] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:35:16.501] INFO: Add Tournament Worker started
+[23:35:16.518] INFO: bettersqliteTest1.db initialized
+[23:35:17.875] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[23:35:24.324] INFO: Add Tournament Worker ended
+[23:35:24.324] INFO: Added tournament!
+[23:35:24.331] INFO: addTournament worker exited
+[23:35:33.015] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:35:33.016] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:09.423] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:36:09.438] INFO: bettersqliteTest1.db initialized
+[23:36:10.594] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:10.596] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:16.014] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:16.016] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:19.072] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:19.074] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:21.431] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:36:21.433] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:42:12.862] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:42:12.876] INFO: bettersqliteTest1.db initialized
+[23:42:15.332] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:42:15.334] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:45:31.662] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:45:31.664] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:45:39.279] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:45:39.282] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:04.653] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:46:04.668] INFO: bettersqliteTest1.db initialized
+[23:46:05.881] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:05.883] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:09.154] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:09.156] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:12.297] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:12.298] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:14.236] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:14.238] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:22.781] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:46:22.796] INFO: bettersqliteTest1.db initialized
+[23:46:24.402] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:24.404] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:26.852] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:26.853] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:46:56.132] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:46:56.150] INFO: bettersqliteTest1.db initialized
+[23:47:35.443] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:47:35.458] INFO: bettersqliteTest1.db initialized
+[23:52:05.956] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:52:05.971] INFO: bettersqliteTest1.db initialized
+[23:52:32.214] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:52:32.229] INFO: bettersqliteTest1.db initialized
+[23:52:33.127] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:33.130] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:34.480] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:34.482] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:35.922] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:35.924] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:37.577] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:52:37.578] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:54:33.066] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:54:33.082] INFO: bettersqliteTest1.db initialized
+[23:55:03.596] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:03.613] INFO: bettersqliteTest1.db initialized
+[23:55:19.448] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:19.464] INFO: bettersqliteTest1.db initialized
+[23:55:45.807] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:45.822] INFO: bettersqliteTest1.db initialized
+[23:56:18.231] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:56:18.245] INFO: bettersqliteTest1.db initialized
+[23:56:19.437] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:56:19.439] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:56:34.794] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:56:34.809] INFO: bettersqliteTest1.db initialized
+[23:56:48.303] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:56:48.305] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:57:00.281] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:57:00.295] INFO: bettersqliteTest1.db initialized
+[23:57:01.802] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:57:01.804] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:59:00.895] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:00.910] INFO: bettersqliteTest1.db initialized
+[23:59:02.234] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:59:02.237] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:59:07.715] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[23:59:07.717] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[23:59:59.015] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:59.031] INFO: bettersqliteTest1.db initialized
+[00:00:00.348] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:00.351] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:04.678] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:04.680] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:07.120] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:07.122] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:09.781] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:00:09.783] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:01:46.522] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:01:46.539] INFO: bettersqliteTest1.db initialized
+[00:01:47.499] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:01:47.501] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:01:56.010] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:01:56.011] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:05.592] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:05.593] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:11.212] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:11.214] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:41.837] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:02:41.854] INFO: bettersqliteTest1.db initialized
+[00:02:42.770] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:42.772] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:46.231] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:46.232] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:48.294] INFO: Loading sets for get-on-my-level-2026-canadian-fighting-game-championships
+[00:02:48.296] INFO: 857 sets obtained for get-on-my-level-2026-canadian-fighting-game-championships
+[00:03:05.266] INFO: Calculate Glicko Worker started
+[00:03:05.277] INFO: bettersqliteTest1.db initialized
+[00:03:05.521] INFO: Glicko calculated
+[00:03:05.524] INFO: calculateGlicko worker exited
+[00:03:28.283] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:03:28.322] INFO: uk26test.db initialized
+[00:03:28.283] INFO: Updated config
+[00:03:28.322] INFO: Initialised new DB
+[00:03:47.576] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:03:47.689] INFO: uk26test.db initialized
+[00:03:53.604] INFO: Add Tournament Worker started
+[00:03:53.643] INFO: uk26test.db initialized
+[00:03:54.463] INFO: Adding OK CRT - Melee Singles
+[00:03:55.758] INFO: Add Tournament Worker ended
+[00:03:55.758] INFO: Added tournament!
+[00:03:55.762] INFO: addTournament worker exited
+[00:03:59.908] INFO: Add Tournament Worker started
+[00:03:59.919] INFO: uk26test.db initialized
+[00:04:00.754] INFO: Adding Front Runners #36 - Melee Singles
+[00:04:01.625] INFO: Add Tournament Worker ended
+[00:04:01.625] INFO: Added tournament!
+[00:04:01.628] INFO: addTournament worker exited
+[00:04:05.837] INFO: Add Tournament Worker started
+[00:04:05.848] INFO: uk26test.db initialized
+[00:04:06.956] INFO: Adding The Awards: UKIE Melee Community Awards - Melee Singles
+[00:04:08.365] INFO: Add Tournament Worker ended
+[00:04:08.365] INFO: Added tournament!
+[00:04:08.369] INFO: addTournament worker exited
+[00:04:12.472] INFO: Add Tournament Worker started
+[00:04:12.484] INFO: uk26test.db initialized
+[00:04:13.184] INFO: Adding An Chroí - Melee Singles
+[00:04:14.569] INFO: Add Tournament Worker ended
+[00:04:14.570] INFO: Added tournament!
+[00:04:14.573] INFO: addTournament worker exited
+[00:04:18.271] INFO: Add Tournament Worker started
+[00:04:18.283] INFO: uk26test.db initialized
+[00:04:19.031] INFO: Adding Front Runners #37 - Melee Singles
+[00:04:19.747] INFO: Add Tournament Worker ended
+[00:04:19.748] INFO: Added tournament!
+[00:04:19.750] INFO: addTournament worker exited
+[00:04:25.748] INFO: Add Tournament Worker started
+[00:04:25.759] INFO: uk26test.db initialized
+[00:04:26.620] INFO: Adding 35 MeleeMeters - Melee Singles
+[00:04:28.049] INFO: Add Tournament Worker ended
+[00:04:28.049] INFO: Added tournament!
+[00:04:28.054] INFO: addTournament worker exited
+[00:04:38.375] INFO: Add Tournament Worker started
+[00:04:38.387] INFO: uk26test.db initialized
+[00:04:39.197] INFO: Adding ARRIVAL 4 - Melee Singles
+[00:04:40.332] INFO: Add Tournament Worker ended
+[00:04:40.333] INFO: Added tournament!
+[00:04:40.336] INFO: addTournament worker exited
+[00:04:48.888] INFO: Add Tournament Worker started
+[00:04:48.900] INFO: uk26test.db initialized
+[00:04:49.711] INFO: Adding Craicdown  16 - Melee Singles (1v1)
+[00:04:50.667] INFO: Add Tournament Worker ended
+[00:04:50.667] INFO: Added tournament!
+[00:04:50.671] INFO: addTournament worker exited
+[00:04:55.710] INFO: Add Tournament Worker started
+[00:04:55.721] INFO: uk26test.db initialized
+[00:04:56.501] INFO: Adding Bristol's Basement: Echoes of the Eye - Melee Singles
+[00:04:57.343] INFO: Add Tournament Worker ended
+[00:04:57.343] INFO: Added tournament!
+[00:04:57.346] INFO: addTournament worker exited
+[00:05:55.817] INFO: Calculate Glicko Worker started
+[00:05:55.828] INFO: uk26test.db initialized
+[00:05:55.843] INFO: Glicko calculated
+[00:05:55.847] INFO: calculateGlicko worker exited
+[00:10:28.063] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:10:28.063] INFO: Updated config
+[00:10:28.150] INFO: test2.db initialized
+[00:10:28.150] INFO: Initialised new DB
+[00:10:43.200] INFO: Add Tournament Worker started
+[00:10:43.225] INFO: test2.db initialized
+[00:10:44.077] INFO: Adding Supernova 2026 - Melee - 1v1 Singles
+[00:10:50.847] INFO: Add Tournament Worker ended
+[00:10:50.848] INFO: Added tournament!
+[00:10:50.854] INFO: addTournament worker exited
+[00:10:55.623] INFO: Calculate Glicko Worker started
+[00:10:55.635] INFO: test2.db initialized
+[00:10:55.833] INFO: Glicko calculated
+[00:10:55.837] INFO: calculateGlicko worker exited
+[00:13:43.698] INFO: Loading sets for supernova-2026
+[00:13:43.701] INFO: 1372 sets obtained for supernova-2026
+[00:16:12.994] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:16:12.994] INFO: Updated config
+[00:16:12.995] INFO: uk26test.db initialized
+[00:16:12.996] INFO: Initialised new DB
+[00:16:20.408] INFO: Add Tournament Worker started
+[00:16:20.419] INFO: uk26test.db initialized
+[00:16:21.083] INFO: Adding Vigil Service: A "The Real Capital" Pre-Local - Melee Singles
+[00:16:22.154] INFO: Add Tournament Worker ended
+[00:16:22.155] INFO: Added tournament!
+[00:16:22.158] INFO: addTournament worker exited
+[00:16:26.710] INFO: Add Tournament Worker started
+[00:16:26.721] INFO: uk26test.db initialized
+[00:16:27.524] INFO: Adding The Real Capital - Melee Singles
+[00:16:29.320] INFO: Add Tournament Worker ended
+[00:16:29.321] INFO: Added tournament!
+[00:16:29.326] INFO: addTournament worker exited
+[00:16:33.272] INFO: Add Tournament Worker started
+[00:16:33.283] INFO: uk26test.db initialized
+[00:16:34.100] INFO: Adding SLAM 7 - Lucky Legends - Melee Singles
+[00:16:34.936] INFO: Add Tournament Worker ended
+[00:16:34.936] INFO: Added tournament!
+[00:16:34.939] INFO: addTournament worker exited
+[00:16:38.559] INFO: Add Tournament Worker started
+[00:16:38.570] INFO: uk26test.db initialized
+[00:16:39.270] INFO: Adding Front Runners #38 - Melee Singles
+[00:16:39.952] INFO: Add Tournament Worker ended
+[00:16:39.952] INFO: Added tournament!
+[00:16:39.956] INFO: addTournament worker exited
+[00:16:43.622] INFO: Add Tournament Worker started
+[00:16:43.633] INFO: uk26test.db initialized
+[00:16:44.697] INFO: Adding Heat Crash #2 - Melee Singles
+[00:16:45.493] INFO: Add Tournament Worker ended
+[00:16:45.493] INFO: Added tournament!
+[00:16:45.497] INFO: addTournament worker exited
+[00:16:48.812] INFO: Add Tournament Worker started
+[00:16:48.824] INFO: uk26test.db initialized
+[00:16:49.598] INFO: Adding Craicdown 17 - Melee Singles (1v1)
+[00:16:50.593] INFO: Add Tournament Worker ended
+[00:16:50.593] INFO: Added tournament!
+[00:16:50.595] INFO: addTournament worker exited
+[00:16:57.546] INFO: Add Tournament Worker started
+[00:16:57.558] INFO: uk26test.db initialized
+[00:16:58.340] INFO: Adding Main Event - 2 - Side Event (Melee* Singles)
+[00:16:59.497] INFO: Add Tournament Worker ended
+[00:16:59.497] INFO: Added tournament!
+[00:16:59.501] INFO: addTournament worker exited
+[00:17:02.283] INFO: Add Tournament Worker started
+[00:17:02.295] INFO: uk26test.db initialized
+[00:17:03.059] INFO: Adding Bristol's Basement: Double Dash - Melee Singles
+[00:17:04.129] INFO: Add Tournament Worker ended
+[00:17:04.129] INFO: Added tournament!
+[00:17:04.133] INFO: addTournament worker exited
+[00:17:07.844] INFO: Add Tournament Worker started
+[00:17:07.855] INFO: uk26test.db initialized
+[00:17:08.541] INFO: Adding Court of Fools - Melee Singles
+[00:17:09.801] INFO: Add Tournament Worker ended
+[00:17:09.801] INFO: Added tournament!
+[00:17:09.806] INFO: addTournament worker exited
+[00:17:13.070] INFO: Add Tournament Worker started
+[00:17:13.082] INFO: uk26test.db initialized
+[00:17:13.642] INFO: Adding Front Runners #39 - Melee Singles
+[00:17:14.529] INFO: Add Tournament Worker ended
+[00:17:14.531] INFO: Added tournament!
+[00:17:14.533] INFO: addTournament worker exited
+[00:17:23.391] INFO: Add Tournament Worker started
+[00:17:23.402] INFO: uk26test.db initialized
+[00:17:24.156] INFO: Adding Storm: Voyage - Melee Singles
+[00:17:25.180] INFO: Add Tournament Worker ended
+[00:17:25.180] INFO: Added tournament!
+[00:17:25.184] INFO: addTournament worker exited
+[00:17:29.534] INFO: Add Tournament Worker started
+[00:17:29.545] INFO: uk26test.db initialized
+[00:17:30.361] INFO: Adding Bristol's Slay the Basement - Melee Singles
+[00:17:31.161] INFO: Add Tournament Worker ended
+[00:17:31.161] INFO: Added tournament!
+[00:17:31.164] INFO: addTournament worker exited
+[00:17:35.905] INFO: Add Tournament Worker started
+[00:17:35.917] INFO: uk26test.db initialized
+[00:17:36.548] INFO: Adding Market Crash - Melee Singles
+[00:17:37.510] INFO: Add Tournament Worker ended
+[00:17:37.510] INFO: Added tournament!
+[00:17:37.514] INFO: addTournament worker exited
+[00:17:41.401] INFO: Add Tournament Worker started
+[00:17:41.413] INFO: uk26test.db initialized
+[00:17:42.537] INFO: Adding Craicdown 18 - Melee Singles (1v1)
+[00:17:43.285] INFO: Add Tournament Worker ended
+[00:17:43.285] INFO: Added tournament!
+[00:17:43.288] INFO: addTournament worker exited
+[00:17:47.732] INFO: Add Tournament Worker started
+[00:17:47.743] INFO: uk26test.db initialized
+[00:17:48.383] INFO: Adding One Valley After Another - Melee Singles
+[00:17:49.505] INFO: Add Tournament Worker ended
+[00:17:49.505] INFO: Added tournament!
+[00:17:49.508] INFO: addTournament worker exited
+[00:19:16.465] INFO: Add Tournament Worker started
+[00:19:16.476] INFO: uk26test.db initialized
+[00:19:17.584] INFO: Adding Scummit 6: Fjord Fiesta - Melee Singles
+[00:19:18.910] INFO: Add Tournament Worker ended
+[00:19:18.910] INFO: Added tournament!
+[00:19:18.914] INFO: addTournament worker exited
+[00:19:22.575] INFO: Add Tournament Worker started
+[00:19:22.586] INFO: uk26test.db initialized
+[00:19:23.487] INFO: Adding Melee Supreme - Melee Singles
+[00:19:25.127] INFO: Add Tournament Worker ended
+[00:19:25.127] INFO: Added tournament!
+[00:19:25.131] INFO: addTournament worker exited
+[00:19:28.816] INFO: Add Tournament Worker started
+[00:19:28.827] INFO: uk26test.db initialized
+[00:19:29.484] INFO: Adding Front Runners #40 - Melee Singles
+[00:19:30.490] INFO: Add Tournament Worker ended
+[00:19:30.490] INFO: Added tournament!
+[00:19:30.493] INFO: addTournament worker exited
+[00:19:36.770] INFO: Add Tournament Worker started
+[00:19:36.781] INFO: uk26test.db initialized
+[00:19:37.409] INFO: Adding Bristol's Basement: Caves and Cliffs - Melee Singles
+[00:19:38.565] INFO: Add Tournament Worker ended
+[00:19:38.566] INFO: Added tournament!
+[00:19:38.570] INFO: addTournament worker exited
+[00:19:43.410] INFO: Add Tournament Worker started
+[00:19:43.421] INFO: uk26test.db initialized
+[00:19:44.009] INFO: Adding Give 'er Plenty 10: Forgotten Faceoff Prelocal - Melee Singles
+[00:19:44.914] INFO: Added tournament!
+[00:19:44.913] INFO: Add Tournament Worker ended
+[00:19:44.918] INFO: addTournament worker exited
+[00:21:03.782] INFO: Add Tournament Worker started
+[00:21:03.794] INFO: uk26test.db initialized
+[00:21:04.575] INFO: Adding Forgotten Faceoff 2 - Melee Singles
+[00:21:05.949] INFO: Add Tournament Worker ended
+[00:21:05.949] INFO: Added tournament!
+[00:21:05.952] INFO: addTournament worker exited
+[00:21:09.080] INFO: Add Tournament Worker started
+[00:21:09.091] INFO: uk26test.db initialized
+[00:21:09.717] INFO: Adding Old School Smash Bros - Melee Singles
+[00:21:10.945] INFO: Add Tournament Worker ended
+[00:21:10.945] INFO: Added tournament!
+[00:21:10.949] INFO: addTournament worker exited
+[00:21:14.769] INFO: Add Tournament Worker started
+[00:21:14.780] INFO: uk26test.db initialized
+[00:21:15.622] INFO: Adding Craicdown 19 - Melee Singles (1v1)
+[00:21:16.728] INFO: Add Tournament Worker ended
+[00:21:16.729] INFO: Added tournament!
+[00:21:16.732] INFO: addTournament worker exited
+[00:21:21.671] INFO: Add Tournament Worker started
+[00:21:21.682] INFO: uk26test.db initialized
+[00:21:22.440] INFO: Adding STITCHED UP 5 - Melee Singles
+[00:21:23.538] INFO: Add Tournament Worker ended
+[00:21:23.538] INFO: Added tournament!
+[00:21:23.541] INFO: addTournament worker exited
+[00:21:38.197] INFO: Add Tournament Worker started
+[00:21:38.208] INFO: uk26test.db initialized
+[00:21:38.976] INFO: Adding Front Runners #41 - Melee Singles
+[00:21:39.859] INFO: Added tournament!
+[00:21:39.858] INFO: Add Tournament Worker ended
+[00:21:39.862] INFO: addTournament worker exited
+[00:21:42.829] INFO: Add Tournament Worker started
+[00:21:42.841] INFO: uk26test.db initialized
+[00:21:43.545] INFO: Adding Heat Crash #4 - Melee Singles
+[00:21:44.590] INFO: Add Tournament Worker ended
+[00:21:44.590] INFO: Added tournament!
+[00:21:44.594] INFO: addTournament worker exited
+[00:21:47.947] INFO: Add Tournament Worker started
+[00:21:47.958] INFO: uk26test.db initialized
+[00:21:48.495] INFO: Adding Avant, le Quatrième - Singles
+[00:21:51.427] INFO: Added tournament!
+[00:21:51.426] INFO: Add Tournament Worker ended
+[00:21:51.433] INFO: addTournament worker exited
+[00:21:52.214] INFO: Add Tournament Worker started
+[00:21:52.226] INFO: uk26test.db initialized
+[00:21:52.871] INFO: Adding Craicdown 20 - Melee Singles (1v1)
+[00:21:53.843] INFO: Add Tournament Worker ended
+[00:21:53.843] INFO: Added tournament!
+[00:21:53.846] INFO: addTournament worker exited
+[00:21:57.858] INFO: Add Tournament Worker started
+[00:21:57.870] INFO: uk26test.db initialized
+[00:21:58.574] INFO: Adding Give 'er Plenty 12: The Boys Are Back in Town - Melee Singles
+[00:21:59.292] INFO: Added tournament!
+[00:21:59.292] INFO: Add Tournament Worker ended
+[00:21:59.295] INFO: addTournament worker exited
+[00:22:06.024] INFO: Add Tournament Worker started
+[00:22:06.035] INFO: uk26test.db initialized
+[00:22:06.807] INFO: Adding Gone Fishin' 2: Still Fishin' - Melee Singles
+[00:22:07.382] ERROR: Error when adding tournament
+[00:22:07.383] ERROR: Error adding tournament!
+[00:22:24.317] INFO: Add Tournament Worker started
+[00:22:24.334] INFO: uk26test.db initialized
+[00:22:24.848] INFO: Adding Gone Fishin' 2: Still Fishin' - Melee Singles
+[00:22:26.110] INFO: Add Tournament Worker ended
+[00:22:26.110] INFO: Added tournament!
+[00:22:26.114] INFO: addTournament worker exited
+[00:22:32.207] INFO: Add Tournament Worker started
+[00:22:32.219] INFO: uk26test.db initialized
+[00:22:32.795] INFO: Adding Bristol's Basement: World - Melee Singles
+[00:22:33.777] INFO: Add Tournament Worker ended
+[00:22:33.778] INFO: Added tournament!
+[00:22:33.780] INFO: addTournament worker exited
+[00:22:39.607] INFO: Add Tournament Worker started
+[00:22:39.618] INFO: uk26test.db initialized
+[00:22:40.102] INFO: Adding Front Runners #42 - Melee Singles
+[00:22:41.069] INFO: Added tournament!
+[00:22:41.069] INFO: Add Tournament Worker ended
+[00:22:41.073] INFO: addTournament worker exited
+[00:22:47.484] INFO: Add Tournament Worker started
+[00:22:47.496] INFO: uk26test.db initialized
+[00:22:48.072] INFO: Adding HIGH PERCENT 4 - Melee Singles
+[00:22:49.033] INFO: Add Tournament Worker ended
+[00:22:49.033] INFO: Added tournament!
+[00:22:49.037] INFO: addTournament worker exited
+[00:22:53.475] INFO: Add Tournament Worker started
+[00:22:53.486] INFO: uk26test.db initialized
+[00:22:54.173] INFO: Adding Main Event - 3 - Side Event (Melee* Singles)
+[00:22:55.012] INFO: Add Tournament Worker ended
+[00:22:55.013] INFO: Added tournament!
+[00:22:55.015] INFO: addTournament worker exited
+[00:23:00.935] INFO: Add Tournament Worker started
+[00:23:00.947] INFO: uk26test.db initialized
+[00:23:01.629] INFO: Adding Elbow Grease - Melee Singles
+[00:23:02.964] INFO: Add Tournament Worker ended
+[00:23:02.964] INFO: Added tournament!
+[00:23:02.968] INFO: addTournament worker exited
+[00:23:09.406] INFO: Add Tournament Worker started
+[00:23:09.416] INFO: uk26test.db initialized
+[00:23:10.125] INFO: Adding Front Runners #43 - Melee Singles
+[00:23:10.999] INFO: Add Tournament Worker ended
+[00:23:10.999] INFO: Added tournament!
+[00:23:11.003] INFO: addTournament worker exited
+[00:23:16.004] INFO: Add Tournament Worker started
+[00:23:16.016] INFO: uk26test.db initialized
+[00:23:16.612] INFO: Adding BattleBowl - UK National Tournament - Melee Singles
+[00:23:17.998] INFO: Add Tournament Worker ended
+[00:23:17.999] INFO: Added tournament!
+[00:23:18.003] INFO: addTournament worker exited
+[00:23:33.251] INFO: Glicko calculated
+[00:23:33.194] INFO: Calculate Glicko Worker started
+[00:23:33.207] INFO: uk26test.db initialized
+[00:23:33.255] INFO: calculateGlicko worker exited
+[00:23:33.285] INFO: Export H2H Worker started
+[00:23:33.297] INFO: uk26test.db initialized
+[00:23:56.856] INFO: Finished H2H output!
+[00:23:56.857] INFO: Exported H2H to 2026-08-20T23-23-56-uk26test.csv
+[00:23:56.896] INFO: exportH2H worker exited
+[00:25:55.918] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:25:55.919] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:25:59.362] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:25:59.364] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:28:02.828] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:28:02.848] INFO: uk26test.db initialized
+[00:28:03.897] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:28:03.899] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:28:09.782] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:28:09.806] INFO: uk26test.db initialized
+[00:28:11.228] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:28:11.229] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:28:18.303] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:28:18.327] INFO: uk26test.db initialized
+[00:28:21.912] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:28:21.914] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:28:46.732] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:28:46.757] INFO: uk26test.db initialized
+[00:28:48.505] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:28:48.507] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:29:22.094] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:29:22.118] INFO: uk26test.db initialized
+[00:29:23.168] INFO: Loading sets for battlebowl-uk-national-tournament
+[00:29:23.171] INFO: 276 sets obtained for battlebowl-uk-national-tournament
+[00:32:26.840] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:32:26.866] INFO: uk26test.db initialized
+[00:32:35.485] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:32:35.571] INFO: uk26test.db initialized
+[00:32:42.030] INFO: Add Tournament Worker started
+[00:32:42.052] INFO: uk26test.db initialized
+[00:32:42.789] INFO: Adding Supernova 2026 - Melee - 1v1 Singles
+[00:32:49.929] INFO: Add Tournament Worker ended
+[00:32:49.929] INFO: Added tournament!
+[00:32:49.935] INFO: addTournament worker exited
+[00:33:26.267] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:33:26.285] INFO: uk26test.db initialized
+[00:34:31.063] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:34:31.137] INFO: uk26test.db initialized
+[00:34:37.745] INFO: Add Tournament Worker started
+[00:34:37.770] INFO: uk26test.db initialized
+[00:34:38.450] INFO: Adding Supernova 2026 - Melee - 1v1 Singles
+[00:34:45.190] INFO: Add Tournament Worker ended
+[00:34:45.190] INFO: Added tournament!
+[00:34:45.195] INFO: addTournament worker exited
+[00:35:12.379] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:35:12.445] INFO: uk26test.db initialized
+[00:35:21.102] INFO: Add Tournament Worker started
+[00:35:21.124] INFO: uk26test.db initialized
+[00:35:21.586] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[00:35:23.163] ERROR: Error adding tournament!
+[00:35:23.162] ERROR: Error when adding tournament
+[00:36:04.875] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:36:04.890] INFO: uk26test.db initialized
+[00:36:20.016] INFO: Add Tournament Worker started
+[00:36:20.033] INFO: uk26test.db initialized
+[00:36:20.997] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[00:36:27.888] INFO: Add Tournament Worker ended
+[00:36:27.889] INFO: Added tournament!
+[00:36:27.895] INFO: addTournament worker exited
+[00:38:25.633] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:38:25.730] INFO: uk26test.db initialized
+[00:38:31.201] INFO: Add Tournament Worker started
+[00:38:31.226] INFO: uk26test.db initialized
+[00:38:31.898] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[00:38:37.038] INFO: Add Tournament Worker ended
+[00:38:37.039] INFO: Added tournament!
+[00:38:37.047] INFO: addTournament worker exited
+[00:43:34.390] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:43:34.504] INFO: uk26test.db initialized
+[00:43:39.755] INFO: Add Tournament Worker started
+[00:43:39.780] INFO: uk26test.db initialized
+[00:43:40.207] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[00:43:47.544] INFO: Add Tournament Worker ended
+[00:43:47.544] INFO: Added tournament!
+[00:43:47.550] INFO: addTournament worker exited
+[00:45:25.138] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:45:25.157] INFO: uk26test.db initialized
+[00:45:31.853] INFO: Add Tournament Worker started
+[00:45:31.875] INFO: uk26test.db initialized
+[00:45:32.944] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[00:45:41.506] INFO: Add Tournament Worker ended
+[00:45:41.506] INFO: Added tournament!
+[00:45:41.511] INFO: addTournament worker exited

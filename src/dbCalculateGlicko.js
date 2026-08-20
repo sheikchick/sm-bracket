@@ -20,6 +20,7 @@ global.rootPath = IS_DEV ?
 
 logging.output("Calculate Glicko Worker started")
 database.initDB(global.config.database).then(async () => {
+    var startTime = Date.now()
     const info = setInterval(() => {
         parentPort.postMessage({
             error: false,
@@ -35,31 +36,33 @@ database.initDB(global.config.database).then(async () => {
     var gPlayers = {}
     await database.resetPlayerRatings() //set all ratings to 0 as removed tournaments may have leftover players with stagnant glicko scores
     let tournaments = await database.getAllTournaments()
+    let l = 0
     for (let tournament of tournaments) {
-        let matches = await database.getMatchesByTournament(tournament.Slug)
+        let matches = await database.getMatchesByTournament(tournament.slug)
         let gMatches = []
         for (let match of matches) {
-            if (!Object.hasOwn(gPlayers, match.P1Slug)) {
-                gPlayers[match.P1Slug] = gRanking.makePlayer()
+            if (!Object.hasOwn(gPlayers, match.p1Slug)) {
+                gPlayers[match.p1Slug] = gRanking.makePlayer()
             }
-            if (!Object.hasOwn(gPlayers, match.P2Slug)) {
-                gPlayers[match.P2Slug] = gRanking.makePlayer()
+            if (!Object.hasOwn(gPlayers, match.p2Slug)) {
+                gPlayers[match.p2Slug] = gRanking.makePlayer()
             }
-            gMatches.push([gPlayers[match.P1Slug], gPlayers[match.P2Slug], match.Winner % 2])
+            gMatches.push([gPlayers[match.p1Slug], gPlayers[match.p2Slug], match.winner % 2])
         }
         gRanking.updateRatings(gMatches)
     }
-    console.log("Glicko calculated, updating database")
-    let updateQueue = []
+    //let updateQueue = []
+    let n = 0
     for (let [slug, gPlayer] of Object.entries(gPlayers)) {
-        updateQueue.push(database.updatePlayerRating({
+        database.updatePlayerRating({
             slug: slug,
             rating: Math.floor(gPlayer.getRating() || 0)
-        }))
+        })
     }
+    var endTime = Date.now()
+    logging.log(`Glicko took ${Math.round((endTime - startTime) / 100) / 10} seconds`)
     clearTimeout(info)
-    console.log(`Promises queued - ${updateQueue.length}`)
-    await Promise.all(updateQueue)
+    //await Promise.all(updateQueue)
     parentPort.postMessage({
         error: false,
         completed: true

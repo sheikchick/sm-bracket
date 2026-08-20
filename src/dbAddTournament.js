@@ -55,8 +55,8 @@ database.initDB(global.config.database).then(async () => {
     console.error(e)
 })
 
-const addTournament = async (eventID) => {
-    var eventData = await startgg.getEventData(eventID)
+const addTournament = async (eventId) => {
+    var eventData = await startgg.getEventData(eventId)
     global.maxSets = eventData.sets.pageInfo.total
     global.numSets = 0
     global.maxAttendees = eventData.entrants.pageInfo.total
@@ -76,27 +76,31 @@ const addTournament = async (eventID) => {
 
     const sggPromises = []
     for (let sPage = 1; sPage <= maxSetPages; sPage++) {
-        sggPromises.push(startgg.getEventSetsPage(eventID, sPage).then((eventResult) => {
+        sggPromises.push(startgg.getEventSetsPage(eventId, sPage).then((eventResult) => {
             if(eventResult.data.hasOwnProperty("event")) {
             return Promise.all(eventResult.data.event.sets.nodes.map((set) => {
                 /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually ecist */
                 if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null) && set.slots.length >= 2) {
+                    let p1 = set.slots[0].entrant.participants[0]
                     database.addPlayer({
-                        slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
-                        name: set.slots[0].entrant.participants[0].gamerTag || set.slots[0].entrant.name
+                        slug: p1.user?.discriminator || "00000000",
+                        name: p1.gamerTag || set.slots[0].entrant.name,
+                        country: p1.user?.location?.country || p1.contactInfo?.country || ""
                     })
+                    let p2 = set.slots[1].entrant.participants[0]
                     database.addPlayer({
-                        slug: set.slots[1].entrant.participants[0].user?.discriminator || "00000000",
-                        name: set.slots[1].entrant.participants[0].gamerTag || set.slots[1].entrant.name
+                        slug: p2.user?.discriminator || "00000000",
+                        name: p2.gamerTag || set.slots[1].entrant.name,
+                        country: p2.user?.location?.country || p2.contactInfo?.country || ""
                     })
                     //Return the progress of addMatch which is the important thing to count
                     return database.addMatch({
-                        matchID: set.id,
+                        matchId: set.id,
                         tournamentSlug: tournamentSlug,
                         phase: set.phaseGroup.phase.name,
                         round: set.fullRoundText,
-                        p1slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
-                        p2slug: set.slots[1].entrant.participants[0].user?.discriminator || "00000000",
+                        p1Slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
+                        p2Slug: set.slots[1].entrant.participants[0].user?.discriminator || "00000000",
                         winner: set.winnerId === set.slots[0].entrant.id ? 1 : 2,
                         date: set.completedAt,
                         ignore: false
@@ -112,12 +116,14 @@ const addTournament = async (eventID) => {
         }))
     }
     for (let aPage = 1; aPage <= maxAttendeePages; aPage++) {
-        sggPromises.push(startgg.getEventAttendeePage(eventID, aPage).then((eventResult) => {
+        sggPromises.push(startgg.getEventAttendeePage(eventId, aPage).then((eventResult) => {
             return Promise.all(eventResult.data.event.entrants.nodes.map((entrant) => {
                 if (entrant?.standing?.placement && !entrant?.isDisqualified) {
+                    let p = entrant.participants[0]
                     database.addPlayer({
-                        slug: entrant.participants[0].user?.discriminator || "00000000",
-                        name: entrant.participants[0].gamerTag || entrant.name
+                        slug: p.user?.discriminator || "00000000",
+                        name: p.gamerTag || entrant.name,
+                        country: p.user?.location?.country || p.contactInfo?.country || ""
                     })
                     return database.addPlacing({
                         playerSlug: entrant.participants[0].user?.discriminator || "00000000",

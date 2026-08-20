@@ -217,9 +217,10 @@ table {
 	color: white;
 }
 
-thead tr th {
+thead {
 	position: sticky;
 	top: 0;
+	background: var(--bg-color-4);
 }
 
 tr,
@@ -240,6 +241,13 @@ th {
 td {
 	background-color: var(--bg-color-4);
 	padding: 2px 5px;
+}
+
+td.table-change-page {
+	background-color: var(--button-color);
+}
+td.table-change-page:hover {
+	background-color: var(--button-color-hover);
 }
 
 tr:not(.header), td, th {
@@ -423,18 +431,22 @@ td.centered {
 	padding: 10px;
 }
 
-.export-date-wrapper {
+.export-option-wrapper {
 	display: flex;
 	flex-direction: column;
 	gap: 1em;
 }
 
-.date-wrapper {
+.option-wrapper {
 	display: flex;
 	flex-direction: row;
 	gap: 1em;
 	align-items: center;
 	justify-content: flex-end;
+}
+
+.export-h2h-bound {
+	width: 4em;
 }
 
 /* ADD TOURNAMENT */

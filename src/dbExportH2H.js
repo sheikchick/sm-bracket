@@ -17,7 +17,7 @@ global.rootPath = IS_DEV ?
 
 logging.output("Export H2H Worker started")
 database.initDB(global.config.database).then(async () => {
-    var resp = await database.exportH2H(workerData.startDate, workerData.endDate);
+    var resp = await database.exportH2H(workerData.startDate, workerData.endDate, workerData.yBound, workerData.xBound);
     parentPort.postMessage({
         error: false,
         completed: true,

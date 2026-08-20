@@ -87,7 +87,7 @@ ipcMain.handle('getTournamentEvents', async (invokeEvent, slug) => {
         return events
     } catch (e) {
         logging.outputError(e)
-        return {error: e}
+        return { error: e }
     }
 })
 
@@ -152,12 +152,14 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
     });
 })
 
-ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
+ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate, yBound, xBound) => {
     return new Promise((resolve, reject) => {
         const worker = new Worker(path.join(__dirname, "dbExportH2H.js"), {
             workerData: {
-                startDate: startDate/1000 || 0,
-                endDate: endDate/1000 ||  Number.MAX_SAFE_INTEGER,
+                startDate: startDate / 1000 || 0,
+                endDate: endDate / 1000 || Number.MAX_SAFE_INTEGER,
+                yBound: yBound || 0,
+                xBound: xBound || 0,
                 config: global.config
             },
         });
@@ -183,7 +185,7 @@ ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
 })
 
 ipcMain.handle('calculateGlicko', async (invokeEvent) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {        
         const worker = new Worker(path.join(__dirname, "dbCalculateGlicko.js"), {
             workerData: {
                 config: global.config

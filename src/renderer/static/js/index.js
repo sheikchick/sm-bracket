@@ -1,4 +1,8 @@
 var selectedTab = 0
+var playersPage = 0
+var setsSlug = ""
+var setsName = ""
+var setsPage = 0
 
 $(document).ready(function () {
     /* LEFT SIDE */
@@ -8,18 +12,34 @@ $(document).ready(function () {
     $("#show-players").click(function () {
         populatePlayers();
     })
+    $("#players").on("click", "#players-next-page", function () {
+        playersPage++
+        populatePlayers(playersPage)
+    })
+    $("#players").on("click", "#players-previous-page", function () {
+        Math.max(0, playersPage--)
+        populatePlayers(playersPage)
+    })
     $("#show-sets").click(function () {
         $(".main-table").hide()
         $("#sets").show()
+    })
+    $("#sets").on("click", "#sets-next-page", function () {
+        setsPage++
+        populateSets(setsSlug, setsName, setsPage)
+    })
+    $("#sets").on("click", "#sets-previous-page", function () {
+        Math.max(0, setsPage--)
+        populateSets(setsSlug, setsName, setsPage)
     })
     $(".tab-selector").click(function () {
         $('.tab-selector').removeClass('selected');
         $(this).addClass('selected');
     })
     $("body").on("click", "button.load-tournament", function () {
-        let slug = $(this).attr("tournament-slug")
-        let name = $(this).attr("tournament-name")
-        populateSets(slug, name)
+        setsSlug = $(this).attr("tournament-slug")
+        setsName = $(this).attr("tournament-name")
+        populateSets(setsSlug, setsName, 0)
     });
     //DELETE TOURNAMENT
     $("body").on("click", "td>button.delete-tournament", function () {
@@ -268,10 +288,12 @@ const exportH2H = () => new Promise((resolve, reject) => {
     var currDate = Date.now()
     var startDate = new Date($("#date-start").val()).getTime() || null
     var endDate = new Date($("#date-end").val()).getTime() || null
+    var yBound = $("#h2h-y-bound").val() || 0
+    var xBound = $("#h2h-x-bound").val() || 0
     var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
     $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
     console.log("Export H2H")
-    window.electron.exportH2H(startDate, endDate)
+    window.electron.exportH2H(startDate, endDate, yBound, xBound)
         .then((resp) => {
             if (resp.error) {
                 errorExportH2HTask(currDate)
@@ -318,7 +340,7 @@ function populateTournaments() {
     selectedTab = 0
     window.electron.getAllTournaments().then((tournaments) => {
         tournaments.sort((a, b) => {
-            return b.Date - a.Date
+            return b.date - a.date
         })
         $("#tournaments tr:not(.header)").remove();
         $(".main-table").hide()
@@ -337,17 +359,17 @@ function populateTournaments() {
             var loadButton = document.createElement("button")
             loadButton.innerHTML = "Load"
             loadButton.classList.add("load-tournament")
-            loadButton.setAttribute("tournament-name", tournament.Name)
-            loadButton.setAttribute("tournament-slug", tournament.Slug)
+            loadButton.setAttribute("tournament-name", tournament.name)
+            loadButton.setAttribute("tournament-slug", tournament.slug)
 
             var deleteButton = document.createElement("button")
             deleteButton.innerHTML = `<i class="fa-solid fa-trash-can"></i>`
             deleteButton.classList.add("delete-tournament")
-            deleteButton.setAttribute("tournament-name", tournament.Name)
-            deleteButton.setAttribute("tournament-slug", tournament.Slug)
+            deleteButton.setAttribute("tournament-name", tournament.name)
+            deleteButton.setAttribute("tournament-slug", tournament.slug)
 
-            cellName.innerHTML = tournament.Name
-            cellDate.innerHTML = new Date(tournament.Date * 1000).toLocaleDateString("en-CA") //god bless Canada using YYYY-MM-DD 
+            cellName.innerHTML = tournament.name
+            cellDate.innerHTML = new Date(tournament.date * 1000).toLocaleDateString("en-CA") //god bless Canada using YYYY-MM-DD 
             cellLoad.appendChild(loadButton)
             cellDelete.appendChild(deleteButton)
         }
@@ -355,27 +377,36 @@ function populateTournaments() {
     })
 }
 
-function populatePlayers() {
+function populatePlayers(page = 0, scrollTop = true) {
     selectedTab = 1
     window.electron.getAllPlayers().then((players) => {
         //alphabetical
         players.sort((a, b) => {
-            if (a.Name.toLowerCase() < b.Name.toLowerCase())
+            if (a.name.toLowerCase() < b.name.toLowerCase())
                 return -1
-            if (a.Name.toLowerCase() > b.Name.toLowerCase())
+            if (a.name.toLowerCase() > b.name.toLowerCase())
                 return 1
             return 0
         })
         //rating
         players.sort((a, b) => {
-            return b.Rating - a.Rating
+            return b.rating - a.rating
         })
         $("#players tr:not(.header)").remove();
         $(".main-table").hide()
 
         var pTable = document.getElementById("players").getElementsByTagName('tbody')[0]
-        let n = 1;
-        for (let player of players) {
+        let n = (page * 250) + 1;
+        if (page > 0) {
+            var row = pTable.insertRow(-1)
+            var cell = row.insertCell()
+            cell.innerHTML = "Previous page"
+            cell.colSpan = 7
+            cell.classList.add("centered")
+            cell.classList.add("table-change-page")
+            cell.id = "players-previous-page"
+        }
+        for (let player of players.slice(page * 250, (page + 1) * 250)) {
             var row = pTable.insertRow(-1)
 
             var cellN = row.insertCell(0)
@@ -388,23 +419,33 @@ function populatePlayers() {
             cellIgnore.classList.add("centered")
 
             cellN.innerHTML = n++
-            cellName.innerHTML = player.Name
-            cellSlug.innerHTML = player.Slug
-            cellCharacter.innerHTML = player.Character
-            cellCountry.innerHTML = player.Country
-            cellRating.innerHTML = player.Rating
-            cellIgnore.innerHTML = player.Ignore ? "TRUE" : "FALSE"
+            cellName.innerHTML = player.name
+            cellSlug.innerHTML = player.slug
+            cellCharacter.innerHTML = player.character
+            cellCountry.innerHTML = player.country
+            cellRating.innerHTML = player.rating
+            cellIgnore.innerHTML = player.ignore === 0 ? "FALSE" : "TRUE"
+        }
+        if (((page + 1) * 250) < players.length) {
+            var row = pTable.insertRow(-1)
+            var cell = row.insertCell()
+            cell.innerHTML = "Next page"
+            cell.colSpan = 7
+            cell.classList.add("centered")
+            cell.classList.add("table-change-page")
+            cell.id = "players-next-page"
         }
         $("#players").show()
+        scrollTop && $(".table").scrollTop(0)
     })
 }
 
-function populateSets(slug, name) {
+function populateSets(slug, name, page) {
     selectedTab = 3
     if (slug) {
         window.electron.loadTournamentSets(slug).then((sets) => {
             sets.sort((a, b) => {
-                return a.ID - b.ID
+                return a.id - b.id
             })
             $("#sets tr:not(.header)").remove();
             $(".main-table").hide()
@@ -417,29 +458,51 @@ function populateSets(slug, name) {
             var sTable = document.getElementById("sets").getElementsByTagName('tbody')[0]
             sTable.setAttribute("slug", slug)
             $("#tournament-sets-name").html(name)
-            for (let set of sets) {
+            if (page > 0) {
                 var row = sTable.insertRow(-1)
-                row.setAttribute("id", set.ID)
+                var cell = row.insertCell()
+                cell.innerHTML = "Previous page"
+                cell.colSpan = 6
+                cell.classList.add("centered")
+                cell.classList.add("table-change-page")
+                cell.id = "sets-previous-page"
+            }
+            let n = (page * 250) + 1;
+            for (let set of sets.slice(page * 250, (page + 1) * 250)) {
+                var row = sTable.insertRow(-1)
+                row.setAttribute("id", set.id)
 
-                var cellPhase = row.insertCell(0)
-                var cellRound = row.insertCell(1)
-                var cellP1 = row.insertCell(2)
-                var cellP2 = row.insertCell(3)
-                var cellWinner = row.insertCell(4)
+                var cellN = row.insertCell(0)
+                cellN.classList.add("centered")
+                var cellPhase = row.insertCell(1)
+                var cellRound = row.insertCell(2)
+                var cellP1 = row.insertCell(3)
+                var cellP2 = row.insertCell(4)
                 var cellIgnore = row.insertCell(5)
                 cellIgnore.classList.add("centered")
 
-                cellPhase.innerHTML = set.Phase
-                cellRound.innerHTML = set.Round
-                cellP1.innerHTML = set.P1Name
-                cellP1.setAttribute("slug", set.P1Slug)
-                cellP2.innerHTML = set.P2Name
-                cellP2.setAttribute("slug", set.P2Slug)
-                cellWinner.innerHTML = set.Winner === 1 ? set.P1Name : set.P2Name
-                cellWinner.setAttribute("winner", set.Winner)
-                cellIgnore.innerHTML = set.Ignore ? "TRUE" : "FALSE"
+                cellN.innerHTML = n++
+                cellPhase.innerHTML = set.phase
+                cellRound.innerHTML = set.round
+                cellP1.innerHTML = set.p1Name
+                cellP1.setAttribute("slug", set.p1Slug)
+                cellP2.innerHTML = set.p2Name
+                cellP2.setAttribute("slug", set.p2Slug)
+                set.winner === 1 ? cellP1.style.color = "#ffffbf" : cellP2.style.color = "#ffffbf"
+                cellIgnore.innerHTML = set.ignore === 0 ? "FALSE" : "TRUE"
+                console.log(set.ignore)
+            }
+            if (((page + 1) * 250) < sets.length) {
+                var row = sTable.insertRow(-1)
+                var cell = row.insertCell()
+                cell.innerHTML = "Next page"
+                cell.colSpan = 6
+                cell.classList.add("centered")
+                cell.classList.add("table-change-page")
+                cell.id = "sets-next-page"
             }
             $("#sets").show()
+            $(".table").scrollTop(0)
         })
     }
 }
@@ -496,7 +559,7 @@ function refreshTab() {
             populateTournaments()
             break;
         case 1:
-            populatePlayers();
+            populatePlayers(playersPage, false);
             break;
         default:
             break;

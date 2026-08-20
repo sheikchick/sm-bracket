@@ -9,7 +9,7 @@ global.sggFetchTimestamp = 0
 const startggLimiter = new Bottleneck({
 	reservoir: 79, /* start.gg has a cap of 80 requests/min, 1 below for safety */
 	reservoirRefreshAmount: 79,
-	reservoirRefreshAmount: 60 * 1000,
+	reservoirRefreshInterval: 60 * 1000,
 	maxConcurrent: 10 /* needed for consistency */
 })
 
@@ -67,7 +67,7 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 	}
 });
 
-exports.getEventData = (eventID) => new Promise((resolve, reject) => {
+exports.getEventData = (eventId) => new Promise((resolve, reject) => {
 	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
@@ -76,8 +76,8 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 		},
 		body: JSON.stringify({
 			query: `
-				query EventMatches($eventID: ID!){
-					event(id: $eventID){
+				query EventMatches($eventId: ID!){
+					event(id: $eventId){
 						name
 						entrants{
 							pageInfo {
@@ -101,7 +101,7 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 				}
 			`,
 			variables: {
-				eventID: eventID
+				eventId: eventId
 			},
 		}),
 	}))
@@ -111,7 +111,7 @@ exports.getEventData = (eventID) => new Promise((resolve, reject) => {
 		});
 });
 
-exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve, reject) => {
+exports.getEventSetsPage = (eventId, page, attempt = 1) => new Promise((resolve, reject) => {
 	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
@@ -120,8 +120,8 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 		},
 		body: JSON.stringify({
 			query: `
-				query EventMatches($eventID: ID!, $page: Int!, $perPage: Int!){
-					event(id: $eventID){
+				query EventMatches($eventId: ID!, $page: Int!, $perPage: Int!){
+					event(id: $eventId){
 						sets(
 							page: $page
 							perPage: $perPage
@@ -147,8 +147,14 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 										name
 										participants {
 											gamerTag
+											contactInfo {
+												country
+											}
 											user {
 												discriminator
+												location {
+													country
+												}
 											}
 										}
 									}
@@ -162,7 +168,7 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 				}
 			`,
 			variables: {
-				eventID: eventID,
+				eventId: eventId,
 				page: page,
 				perPage: global.config.startggPageSize
 			},
@@ -174,7 +180,7 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 		})
 		.catch((e) => {
 			if (attempt === 1) {
-				this.getEventSetsPage(eventID, page, 2).then((resp) => {
+				this.getEventSetsPage(eventId, page, 2).then((resp) => {
 					resolve(resp)
 				}).catch(() => {
 					resolve()
@@ -185,7 +191,7 @@ exports.getEventSetsPage = (eventID, page, attempt = 1) => new Promise((resolve,
 		})
 });
 
-exports.getSet = (setID) => new Promise((resolve, reject) => {
+exports.getSet = (setId) => new Promise((resolve, reject) => {
 	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
@@ -194,8 +200,8 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 		},
 		body: JSON.stringify({
 			query: `
-				query Set($setID: ID!){
-					set(id: $setID){
+				query Set($setId: ID!){
+					set(id: $setId){
 						id
 						fullRoundText
 						phaseGroup {
@@ -211,8 +217,14 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 								name
 								participants {
 									gamerTag
+									contactInfo {
+										country
+									}
 									user {
 										discriminator
+										location {
+											country
+										}
 									}
 								}
 							}
@@ -222,7 +234,7 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 				}
 			`,
 			variables: {
-				setID: setID,
+				setId: setId,
 			},
 		}),
 	}))
@@ -232,7 +244,7 @@ exports.getSet = (setID) => new Promise((resolve, reject) => {
 		});
 });
 
-exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((resolve, reject) => {
+exports.getEventAttendeePage = (eventId, page, attempt = 1) => new Promise((resolve, reject) => {
 	startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 		method: 'POST',
 		headers: {
@@ -241,8 +253,8 @@ exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((reso
 		},
 		body: JSON.stringify({
 			query: `
-				query EventMatches($eventID: ID!, $page: Int!, $perPage: Int!){
-					event(id: $eventID){
+				query EventMatches($eventId: ID!, $page: Int!, $perPage: Int!){
+					event(id: $eventId){
 						entrants(query:{page: $page, perPage: $perPage}) {
 							nodes {
 								name
@@ -251,6 +263,9 @@ exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((reso
 									gamerTag
 									user {
 										discriminator
+										location {
+											country
+										}
 									}
 								}
 								standing {
@@ -262,7 +277,7 @@ exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((reso
 				}
 			`,
 			variables: {
-				eventID: eventID,
+				eventId: eventId,
 				page: page,
 				perPage: global.config.startggPageSize
 			},
@@ -274,7 +289,7 @@ exports.getEventAttendeePage = (eventID, page, attempt = 1) => new Promise((reso
 		})
 		.catch((e) => {
 			if (attempt === 1) {
-				this.getEventAttendeePage(eventID, page, 2).then((resp) => {
+				this.getEventAttendeePage(eventId, page, 2).then((resp) => {
 					resolve(resp)
 				}).catch(() => {
 					resolve()
