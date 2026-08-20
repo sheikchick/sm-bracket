@@ -122,32 +122,31 @@ $(document).ready(function () {
         $(".export-h2h-date").val("")
     })
     $("#export-h2h-button").click(function () {
-        var currDate = Date.now()
-        var startDate = new Date($("#date-start").val()).getTime() || null
-        var endDate = new Date($("#date-end").val()).getTime() || null
-        var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
-        $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
-        console.log("Export")
         $("#fullscreen-wrapper").hide()
         $("#interface").css("opacity", "1")
         $("#fullscreen-wrapper>div").hide()
-        window.electron.exportH2H(startDate, endDate)
-            .then((resp) => {
-                if (resp.error) {
-                    errorExportH2HTask(currDate)
-                } else {
-                    completeExportH2HTask(currDate)
-                }
-            })
-            .catch((e) => {
-                console.error("Error in exportH2H")
-                console.error(e)
-                errorExportH2HTask(currDate)
-            })
+        calculateGlicko().then(() => {
+            console.log("Glicko exported")
+            exportH2H()
+        })
+    })
+    $("#calculate-glicko").click(function () {
+        calculateGlicko()
     })
     $("#add-tournament").click(function () {
         $("#fullscreen-wrapper").css("display", "flex")
         $("#add-tournament-form").css("display", "flex")
+        $("#add-tournament-form>.table").hide()
+        $("#interface").css("opacity", "0.25")
+
+        $("#api-warning").hide()
+        $("#slug-warning").hide()
+        $("#tournament-wrapper").hide()
+        $("#events").hide()
+    })
+    $("#bulk-add-tournaments").click(function () {
+        $("#fullscreen-wrapper").css("display", "flex")
+        $("#bulk-add-tournaments-form").css("display", "flex")
         $("#interface").css("opacity", "0.25")
 
         $("#api-warning").hide()
@@ -157,57 +156,8 @@ $(document).ready(function () {
     })
     $("#load-startgg-tournament").on("click", function () {
         console.log("Add tournament")
-        window.electron.getTournamentEvents(sanitizeInput($("#tournament-slug").val()))
-            .then((tournament) => {
-                console.log(tournament)
-                if (tournament.hasOwnProperty("error")) {
-                    if (tournament.error === 0) {
-                        $("#api-warning").show()
-                    }
-                    else if (tournament.error === 1) {
-                        $("#slug-warning").show()
-                    }
-                    return
-                }
-                try {
-                    let image = tournament.images.find((el) => {
-                        return el.type === "profile";
-                    })
-                    $("#tournament-image").attr("src", image?.url || "static/img/startgg.svg")
-                    $("#tournament-name").text(tournament.name)
-                    $("#tournament-date").text(new Date(tournament.endAt * 1000).toLocaleDateString("en-CA"))
+        loadStartggTournament(sanitizeInput($("#tournament-slug").val()))
 
-                    $("#events tr:not(.header)").remove();
-                    $("#tournament-wrapper").show()
-                    $("#events").show()
-                    $("#slug-warning").hide()
-                    for (let event of tournament.events) {
-                        var eTable = document.getElementById("events")
-                        var row = eTable.insertRow(-1)
-
-                        var cellName = row.insertCell(0)
-                        var cellType = row.insertCell(1)
-                        var cellEntrants = row.insertCell(2)
-                        cellEntrants.classList.add("centered")
-                        var cellSubmit = row.insertCell(3)
-                        cellSubmit.classList.add("centered")
-
-                        var submitButton = document.createElement("button")
-                        submitButton.innerHTML = "Add"
-                        submitButton.classList.add("add-event")
-                        submitButton.setAttribute("event-id", event.id)
-                        submitButton.setAttribute("tournament-name", tournament.name)
-
-                        cellName.innerHTML = event.name
-                        cellType.innerHTML = `${event?.videogame?.name || "Unknown"} - ${event?.type === 1 ? "1v1" : "Teams"}`
-                        cellEntrants.innerHTML = event.numEntrants
-                        cellSubmit.appendChild(submitButton)
-                    }
-                } catch (e) {
-                    console.log(e)
-                    $("#slug-warning").hide()
-                }
-            })
     });
     $("body").on("click", ".add-event", function () {
         let id = $(this).attr("event-id")
@@ -252,6 +202,118 @@ $(document).ready(function () {
     $("#show-tournaments").click()
 })
 
+function loadStartggTournament(slug) {
+    window.electron.getTournamentEvents(slug)
+        .then((tournament) => {
+            if (tournament.hasOwnProperty("error")) {
+                if (tournament.error === 0) {
+                    $("#api-warning").show()
+                }
+                else if (tournament.error === 1) {
+                    $("#slug-warning").show()
+                }
+                return
+            }
+            try {
+                let image = tournament.images.find((el) => {
+                    return el.type === "profile";
+                })
+                $("#tournament-image").attr("src", image?.url || "static/img/startgg.svg")
+                $("#tournament-name").text(tournament.name)
+                $("#tournament-date").text(new Date(tournament.endAt * 1000).toLocaleDateString("en-CA"))
+
+                $("#events tr:not(.header)").remove();
+                $("#tournament-wrapper").show()
+                $("#events").show()
+                $("#add-tournament-form>.table").show()
+                $("#slug-warning").hide()
+                let events = tournament.events.sort((a, b) => {
+                    let id = a?.videogame?.id - b?.videogame?.id
+                    if (id != 0) {
+                        return id
+                    } else {
+                        return b?.numEntrants - a.numEntrants
+                    }
+                })
+                for (let event of events) {
+                    var eTable = document.getElementById("events").getElementsByTagName('tbody')[0]
+                    var row = eTable.insertRow(-1)
+
+                    var cellName = row.insertCell(0)
+                    var cellType = row.insertCell(1)
+                    var cellEntrants = row.insertCell(2)
+                    cellEntrants.classList.add("centered")
+                    var cellSubmit = row.insertCell(3)
+                    cellSubmit.classList.add("centered")
+
+                    var submitButton = document.createElement("button")
+                    submitButton.innerHTML = "Add"
+                    submitButton.classList.add("add-event")
+                    submitButton.setAttribute("event-id", event.id)
+                    submitButton.setAttribute("tournament-name", tournament.name)
+
+                    cellName.innerHTML = event.name
+                    cellType.innerHTML = `${event?.videogame?.name || "Unknown"} - ${event?.type === 1 ? "1v1" : "Teams"}`
+                    cellEntrants.innerHTML = event.numEntrants
+                    cellSubmit.appendChild(submitButton)
+                }
+            } catch (e) {
+                console.log(e)
+                $("#slug-warning").hide()
+            }
+        })
+}
+
+const exportH2H = () => new Promise((resolve, reject) => {
+    var currDate = Date.now()
+    var startDate = new Date($("#date-start").val()).getTime() || null
+    var endDate = new Date($("#date-end").val()).getTime() || null
+    var taskString = `${$("#date-start").val() ? $("#date-start").val() + " -" : "Export H2H until"} ${$("#date-end").val() ? $("#date-end").val() : "Present Day"}`
+    $("#in-progress-tasks").append(createExportH2HTask(currDate, taskString))
+    console.log("Export H2H")
+    window.electron.exportH2H(startDate, endDate)
+        .then((resp) => {
+            if (resp.error) {
+                errorExportH2HTask(currDate)
+                resolve(0)
+            } else {
+                completeExportH2HTask(currDate)
+                resolve(1)
+            }
+        })
+        .catch((e) => {
+            console.error("Error in exportH2H")
+            console.error(e)
+            errorExportH2HTask(currDate)
+            resolve(0)
+        })
+})
+
+const calculateGlicko = () => new Promise((resolve, reject) => {
+    var currDate = Date.now()
+    $("#in-progress-tasks").append(createCalculateGlickoTask(currDate))
+    console.log("Calculate Glicko")
+    window.electron.calculateGlicko()
+        .then((resp) => {
+            if (resp.error) {
+                console.error("Error in calculateGlicko")
+                console.error(resp.error)
+                errorCalculateGlickoTask(currDate)
+                resolve(0)
+            } else {
+                console.log("Glicko Calculated")
+                completeCalculateGlickoTask(currDate)
+                resolve(1)
+            }
+        })
+        .catch((e) => {
+            console.error("Error in calculateGlicko")
+            console.error(e)
+            errorCalculateGlickoTask(currDate)
+            resolve(0)
+        })
+})
+
 function populateTournaments() {
     selectedTab = 0
     window.electron.getAllTournaments().then((tournaments) => {
@@ -261,7 +323,7 @@ function populateTournaments() {
         $("#tournaments tr:not(.header)").remove();
         $(".main-table").hide()
 
-        var tTable = document.getElementById("tournaments")
+        var tTable = document.getElementById("tournaments").getElementsByTagName('tbody')[0]
         for (let tournament of tournaments) {
             var row = tTable.insertRow(-1)
 
@@ -296,27 +358,41 @@ function populateTournaments() {
 function populatePlayers() {
     selectedTab = 1
     window.electron.getAllPlayers().then((players) => {
+        //alphabetical
         players.sort((a, b) => {
-            return a.Name.toLowerCase() < b.Name.toLowerCase() ? -1 : 1
+            if (a.Name.toLowerCase() < b.Name.toLowerCase())
+                return -1
+            if (a.Name.toLowerCase() > b.Name.toLowerCase())
+                return 1
+            return 0
+        })
+        //rating
+        players.sort((a, b) => {
+            return b.Rating - a.Rating
         })
         $("#players tr:not(.header)").remove();
         $(".main-table").hide()
 
-        var pTable = document.getElementById("players")
+        var pTable = document.getElementById("players").getElementsByTagName('tbody')[0]
+        let n = 1;
         for (let player of players) {
             var row = pTable.insertRow(-1)
 
-            var cellName = row.insertCell(0)
-            var cellSlug = row.insertCell(1)
-            var cellCharacter = row.insertCell(2)
-            var cellCountry = row.insertCell(3)
-            var cellIgnore = row.insertCell(4)
+            var cellN = row.insertCell(0)
+            var cellRating = row.insertCell(1)
+            var cellName = row.insertCell(2)
+            var cellSlug = row.insertCell(3)
+            var cellCharacter = row.insertCell(4)
+            var cellCountry = row.insertCell(5)
+            var cellIgnore = row.insertCell(6)
             cellIgnore.classList.add("centered")
 
+            cellN.innerHTML = n++
             cellName.innerHTML = player.Name
             cellSlug.innerHTML = player.Slug
             cellCharacter.innerHTML = player.Character
             cellCountry.innerHTML = player.Country
+            cellRating.innerHTML = player.Rating
             cellIgnore.innerHTML = player.Ignore ? "TRUE" : "FALSE"
         }
         $("#players").show()
@@ -338,7 +414,7 @@ function populateSets(slug, name) {
             $("#show-sets").addClass("selected")
             $("div.table").scrollTop()
 
-            var sTable = document.getElementById("sets")
+            var sTable = document.getElementById("sets").getElementsByTagName('tbody')[0]
             sTable.setAttribute("slug", slug)
             $("#tournament-sets-name").html(name)
             for (let set of sets) {

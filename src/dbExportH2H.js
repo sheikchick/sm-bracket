@@ -23,12 +23,10 @@ database.initDB(global.config.database).then(async () => {
         completed: true,
         path: resp
     });
-    logging.output("Export H2H Worker ended")
 }).catch((e) => {
     parentPort.postMessage({
         error: true,
         completed: true
     });
     logging.output(e)
-    logging.outputError("Error when exporting H2H")
 })

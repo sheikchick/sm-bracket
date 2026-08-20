@@ -1,7 +1,7 @@
 exports.extractSlug = (slug) => {
     try {
         if (!["http://", "https://"].some((word) => slug.startsWith(word))) {
-            return (slug)
+            return (slug.replaceAll("tournament/",""))
         }
         let splitUrl = slug.split("/")
         if (splitUrl[3] === "tournament") {

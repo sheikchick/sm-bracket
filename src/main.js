@@ -56,7 +56,7 @@ const createMainWindow = () => {
         autoHideMenuBar: true
     })
     win.loadFile(path.join(__dirname, "renderer", 'index.html'))
-    !IS_DEV && win.removeMenu()
+    //!IS_DEV && win.removeMenu()
 }
 
 /* IPC MAIN */
@@ -153,7 +153,6 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
 })
 
 ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
-    console.log(startDate)
     return new Promise((resolve, reject) => {
         const worker = new Worker(path.join(__dirname, "dbExportH2H.js"), {
             workerData: {
@@ -179,6 +178,34 @@ ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate) => {
             if (code !== 0)
                 reject({ code: code });
             logging.output("exportH2H worker exited")
+        });
+    });
+})
+
+ipcMain.handle('calculateGlicko', async (invokeEvent) => {
+    return new Promise((resolve, reject) => {
+        const worker = new Worker(path.join(__dirname, "dbCalculateGlicko.js"), {
+            workerData: {
+                config: global.config
+            },
+        });
+        worker.on('message', (message) => {
+            if (message.error) {
+                logging.outputError(`Error calculating Glicko`)
+                resolve(message)
+            } else if (message.completed) {
+                logging.output(`Glicko calculated`)
+                resolve(message)
+            }
+        });
+        worker.on('error', (e) => {
+            logging.outputError(e)
+            reject({ code: -1 })
+        });
+        worker.on('exit', (code) => {
+            if (code !== 0)
+                reject({ code: code });
+            logging.output("calculateGlicko worker exited")
         });
     });
 })

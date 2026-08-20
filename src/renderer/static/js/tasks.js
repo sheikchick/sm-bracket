@@ -4,7 +4,7 @@ function createAddTournamentTask(tournamentSlug, tournamentName) {
                     <span>Click to clear</span>
                 </div>
                 <span class="task-name">Task - Add Tournament</span>
-                <span class="in-progress-tournament-name">${tournamentName}</span>
+                <span class="task-string">${tournamentName}</span>
                 <div class="attendees progress-bar-background">
                     <div class="progress-bar-label">
                         <span class="tag">Attendees</span>
@@ -67,7 +67,7 @@ function createDeleteTournamentTask(tournamentSlug, tournamentName) {
                     <span>Click to clear</span>
                 </div>
                 <span class="task-name">Task - Delete Tournament</span>
-                <span class="in-progress-tournament-name">${tournamentName}</span>
+                <span class="task-string">${tournamentName}</span>
             </div>`
 }
 
@@ -75,6 +75,7 @@ function completeDeleteTournamentTask(tournamentSlug) {
     $(`#ip-${tournamentSlug}`).attr({ completed: true })
     $(`#ip-${tournamentSlug}`).addClass("completed")
     $(`#ip-${tournamentSlug}>.task-name`).text(`Completed Task - Delete Tournament`)
+    $(`#ip-${tournamentSlug}>.task-string`).text(`Error deleting '${tournamentSlug}'`)
     refreshTab()
 }
 
@@ -82,6 +83,7 @@ function errorDeleteTournamentTask(tournamentSlug) {
     $(`#ip-${tournamentSlug}`).attr({ completed: true })
     $(`#ip-${tournamentSlug}`).addClass("error")
     $(`#ip-${tournamentSlug}>.task-name`).text(`Error in Task - Delete Tournament`)
+    $(`#ip-${tournamentSlug}>.task-string`).text(`'${tournamentSlug}' deleted`)
     refreshTab()
 }
 
@@ -91,7 +93,7 @@ function createExportH2HTask(date, taskString) {
                     <span>Click to clear</span>
                 </div>
                 <span class="task-name">Task - Export H2H</span>
-                <span class="in-progress-tournament-name">${taskString}</span>
+                <span class="task-string">${taskString}</span>
             </div>`
 }
 
@@ -99,6 +101,7 @@ function completeExportH2HTask(date) {
     $(`#ip-export-h2h-${date}`).attr({ completed: true })
     $(`#ip-export-h2h-${date}`).addClass("completed")
     $(`#ip-export-h2h-${date}>.task-name`).text(`Completed Task - Export H2H`)
+    $(`#ip-export-h2h-${date}>.task-string`).text(`H2H exported`)
     refreshTab()
 }
 
@@ -106,6 +109,33 @@ function errorExportH2HTask(date) {
     $(`#ip-export-h2h-${date}`).attr({ completed: true })
     $(`#ip-export-h2h-${date}`).addClass("error")
     $(`#ip-export-h2h-${date}>.task-name`).text(`Error in Task - Export H2H`)
+    $(`#ip-export-h2h-${date}>.task-string`).text(`Error exporting H2H`)
+    refreshTab()
+}
+
+function createCalculateGlickoTask(date) {
+    return `<div class="in-progress-task" id="ip-calculate-glicko-${date}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
+                <span class="task-name">Task - Calculate Glicko</span>
+                <span class="task-string">Calculating Glicko</span>
+            </div>`
+}
+
+function completeCalculateGlickoTask(date) {
+    $(`#ip-calculate-glicko-${date}`).attr({ completed: true })
+    $(`#ip-calculate-glicko-${date}`).addClass("completed")
+    $(`#ip-calculate-glicko-${date}>.task-name`).text(`Completed Task - Calculate Glicko`)
+    $(`#ip-calculate-glicko-${date}>.task-string`).text(`Glicko ratings updated`)
+    refreshTab()
+}
+
+function errorCalculateGlickoTask(date) {
+    $(`#ip-calculate-glicko-${date}`).attr({ completed: true })
+    $(`#ip-calculate-glicko-${date}`).addClass("error")
+    $(`#ip-calculate-glicko-${date}>.task-name`).text(`Error in Task - Calculate Glicko`)
+    $(`#ip-calculate-glicko-${date}>.task-string`).text(`Error calculating Glicko`)
     refreshTab()
 }
 
@@ -115,7 +145,7 @@ function createUpdateConfigTask(date) {
                     <span>Click to clear</span>
                 </div>
                 <span class="task-name">Task - Update Config</span>
-                <span class="in-progress-tournament-name>Update Config</span>
+                <span class="task-string">Update Config</span>
             </div>`
 }
 
@@ -123,6 +153,7 @@ function completeUpdateConfigTask(date) {
     $(`#ip-update-config-${date}`).attr({ completed: true })
     $(`#ip-update-config-${date}`).addClass("completed")
     $(`#ip-update-config-${date}>.task-name`).text(`Completed Task - Update Config`)
+    $(`#ip-update-config-${date}>.task-name`).text(`Config Updated`)
     refreshTab()
 }
 
@@ -130,5 +161,6 @@ function errorUpdateConfigTask(date) {
     $(`#ip-update-config-${date}`).attr({ completed: true })
     $(`#ip-update-config-${date}`).addClass("error")
     $(`#ip-update-config-${date}>.task-name`).text(`Error in Task - Update Config`)
+    $(`#ip-update-config-${date}>.task-name`).text(`Error updating config`)
     refreshTab()
 }

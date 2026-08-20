@@ -42,6 +42,7 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 								maxPlayers
 							}
 							videogame {
+								id
 								name
 							}
 						}

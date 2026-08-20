@@ -18,42 +18,82 @@
             <button class="tab-selector" id="show-tournaments">Tournaments</button>
             <button class="tab-selector" id="show-players">Players</button>
             <button class="tab-selector" id="show-sets">Sets</button>
-            <div class="table scroll">
-                <table class="main-table" id="tournaments">
-                    <tr class="header">
-                        <th>Tournament</th>
-                        <th style="width: 6em">Date</th>
-                        <th style="width: 6em"></th>
-                        <th style="width: 4em"></th>
-                    </tr>
-                </table>
-                <table class="main-table" id="players">
-                    <tr class="header">
-                        <th style="width: 40%">Name</th>
-                        <th style="width: 7%">Slug</th>
-                        <th style="width: 19%">Character</th>
-                        <th style="width: 19%">Country</th>
-                        <th style="width: 5%">Ignore</th>
-                    </tr>
-                </table>
-                <table class="main-table" id="sets">
-                    <tr class="header">
-                        <th colspan="6" id="tournament-sets-name"></th>
-                    </tr>
-                    <tr class="header">
-                        <th>Phase</th>
-                        <th>Round</th>
-                        <th>P1</th>
-                        <th>P2</th>
-                        <th>Winner</th>
-                        <th style="width: 2em">Ignore</th>
-                    </tr>
-                </table>
+            <div class="table-wrapper">
+                <div class="table">
+                    <table class="main-table" id="tournaments">
+                        <colgroup>
+                            <col style="width:60%">
+                            <col style="width:15%">
+                            <col style="width:15%">
+                            <col style="width:10%">
+                        </colgroup>
+                        <thead>
+                            <tr class="header">
+                                <th>Tournament</th>
+                                <th>Date</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <table class="main-table" id="players">
+                        <colgroup>
+                            <col style="width:4%">
+                            <col style="width:4%">
+                            <col style="width:24%">
+                            <col style="width:8%">
+                            <col style="width:6%">
+                            <col style="width:10%">
+                            <col style="width:5%">
+                        </colgroup>
+                        <thead>
+                            <tr class="header">
+                                <th>#</th>
+                                <th>Rating</th>
+                                <th>Name</th>
+                                <th>Slug</th>
+                                <th>Character</th>
+                                <th>Country</th>
+                                <th>Ignore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <table class="main-table" id="sets">
+                        <colgroup>
+                            <col style="width:10%">
+                            <col style="width:10%">
+                            <col style="width:10%">
+                            <col style="width:10%">
+                            <col style="width:10%">
+                            <col style="width:10%">
+                        </colgroup>
+                        <thead>
+                            <tr class="header">
+                                <th colspan="6" id="tournament-sets-name"></th>
+                            </tr>
+                            <tr class="header">
+                                <th>Phase</th>
+                                <th>Round</th>
+                                <th>P1</th>
+                                <th>P2</th>
+                                <th>Winner</th>
+                                <th style="width: 2em">Ignore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <div class="right-interface">
             <button class="util" id="add-tournament">Add tournament</button>
             <button class="util" id="export-h2h">Export H2H</button>
+            <button class="util" id="calculate-glicko">Calculate Glicko</button>
             <hr class="solid">
             <button class="util" id="settings">Configure</button>
             <button class="util" id="exit">Exit</button>
@@ -74,14 +114,27 @@
                 <span id="tournament-name"></span>
                 <span id="tournament-date"></span>
             </div>
-            <table class="events-table" id="events">
-                <tr class="header">
-                    <th style="width: 40%">Name</th>
-                    <th style="width: 30%">Game</th>
-                    <th style="width: 15%">Entrants</th>
-                    <th style="width: 15%"></th>
-                </tr>
-            </table>
+            <div class="table">
+                <table class="events-table" id="events">
+                    <colgroup>
+                        <col style="width:40%">
+                        <col style="width:30%">
+                        <col style="width:15%">
+                        <col style="width:15%">
+                        <col style="width:10%">
+                    </colgroup>
+                    <thead>
+                        <tr class="header">
+                            <th>Name</th>
+                            <th>Game</th>
+                            <th>Entrants</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <div id="delete-tournament-form" class="delete-tournament">
             <span id="delete-warning">Are you sure you want to delete <span id="delete-tournament-name"></span></span>

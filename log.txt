@@ -635,3 +635,1110 @@
 [17:53:32.332] INFO: Export H2H Worker ended
 [17:53:32.332] INFO: Exported H2H to 2026-01-22T17-53-32-test.csv
 [17:53:32.334] INFO: exportH2H worker exited
+[15:56:47.603] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:56:47.867] INFO: test.db initialized
+[15:57:04.429] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[15:57:04.429] INFO: Updated config
+[15:57:04.448] INFO: uk2025.db initialized
+[15:57:04.448] INFO: Initialised new DB
+[15:58:43.699] INFO: Loading sets for bristol-s-the-basement-before-christmas-3-die-hard
+[15:58:43.706] INFO: 62 sets obtained for bristol-s-the-basement-before-christmas-3-die-hard
+[20:39:09.926] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[20:39:09.997] INFO: uk2025.db initialized
+[20:39:30.085] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[20:39:30.086] INFO: Updated config
+[20:39:30.319] INFO: uk2026.db initialized
+[20:39:30.319] INFO: Initialised new DB
+[20:39:49.388] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[20:39:49.388] INFO: Updated config
+[20:39:49.388] INFO: No new DB
+[22:53:51.088] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:53:51.153] INFO: uk2026.db initialized
+[23:18:01.408] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:18:01.413] INFO: uk2026.db initialized
+[23:41:06.004] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:41:06.008] INFO: uk2026.db initialized
+[23:42:36.528] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:42:36.532] INFO: uk2026.db initialized
+[23:43:04.087] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:43:04.094] INFO: uk2026.db initialized
+[23:43:07.152] INFO: Calculate Glicko Worker started
+[23:43:07.155] INFO: uk2026.db initialized
+[23:43:07.156] INFO: Calculate Glicko Worker ended
+[23:43:07.156] INFO: Glicko calculated
+[23:43:07.166] INFO: calculateGlicko worker exited
+[23:43:22.879] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[23:43:22.879] INFO: Updated config
+[23:43:22.881] INFO: uk2025.db initialized
+[23:43:22.881] INFO: Initialised new DB
+[23:43:24.832] INFO: Calculate Glicko Worker started
+[23:43:24.835] INFO: uk2025.db initialized
+[23:43:24.836] INFO: Calculate Glicko Worker ended
+[23:43:24.836] INFO: Glicko calculated
+[23:43:24.841] INFO: calculateGlicko worker exited
+[23:45:12.935] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:45:12.940] INFO: uk2025.db initialized
+[23:45:15.879] INFO: Calculate Glicko Worker started
+[23:45:15.882] INFO: uk2025.db initialized
+[23:45:15.882] INFO: Calculate Glicko Worker ended
+[23:45:15.882] INFO: Glicko calculated
+[23:45:15.910] INFO: calculateGlicko worker exited
+[23:45:26.830] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:45:26.834] INFO: uk2025.db initialized
+[23:45:28.699] INFO: Calculate Glicko Worker started
+[23:45:28.702] INFO: uk2025.db initialized
+[23:45:28.702] INFO: Calculate Glicko Worker ended
+[23:45:28.702] INFO: Glicko calculated
+[23:45:28.726] ERROR: TypeError: matches.length is not a function
+[23:45:41.788] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:45:41.792] INFO: uk2025.db initialized
+[23:46:17.129] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:46:17.134] INFO: uk2025.db initialized
+[23:46:19.445] INFO: Calculate Glicko Worker started
+[23:46:19.449] INFO: uk2025.db initialized
+[23:46:19.449] INFO: Calculate Glicko Worker ended
+[23:46:19.449] INFO: Glicko calculated
+[23:46:19.517] INFO: calculateGlicko worker exited
+[23:48:27.479] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:48:27.485] INFO: uk2025.db initialized
+[23:48:28.848] INFO: Calculate Glicko Worker started
+[23:48:28.851] INFO: uk2025.db initialized
+[23:48:28.852] INFO: Calculate Glicko Worker ended
+[23:48:28.852] INFO: Glicko calculated
+[23:48:28.919] INFO: calculateGlicko worker exited
+[23:55:14.864] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:14.870] INFO: uk2025.db initialized
+[23:55:22.313] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[23:55:22.313] INFO: Updated config
+[23:55:22.340] INFO: test.db initialized
+[23:55:22.340] INFO: Initialised new DB
+[23:55:25.536] INFO: Calculate Glicko Worker started
+[23:55:25.539] INFO: test.db initialized
+[23:55:25.540] ERROR: Error when calculating Glicko
+[23:55:25.540] ERROR: Error calculating Glicko
+[23:55:25.543] INFO: calculateGlicko worker exited
+[23:55:54.594] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:54.598] INFO: test.db initialized
+[23:55:56.555] ERROR: ReferenceError: require is not defined in ES module scope, you can use import instead
+[23:55:56.555] INFO: calculateGlicko worker exited
+[23:56:52.233] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:56:52.237] INFO: test.db initialized
+[23:56:53.436] INFO: Calculate Glicko Worker started
+[23:56:53.440] INFO: test.db initialized
+[23:56:53.440] INFO: Calculate Glicko Worker ended
+[23:56:53.441] INFO: Glicko calculated
+[23:56:53.442] ERROR: ReferenceError: ranking is not defined
+[23:56:53.443] INFO: calculateGlicko worker exited
+[23:57:21.317] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:57:21.321] INFO: test.db initialized
+[23:57:22.514] INFO: Calculate Glicko Worker started
+[23:57:22.517] INFO: test.db initialized
+[23:57:22.518] INFO: Calculate Glicko Worker ended
+[23:57:22.518] INFO: Glicko calculated
+[23:57:22.520] ERROR: TypeError: Cannot read properties of undefined (reading 'makeCompositeOpponent')
+[23:57:22.521] INFO: calculateGlicko worker exited
+[23:58:38.676] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:58:38.681] INFO: test.db initialized
+[23:58:39.557] INFO: Calculate Glicko Worker started
+[23:58:39.560] INFO: test.db initialized
+[23:58:39.561] INFO: Calculate Glicko Worker ended
+[23:58:39.561] INFO: Glicko calculated
+[23:58:39.563] ERROR: ReferenceError: gRanking is not defined
+[23:59:05.183] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:05.187] INFO: test.db initialized
+[23:59:06.024] INFO: Calculate Glicko Worker started
+[23:59:06.027] INFO: test.db initialized
+[23:59:06.028] INFO: Calculate Glicko Worker ended
+[23:59:06.028] INFO: Glicko calculated
+[23:59:06.030] INFO: calculateGlicko worker exited
+[23:59:21.766] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:21.770] INFO: test.db initialized
+[23:59:23.536] INFO: Calculate Glicko Worker started
+[23:59:23.539] INFO: test.db initialized
+[23:59:23.539] INFO: Calculate Glicko Worker ended
+[23:59:23.540] INFO: Glicko calculated
+[23:59:23.542] INFO: calculateGlicko worker exited
+[23:59:38.635] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:38.639] INFO: test.db initialized
+[23:59:39.533] INFO: Calculate Glicko Worker started
+[23:59:39.536] INFO: test.db initialized
+[23:59:39.536] INFO: Calculate Glicko Worker ended
+[23:59:39.536] INFO: Glicko calculated
+[23:59:39.538] ERROR: TypeError: Cannot read properties of undefined (reading 'makeCompositeOpponent')
+[23:59:39.539] INFO: calculateGlicko worker exited
+[23:59:48.290] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:59:48.294] INFO: test.db initialized
+[23:59:49.537] INFO: Calculate Glicko Worker started
+[23:59:49.539] INFO: test.db initialized
+[23:59:49.540] INFO: Calculate Glicko Worker ended
+[23:59:49.540] INFO: Glicko calculated
+[23:59:49.542] ERROR: TypeError: Cannot read properties of undefined (reading 'makeCompositeOpponent')
+[23:59:49.543] INFO: calculateGlicko worker exited
+[00:00:23.048] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:00:23.051] INFO: test.db initialized
+[00:00:24.021] INFO: Calculate Glicko Worker started
+[00:00:24.024] INFO: test.db initialized
+[00:00:24.024] INFO: Calculate Glicko Worker ended
+[00:00:24.025] INFO: Glicko calculated
+[00:00:24.027] ERROR: TypeError: Cannot read properties of undefined (reading 'makeCompositeOpponent')
+[00:00:24.028] INFO: calculateGlicko worker exited
+[00:00:45.462] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:00:45.467] INFO: test.db initialized
+[00:00:46.877] INFO: Calculate Glicko Worker started
+[00:00:46.881] INFO: test.db initialized
+[00:00:46.881] INFO: Calculate Glicko Worker ended
+[00:00:46.881] INFO: Glicko calculated
+[00:00:46.883] ERROR: TypeError: Cannot read properties of undefined (reading 'makeCompositeOpponent')
+[00:00:46.884] INFO: calculateGlicko worker exited
+[00:01:56.714] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:01:56.719] INFO: test.db initialized
+[00:01:57.902] INFO: Calculate Glicko Worker started
+[00:01:57.905] INFO: test.db initialized
+[00:01:57.906] ERROR: Error when calculating Glicko
+[00:01:57.907] ERROR: Error calculating Glicko
+[00:03:33.104] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:03:33.108] INFO: test.db initialized
+[00:03:34.045] INFO: Calculate Glicko Worker started
+[00:03:34.048] INFO: test.db initialized
+[00:03:34.050] ERROR: Error when calculating Glicko
+[00:03:34.050] ERROR: Error calculating Glicko
+[00:03:56.541] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:03:56.546] INFO: test.db initialized
+[00:03:57.395] INFO: Calculate Glicko Worker started
+[00:03:57.399] INFO: test.db initialized
+[00:03:57.400] ERROR: Error when calculating Glicko
+[00:03:57.400] ERROR: Error calculating Glicko
+[00:06:14.530] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:06:14.534] INFO: test.db initialized
+[00:06:15.683] INFO: Calculate Glicko Worker started
+[00:06:15.687] INFO: test.db initialized
+[00:06:15.688] ERROR: Error when calculating Glicko
+[00:06:15.688] ERROR: Error calculating Glicko
+[00:06:25.375] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:06:25.380] INFO: test.db initialized
+[00:06:26.480] INFO: Calculate Glicko Worker started
+[00:06:26.482] INFO: test.db initialized
+[00:06:26.484] ERROR: Error when calculating Glicko
+[00:06:26.484] ERROR: Error calculating Glicko
+[00:06:50.766] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:06:50.771] INFO: test.db initialized
+[00:06:51.763] INFO: Calculate Glicko Worker started
+[00:06:51.766] INFO: test.db initialized
+[00:06:51.768] INFO: Calculate Glicko Worker ended
+[00:06:51.768] INFO: Glicko calculated
+[00:06:51.771] INFO: calculateGlicko worker exited
+[00:07:49.827] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:07:49.831] INFO: test.db initialized
+[00:07:51.650] INFO: Calculate Glicko Worker started
+[00:07:51.653] INFO: test.db initialized
+[00:07:51.655] INFO: Calculate Glicko Worker ended
+[00:07:51.655] INFO: Glicko calculated
+[00:07:51.657] INFO: calculateGlicko worker exited
+[00:08:15.083] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:08:15.087] INFO: test.db initialized
+[00:08:16.115] INFO: Calculate Glicko Worker started
+[00:08:16.118] INFO: test.db initialized
+[00:08:16.120] ERROR: Error when calculating Glicko
+[00:08:16.120] ERROR: Error calculating Glicko
+[00:08:27.387] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:08:27.391] INFO: test.db initialized
+[00:08:28.737] INFO: Calculate Glicko Worker started
+[00:08:28.739] INFO: test.db initialized
+[00:08:28.741] INFO: Calculate Glicko Worker ended
+[00:08:28.741] INFO: Glicko calculated
+[00:08:28.743] INFO: calculateGlicko worker exited
+[00:08:44.997] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:08:45.002] INFO: test.db initialized
+[00:08:45.958] INFO: Calculate Glicko Worker started
+[00:08:45.961] INFO: test.db initialized
+[00:08:45.963] INFO: Calculate Glicko Worker ended
+[00:08:45.963] INFO: Glicko calculated
+[00:08:45.966] INFO: calculateGlicko worker exited
+[00:09:19.227] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:09:19.232] INFO: test.db initialized
+[00:09:20.260] INFO: Calculate Glicko Worker started
+[00:09:20.263] INFO: test.db initialized
+[00:09:20.264] INFO: Calculate Glicko Worker ended
+[00:09:20.265] INFO: Glicko calculated
+[00:09:20.267] INFO: calculateGlicko worker exited
+[00:10:10.018] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:10:10.023] INFO: test.db initialized
+[00:10:10.904] INFO: Calculate Glicko Worker started
+[00:10:10.907] INFO: test.db initialized
+[00:10:10.908] INFO: Calculate Glicko Worker ended
+[00:10:10.909] INFO: Glicko calculated
+[00:10:10.912] INFO: calculateGlicko worker exited
+[00:11:10.348] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:11:10.353] INFO: test.db initialized
+[00:11:18.973] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:11:18.974] INFO: Updated config
+[00:11:19.001] INFO: scotland25.db initialized
+[00:11:19.001] INFO: Initialised new DB
+[00:11:32.831] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:11:32.831] INFO: Updated config
+[00:11:32.857] INFO: scotland2025.db initialized
+[00:11:32.857] INFO: Initialised new DB
+[00:11:37.437] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[00:11:37.437] INFO: Updated config
+[00:11:37.440] INFO: uk2025.db initialized
+[00:11:37.440] INFO: Initialised new DB
+[00:11:39.086] INFO: Calculate Glicko Worker started
+[00:11:39.089] INFO: uk2025.db initialized
+[00:11:39.295] INFO: Glicko calculated
+[00:11:39.294] INFO: Calculate Glicko Worker ended
+[00:11:39.302] INFO: calculateGlicko worker exited
+[00:13:54.795] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:13:54.800] INFO: uk2025.db initialized
+[00:13:55.631] INFO: Calculate Glicko Worker started
+[00:13:55.634] INFO: uk2025.db initialized
+[00:13:55.847] INFO: Calculate Glicko Worker ended
+[00:13:55.847] INFO: Glicko calculated
+[00:13:55.850] INFO: calculateGlicko worker exited
+[00:14:22.626] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:14:22.630] INFO: uk2025.db initialized
+[00:14:24.113] INFO: Calculate Glicko Worker started
+[00:14:24.115] INFO: uk2025.db initialized
+[00:14:24.321] INFO: Calculate Glicko Worker ended
+[00:14:24.321] INFO: Glicko calculated
+[00:14:24.324] INFO: calculateGlicko worker exited
+[00:15:58.805] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:15:58.809] INFO: uk2025.db initialized
+[00:16:00.340] INFO: Calculate Glicko Worker started
+[00:16:00.343] INFO: uk2025.db initialized
+[00:16:00.542] ERROR: Error when calculating Glicko
+[00:16:00.543] ERROR: Error calculating Glicko
+[00:16:47.341] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:16:47.346] INFO: uk2025.db initialized
+[00:16:48.295] INFO: Calculate Glicko Worker started
+[00:16:48.298] INFO: uk2025.db initialized
+[00:16:48.501] ERROR: Error when calculating Glicko
+[00:16:48.501] ERROR: Error calculating Glicko
+[00:16:59.127] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:16:59.132] INFO: uk2025.db initialized
+[00:16:59.963] INFO: Calculate Glicko Worker started
+[00:16:59.966] INFO: uk2025.db initialized
+[00:17:00.179] INFO: Calculate Glicko Worker ended
+[00:17:00.179] INFO: Glicko calculated
+[00:17:00.182] INFO: calculateGlicko worker exited
+[00:17:13.826] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:17:13.830] INFO: uk2025.db initialized
+[00:17:15.340] INFO: Calculate Glicko Worker started
+[00:17:15.343] INFO: uk2025.db initialized
+[00:17:15.547] INFO: Calculate Glicko Worker ended
+[00:17:15.548] INFO: Glicko calculated
+[00:17:15.550] INFO: calculateGlicko worker exited
+[00:19:20.233] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:19:20.238] INFO: uk2025.db initialized
+[00:19:21.880] INFO: Calculate Glicko Worker started
+[00:19:21.884] INFO: uk2025.db initialized
+[00:19:22.081] ERROR: Error when calculating Glicko
+[00:19:22.082] ERROR: Error calculating Glicko
+[00:19:29.845] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:19:29.849] INFO: uk2025.db initialized
+[00:19:30.996] INFO: Calculate Glicko Worker started
+[00:19:30.999] INFO: uk2025.db initialized
+[00:19:31.206] INFO: Calculate Glicko Worker ended
+[00:19:31.207] INFO: Glicko calculated
+[00:19:31.210] INFO: calculateGlicko worker exited
+[00:23:00.853] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:23:00.859] INFO: uk2025.db initialized
+[00:23:01.834] INFO: Calculate Glicko Worker started
+[00:23:01.838] INFO: uk2025.db initialized
+[00:23:02.042] ERROR: Error when calculating Glicko
+[00:23:02.043] ERROR: Error calculating Glicko
+[00:23:18.751] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:23:18.755] INFO: uk2025.db initialized
+[00:23:20.066] INFO: Calculate Glicko Worker started
+[00:23:20.069] INFO: uk2025.db initialized
+[00:23:20.270] ERROR: Error when calculating Glicko
+[00:23:20.271] ERROR: Error calculating Glicko
+[00:24:04.473] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:24:04.477] INFO: uk2025.db initialized
+[00:24:05.475] INFO: Calculate Glicko Worker started
+[00:24:05.478] INFO: uk2025.db initialized
+[00:24:05.682] ERROR: Error when calculating Glicko
+[00:24:05.682] ERROR: Error calculating Glicko
+[00:24:17.110] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:24:17.114] INFO: uk2025.db initialized
+[00:24:18.182] INFO: Calculate Glicko Worker started
+[00:24:18.185] INFO: uk2025.db initialized
+[00:24:18.398] INFO: Calculate Glicko Worker ended
+[00:24:18.398] INFO: Glicko calculated
+[00:24:18.428] INFO: calculateGlicko worker exited
+[00:40:02.540] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:40:02.543] INFO: uk2025.db initialized
+[00:40:03.686] INFO: Calculate Glicko Worker started
+[00:40:03.689] INFO: uk2025.db initialized
+[00:40:03.921] INFO: Glicko calculated
+[00:40:03.921] INFO: Calculate Glicko Worker ended
+[00:40:03.977] INFO: calculateGlicko worker exited
+[00:40:12.418] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:40:12.423] INFO: uk2025.db initialized
+[00:40:13.756] INFO: Calculate Glicko Worker started
+[00:40:13.759] INFO: uk2025.db initialized
+[00:40:14.066] INFO: Calculate Glicko Worker ended
+[00:40:14.067] INFO: Glicko calculated
+[00:40:14.071] INFO: calculateGlicko worker exited
+[00:41:59.196] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:41:59.200] INFO: uk2025.db initialized
+[00:42:00.340] INFO: Calculate Glicko Worker started
+[00:42:00.343] INFO: uk2025.db initialized
+[00:42:00.615] INFO: Calculate Glicko Worker ended
+[00:42:00.616] INFO: Glicko calculated
+[00:42:00.618] INFO: calculateGlicko worker exited
+[00:42:12.865] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:42:12.869] INFO: uk2025.db initialized
+[00:42:14.231] INFO: Calculate Glicko Worker started
+[00:42:14.234] INFO: uk2025.db initialized
+[00:42:14.499] INFO: Calculate Glicko Worker ended
+[00:42:14.500] INFO: Glicko calculated
+[00:42:14.503] INFO: calculateGlicko worker exited
+[00:42:24.812] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:42:24.816] INFO: uk2025.db initialized
+[00:42:25.846] INFO: Calculate Glicko Worker started
+[00:42:25.848] INFO: uk2025.db initialized
+[00:42:26.121] INFO: Calculate Glicko Worker ended
+[00:42:26.121] INFO: Glicko calculated
+[00:42:26.124] INFO: calculateGlicko worker exited
+[00:43:19.607] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:43:19.611] INFO: uk2025.db initialized
+[00:43:20.582] INFO: Calculate Glicko Worker started
+[00:43:20.585] INFO: uk2025.db initialized
+[00:43:20.874] INFO: Calculate Glicko Worker ended
+[00:43:20.875] INFO: Glicko calculated
+[00:43:20.878] INFO: calculateGlicko worker exited
+[00:43:34.664] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:43:34.668] INFO: uk2025.db initialized
+[00:43:36.407] INFO: Calculate Glicko Worker started
+[00:43:36.410] INFO: uk2025.db initialized
+[00:43:36.680] INFO: Calculate Glicko Worker ended
+[00:43:36.681] INFO: Glicko calculated
+[00:43:36.683] INFO: calculateGlicko worker exited
+[00:44:15.824] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:44:15.828] INFO: uk2025.db initialized
+[00:44:17.015] INFO: Calculate Glicko Worker started
+[00:44:17.018] INFO: uk2025.db initialized
+[00:44:17.305] INFO: Calculate Glicko Worker ended
+[00:44:17.305] INFO: Glicko calculated
+[00:44:17.308] INFO: calculateGlicko worker exited
+[00:45:01.869] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:45:01.873] INFO: uk2025.db initialized
+[00:45:03.081] INFO: Calculate Glicko Worker started
+[00:45:03.085] INFO: uk2025.db initialized
+[00:45:03.373] INFO: Calculate Glicko Worker ended
+[00:45:03.374] INFO: Glicko calculated
+[00:45:03.376] INFO: calculateGlicko worker exited
+[00:47:13.593] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:47:13.599] INFO: uk2025.db initialized
+[00:47:14.977] INFO: Calculate Glicko Worker started
+[00:47:14.980] INFO: uk2025.db initialized
+[00:47:15.249] INFO: Calculate Glicko Worker ended
+[00:47:15.249] INFO: Glicko calculated
+[00:47:15.252] INFO: calculateGlicko worker exited
+[00:48:43.467] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:48:43.471] INFO: uk2025.db initialized
+[00:48:44.655] INFO: Calculate Glicko Worker started
+[00:48:44.658] INFO: uk2025.db initialized
+[00:48:44.928] INFO: Calculate Glicko Worker ended
+[00:48:44.929] INFO: Glicko calculated
+[00:48:44.931] INFO: calculateGlicko worker exited
+[00:49:02.251] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:49:02.254] INFO: uk2025.db initialized
+[00:49:03.305] INFO: Calculate Glicko Worker started
+[00:49:03.308] INFO: uk2025.db initialized
+[00:49:03.589] INFO: Calculate Glicko Worker ended
+[00:49:03.590] INFO: Glicko calculated
+[00:49:03.592] INFO: calculateGlicko worker exited
+[00:50:06.734] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:50:06.739] INFO: uk2025.db initialized
+[00:50:07.654] INFO: Calculate Glicko Worker started
+[00:50:07.657] INFO: uk2025.db initialized
+[00:50:07.941] INFO: Calculate Glicko Worker ended
+[00:50:07.942] INFO: Glicko calculated
+[00:50:07.944] INFO: calculateGlicko worker exited
+[00:50:32.157] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:50:32.161] INFO: uk2025.db initialized
+[00:50:33.013] INFO: Calculate Glicko Worker started
+[00:50:33.016] INFO: uk2025.db initialized
+[00:50:33.297] INFO: Calculate Glicko Worker ended
+[00:50:33.298] INFO: Glicko calculated
+[00:50:33.300] INFO: calculateGlicko worker exited
+[00:50:49.333] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:50:49.337] INFO: uk2025.db initialized
+[00:50:50.502] INFO: Calculate Glicko Worker started
+[00:50:50.506] INFO: uk2025.db initialized
+[00:50:50.775] INFO: Calculate Glicko Worker ended
+[00:50:50.775] INFO: Glicko calculated
+[00:50:50.778] INFO: calculateGlicko worker exited
+[00:52:04.383] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:52:04.387] INFO: uk2025.db initialized
+[00:52:05.569] INFO: Calculate Glicko Worker started
+[00:52:05.572] INFO: uk2025.db initialized
+[00:52:05.845] INFO: Calculate Glicko Worker ended
+[00:52:05.846] INFO: Glicko calculated
+[00:52:05.848] INFO: calculateGlicko worker exited
+[00:52:38.769] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:52:38.773] INFO: uk2025.db initialized
+[00:52:40.181] INFO: Calculate Glicko Worker started
+[00:52:40.184] INFO: uk2025.db initialized
+[00:52:40.457] INFO: Calculate Glicko Worker ended
+[00:52:40.458] INFO: Glicko calculated
+[00:52:40.460] INFO: calculateGlicko worker exited
+[00:52:58.074] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:52:58.078] INFO: uk2025.db initialized
+[00:52:59.151] INFO: Calculate Glicko Worker started
+[00:52:59.154] INFO: uk2025.db initialized
+[00:52:59.429] INFO: Calculate Glicko Worker ended
+[00:52:59.429] INFO: Glicko calculated
+[00:52:59.432] INFO: calculateGlicko worker exited
+[00:53:16.885] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:53:16.889] INFO: uk2025.db initialized
+[00:53:17.741] INFO: Calculate Glicko Worker started
+[00:53:17.744] INFO: uk2025.db initialized
+[00:53:18.027] INFO: Calculate Glicko Worker ended
+[00:53:18.028] INFO: Glicko calculated
+[00:53:18.031] INFO: calculateGlicko worker exited
+[00:54:26.947] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:54:26.951] INFO: uk2025.db initialized
+[00:54:28.417] INFO: Calculate Glicko Worker started
+[00:54:28.420] INFO: uk2025.db initialized
+[00:54:28.696] INFO: Calculate Glicko Worker ended
+[00:54:28.696] INFO: Glicko calculated
+[00:54:28.698] INFO: calculateGlicko worker exited
+[00:54:46.033] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:54:46.037] INFO: uk2025.db initialized
+[00:54:47.128] INFO: Calculate Glicko Worker started
+[00:54:47.131] INFO: uk2025.db initialized
+[00:54:47.405] INFO: Calculate Glicko Worker ended
+[00:54:47.406] INFO: Glicko calculated
+[00:54:47.408] INFO: calculateGlicko worker exited
+[00:55:08.964] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:55:08.967] INFO: uk2025.db initialized
+[00:55:10.056] INFO: Calculate Glicko Worker started
+[00:55:10.058] INFO: uk2025.db initialized
+[00:55:10.337] INFO: Calculate Glicko Worker ended
+[00:55:10.338] INFO: Glicko calculated
+[00:55:10.341] INFO: calculateGlicko worker exited
+[00:55:24.395] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:55:24.399] INFO: uk2025.db initialized
+[00:55:25.507] INFO: Calculate Glicko Worker started
+[00:55:25.510] INFO: uk2025.db initialized
+[00:55:25.798] INFO: Calculate Glicko Worker ended
+[00:55:25.798] INFO: Glicko calculated
+[00:55:25.802] INFO: calculateGlicko worker exited
+[00:56:04.891] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:56:04.896] INFO: uk2025.db initialized
+[00:56:17.490] INFO: Calculate Glicko Worker started
+[00:56:17.493] INFO: uk2025.db initialized
+[00:56:17.798] INFO: Calculate Glicko Worker ended
+[00:56:17.799] INFO: Glicko calculated
+[00:56:17.802] INFO: calculateGlicko worker exited
+[00:56:35.238] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:56:35.242] INFO: uk2025.db initialized
+[00:56:41.782] INFO: Calculate Glicko Worker started
+[00:56:41.785] INFO: uk2025.db initialized
+[00:56:42.070] INFO: Glicko calculated
+[00:56:42.072] INFO: calculateGlicko worker exited
+[00:56:51.316] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:56:51.320] INFO: uk2025.db initialized
+[00:57:01.289] INFO: Calculate Glicko Worker started
+[00:57:01.293] INFO: uk2025.db initialized
+[00:57:01.614] INFO: Glicko calculated
+[00:57:01.616] INFO: calculateGlicko worker exited
+[23:31:30.254] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:31:30.304] INFO: uk2025.db initialized
+[23:32:50.882] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:32:50.887] INFO: uk2025.db initialized
+[23:33:02.471] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[23:33:02.471] INFO: Updated config
+[23:33:02.659] INFO: uk26test.db initialized
+[23:33:02.659] INFO: Initialised new DB
+[23:33:29.128] INFO: Add Tournament Worker started
+[23:33:29.131] INFO: uk26test.db initialized
+[23:33:35.839] INFO: Adding OK CRT - Melee Singles
+[23:33:57.213] INFO: Add Tournament Worker ended
+[23:33:57.214] INFO: Added tournament!
+[23:33:57.216] INFO: addTournament worker exited
+[23:34:06.687] INFO: Add Tournament Worker started
+[23:34:06.690] INFO: uk26test.db initialized
+[23:34:11.609] INFO: Adding Front Runners #36 - Melee Singles
+[23:34:19.151] INFO: Add Tournament Worker ended
+[23:34:19.151] INFO: Added tournament!
+[23:34:19.153] INFO: addTournament worker exited
+[23:34:40.156] INFO: Add Tournament Worker started
+[23:34:40.159] INFO: uk26test.db initialized
+[23:34:44.328] INFO: Adding The Awards: UKIE Melee Community Awards - Melee Singles
+[23:35:08.163] INFO: Add Tournament Worker ended
+[23:35:08.163] INFO: Added tournament!
+[23:35:08.166] INFO: addTournament worker exited
+[23:36:07.247] INFO: Add Tournament Worker started
+[23:36:07.250] INFO: uk26test.db initialized
+[23:36:13.289] INFO: Adding Front Runners #37 - Melee Singles
+[23:36:21.050] INFO: Add Tournament Worker ended
+[23:36:21.050] INFO: Added tournament!
+[23:36:21.053] INFO: addTournament worker exited
+[23:36:51.441] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:36:51.446] INFO: uk26test.db initialized
+[23:36:57.093] INFO: Loading sets for front-runners-37
+[23:36:57.094] INFO: 50 sets obtained for front-runners-37
+[23:46:12.875] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:46:13.069] INFO: uk26test.db initialized
+[23:46:22.629] INFO: Add Tournament Worker started
+[23:46:22.631] INFO: uk26test.db initialized
+[23:46:29.714] INFO: Adding Free Luigi - Melee Singles
+[23:46:40.504] INFO: Add Tournament Worker started
+[23:47:05.072] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:47:05.241] INFO: uk26test.db initialized
+[23:47:15.249] INFO: Add Tournament Worker started
+[23:47:15.252] INFO: uk26test.db initialized
+[23:47:19.671] INFO: Adding Front Runners #36 - Melee Singles
+[23:47:28.632] INFO: Add Tournament Worker ended
+[23:47:28.632] INFO: Added tournament!
+[23:47:28.635] INFO: addTournament worker exited
+[23:47:47.495] INFO: Add Tournament Worker started
+[23:47:47.498] INFO: uk26test.db initialized
+[23:47:52.726] INFO: Adding Front Runners #37 - Melee Singles
+[23:48:00.903] INFO: Add Tournament Worker ended
+[23:48:00.903] INFO: Added tournament!
+[23:48:00.906] INFO: addTournament worker exited
+[23:48:09.841] INFO: Add Tournament Worker started
+[23:48:09.844] INFO: uk26test.db initialized
+[23:48:15.486] INFO: Adding Front Runners #38 - Melee Singles
+[23:48:23.432] INFO: Add Tournament Worker ended
+[23:48:23.432] INFO: Added tournament!
+[23:48:23.435] INFO: addTournament worker exited
+[23:48:31.041] INFO: Add Tournament Worker started
+[23:48:31.044] INFO: uk26test.db initialized
+[23:48:35.689] INFO: Adding Front Runners #39 - Melee Singles
+[23:48:43.724] INFO: Add Tournament Worker ended
+[23:48:43.724] INFO: Added tournament!
+[23:48:43.727] INFO: addTournament worker exited
+[23:50:00.526] INFO: Calculate Glicko Worker started
+[23:50:00.529] INFO: uk26test.db initialized
+[23:50:00.534] ERROR: Error when calculating Glicko
+[23:50:00.534] ERROR: Error calculating Glicko
+[23:51:18.722] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:51:18.726] INFO: uk26test.db initialized
+[23:51:20.181] INFO: Calculate Glicko Worker started
+[23:51:20.184] INFO: uk26test.db initialized
+[23:51:20.190] INFO: Glicko calculated
+[23:51:22.879] INFO: calculateGlicko worker exited
+[23:52:59.258] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:52:59.262] INFO: uk26test.db initialized
+[23:53:00.525] INFO: Calculate Glicko Worker started
+[23:53:00.528] INFO: uk26test.db initialized
+[23:53:00.534] INFO: Glicko calculated
+[23:53:03.172] INFO: calculateGlicko worker exited
+[23:54:05.823] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:54:05.827] INFO: uk26test.db initialized
+[23:54:06.891] INFO: Calculate Glicko Worker started
+[23:54:06.894] INFO: uk26test.db initialized
+[23:54:06.900] INFO: Glicko calculated
+[23:54:09.550] INFO: calculateGlicko worker exited
+[23:54:45.627] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:54:45.632] INFO: uk26test.db initialized
+[23:54:47.161] INFO: Calculate Glicko Worker started
+[23:54:47.163] INFO: uk26test.db initialized
+[23:54:47.170] INFO: Glicko calculated
+[23:54:49.834] INFO: calculateGlicko worker exited
+[23:55:17.148] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:17.152] INFO: uk26test.db initialized
+[23:55:18.884] INFO: Calculate Glicko Worker started
+[23:55:18.887] INFO: uk26test.db initialized
+[23:55:18.893] INFO: Glicko calculated
+[23:55:21.593] INFO: calculateGlicko worker exited
+[23:55:56.196] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:55:56.200] INFO: uk26test.db initialized
+[23:55:57.983] INFO: Calculate Glicko Worker started
+[23:55:57.986] INFO: uk26test.db initialized
+[23:55:57.992] INFO: Glicko calculated
+[23:56:00.812] INFO: calculateGlicko worker exited
+[00:00:15.745] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:00:15.749] INFO: uk26test.db initialized
+[00:00:18.670] INFO: Calculate Glicko Worker started
+[00:00:18.673] INFO: uk26test.db initialized
+[00:00:18.680] INFO: Glicko calculated
+[00:00:24.747] INFO: calculateGlicko worker exited
+[00:02:04.102] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:02:04.108] INFO: uk26test.db initialized
+[00:03:01.924] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:03:01.929] INFO: uk26test.db initialized
+[00:03:36.969] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:03:36.973] INFO: uk26test.db initialized
+[00:05:23.252] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:05:23.256] INFO: uk26test.db initialized
+[00:05:45.591] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:05:45.595] INFO: uk26test.db initialized
+[00:07:36.884] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:07:36.889] INFO: uk26test.db initialized
+[00:07:53.668] INFO: Calculate Glicko Worker started
+[00:07:53.671] INFO: uk26test.db initialized
+[00:07:53.676] INFO: Glicko calculated
+[00:07:59.011] INFO: calculateGlicko worker exited
+[00:08:10.791] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:08:10.794] INFO: uk26test.db initialized
+[00:08:12.096] INFO: Calculate Glicko Worker started
+[00:08:12.099] INFO: uk26test.db initialized
+[00:08:12.105] INFO: Glicko calculated
+[00:08:17.768] INFO: calculateGlicko worker exited
+[00:08:48.217] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:08:48.221] INFO: uk26test.db initialized
+[00:08:50.604] INFO: Calculate Glicko Worker started
+[00:08:50.606] INFO: uk26test.db initialized
+[00:08:50.612] INFO: Glicko calculated - wa
+[00:08:56.575] INFO: calculateGlicko worker exited
+[00:10:12.303] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:10:12.307] INFO: uk26test.db initialized
+[00:10:13.673] INFO: Calculate Glicko Worker started
+[00:10:13.676] INFO: uk26test.db initialized
+[00:10:13.681] INFO: Calculate Glicko Worker ended
+[00:10:13.682] INFO: Glicko calculated
+[00:10:20.009] INFO: calculateGlicko worker exited
+[00:10:59.352] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:10:59.356] INFO: uk26test.db initialized
+[00:11:00.399] INFO: Calculate Glicko Worker started
+[00:11:00.402] INFO: uk26test.db initialized
+[00:11:07.773] INFO: Calculate Glicko Worker ended
+[00:11:07.774] INFO: Glicko calculated
+[00:11:07.776] INFO: calculateGlicko worker exited
+[00:14:42.263] INFO: Export H2H Worker started
+[00:14:42.266] INFO: uk26test.db initialized
+[00:14:42.850] INFO: Finished H2H output!
+[00:14:42.851] INFO: Export H2H Worker ended
+[00:14:42.851] INFO: Exported H2H to 2026-08-19T23-14-42-uk26test.csv
+[00:14:42.853] INFO: exportH2H worker exited
+[00:17:11.603] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:17:11.607] INFO: uk26test.db initialized
+[00:17:16.364] INFO: Export H2H Worker started
+[00:17:16.367] INFO: uk26test.db initialized
+[00:17:16.954] INFO: Finished H2H output!
+[00:17:16.954] INFO: Export H2H Worker ended
+[00:17:16.955] INFO: Exported H2H to 2026-08-19T23-17-16-uk26test.csv
+[00:17:16.957] INFO: exportH2H worker exited
+[00:18:26.549] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:18:26.552] INFO: uk26test.db initialized
+[00:18:30.474] INFO: Export H2H Worker started
+[00:18:30.477] INFO: uk26test.db initialized
+[00:18:31.042] INFO: Finished H2H output!
+[00:18:31.042] INFO: Export H2H Worker ended
+[00:18:31.043] INFO: Exported H2H to 2026-08-19T23-18-31-uk26test.csv
+[00:18:31.045] INFO: exportH2H worker exited
+[00:36:40.505] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:36:40.509] INFO: uk26test.db initialized
+[00:36:41.768] INFO: Calculate Glicko Worker started
+[00:36:41.770] INFO: uk26test.db initialized
+[00:36:47.430] INFO: Calculate Glicko Worker ended
+[00:36:47.430] INFO: Glicko calculated
+[00:36:47.432] INFO: calculateGlicko worker exited
+[00:38:17.386] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:38:17.392] INFO: uk26test.db initialized
+[00:38:37.391] INFO: Calculate Glicko Worker started
+[00:38:37.394] INFO: uk26test.db initialized
+[00:38:43.581] INFO: Calculate Glicko Worker ended
+[00:38:43.581] INFO: Glicko calculated
+[00:38:43.584] INFO: calculateGlicko worker exited
+[00:43:33.837] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:43:33.840] INFO: uk26test.db initialized
+[00:43:35.560] INFO: Calculate Glicko Worker started
+[00:43:35.564] INFO: uk26test.db initialized
+[00:43:41.115] INFO: Calculate Glicko Worker ended
+[00:43:41.116] INFO: Glicko calculated
+[00:43:41.118] INFO: calculateGlicko worker exited
+[00:43:47.017] INFO: Export H2H Worker started
+[00:43:47.020] INFO: uk26test.db initialized
+[00:43:47.541] INFO: Finished H2H output!
+[00:43:47.541] INFO: Export H2H Worker ended
+[00:43:47.542] INFO: Exported H2H to 2026-08-19T23-43-47-uk26test.csv
+[00:43:47.543] INFO: exportH2H worker exited
+[00:45:29.067] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:45:29.071] INFO: uk26test.db initialized
+[00:45:30.383] INFO: Calculate Glicko Worker started
+[00:45:30.387] INFO: uk26test.db initialized
+[00:45:36.498] INFO: Calculate Glicko Worker ended
+[00:45:36.498] INFO: Glicko calculated
+[00:45:36.500] INFO: calculateGlicko worker exited
+[00:46:20.062] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:46:20.066] INFO: uk26test.db initialized
+[00:46:22.105] INFO: Calculate Glicko Worker started
+[00:46:22.108] INFO: uk26test.db initialized
+[00:46:28.239] INFO: Calculate Glicko Worker ended
+[00:46:28.239] INFO: Glicko calculated
+[00:46:28.241] INFO: calculateGlicko worker exited
+[00:46:35.606] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:46:35.609] INFO: uk26test.db initialized
+[00:46:36.562] INFO: Calculate Glicko Worker started
+[00:46:36.565] INFO: uk26test.db initialized
+[00:46:42.592] INFO: Calculate Glicko Worker ended
+[00:46:42.592] INFO: Glicko calculated
+[00:46:42.595] INFO: calculateGlicko worker exited
+[00:46:52.428] INFO: Export H2H Worker started
+[00:46:52.431] INFO: uk26test.db initialized
+[00:46:52.973] INFO: Finished H2H output!
+[00:46:52.973] INFO: Export H2H Worker ended
+[00:46:52.973] INFO: Exported H2H to 2026-08-19T23-46-52-uk26test.csv
+[00:46:52.975] INFO: exportH2H worker exited
+[00:49:28.735] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:49:28.740] INFO: uk26test.db initialized
+[00:56:53.835] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:56:53.839] INFO: uk26test.db initialized
+[00:57:17.468] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[00:57:17.472] INFO: uk26test.db initialized
+[00:57:21.569] INFO: Calculate Glicko Worker started
+[00:57:21.572] INFO: uk26test.db initialized
+[00:57:27.370] INFO: Calculate Glicko Worker ended
+[00:57:27.370] INFO: Glicko calculated
+[00:57:27.373] INFO: calculateGlicko worker exited
+[00:58:02.552] INFO: Add Tournament Worker started
+[00:58:02.555] INFO: uk26test.db initialized
+[00:58:07.888] INFO: Adding 35 MeleeMeters - Melee Singles
+[00:58:42.753] INFO: Add Tournament Worker ended
+[00:58:42.753] INFO: Added tournament!
+[00:58:42.756] INFO: addTournament worker exited
+[00:58:49.111] INFO: Calculate Glicko Worker started
+[00:58:49.114] INFO: uk26test.db initialized
+[00:59:02.527] INFO: Calculate Glicko Worker ended
+[00:59:02.527] INFO: Glicko calculated
+[00:59:02.530] INFO: calculateGlicko worker exited
+[01:00:13.996] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[01:00:14.000] INFO: uk26test.db initialized
+[01:00:14.997] INFO: Calculate Glicko Worker started
+[01:00:15.000] INFO: uk26test.db initialized
+[01:00:27.744] INFO: Calculate Glicko Worker ended
+[01:00:27.744] INFO: Glicko calculated
+[01:00:27.747] INFO: calculateGlicko worker exited
+[01:05:08.744] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[01:05:08.748] INFO: uk26test.db initialized
+[01:05:10.319] INFO: Calculate Glicko Worker started
+[01:05:10.322] INFO: uk26test.db initialized
+[01:05:10.347] INFO: Calculate Glicko Worker ended
+[01:05:10.347] INFO: Glicko calculated
+[01:05:10.349] INFO: calculateGlicko worker exited
+[01:05:41.621] INFO: Add Tournament Worker started
+[01:05:41.623] INFO: uk26test.db initialized
+[01:05:47.269] INFO: Adding BattleBowl - UK National Tournament - Melee Singles
+[01:06:21.316] INFO: Add Tournament Worker ended
+[01:06:21.316] INFO: Added tournament!
+[01:06:21.319] INFO: addTournament worker exited
+[01:06:29.787] INFO: Calculate Glicko Worker started
+[01:06:29.790] INFO: uk26test.db initialized
+[01:06:33.014] INFO: Calculate Glicko Worker ended
+[01:06:33.015] INFO: Glicko calculated
+[01:06:33.016] INFO: calculateGlicko worker exited
+[01:06:47.086] INFO: Export H2H Worker started
+[01:06:47.089] INFO: uk26test.db initialized
+[01:06:54.097] INFO: Finished H2H output!
+[01:06:54.097] INFO: Export H2H Worker ended
+[01:06:54.098] INFO: Exported H2H to 2026-08-20T00-06-54-uk26test.csv
+[01:06:54.100] INFO: exportH2H worker exited
+[01:13:14.922] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[01:13:14.926] INFO: uk26test.db initialized
+[01:13:47.145] INFO: Calculate Glicko Worker started
+[01:13:47.148] INFO: uk26test.db initialized
+[01:13:47.148] INFO: Calculate Glicko Worker ended
+[01:13:47.149] INFO: Glicko calculated
+[01:13:47.151] INFO: calculateGlicko worker exited
+[01:13:53.369] INFO: Calculate Glicko Worker started
+[01:13:53.372] INFO: uk26test.db initialized
+[01:13:53.372] INFO: Calculate Glicko Worker ended
+[01:13:53.373] INFO: Glicko calculated
+[01:13:53.375] INFO: calculateGlicko worker exited
+[01:17:29.857] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[01:17:29.861] INFO: uk26test.db initialized
+[01:17:31.151] INFO: Calculate Glicko Worker started
+[01:17:31.154] INFO: uk26test.db initialized
+[01:17:31.187] INFO: Calculate Glicko Worker ended
+[01:17:31.187] INFO: Glicko calculated
+[01:17:31.190] INFO: calculateGlicko worker exited
+[01:18:23.406] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[01:18:23.411] INFO: uk26test.db initialized
+[01:18:34.867] INFO: Add Tournament Worker started
+[01:18:34.869] INFO: uk26test.db initialized
+[01:18:39.448] INFO: Adding Front Runners #36 - Melee Singles
+[01:18:47.760] INFO: Add Tournament Worker ended
+[01:18:47.760] INFO: Added tournament!
+[01:18:47.763] INFO: addTournament worker exited
+[01:18:49.553] INFO: Calculate Glicko Worker started
+[01:18:49.556] INFO: uk26test.db initialized
+[01:18:50.508] INFO: Calculate Glicko Worker ended
+[01:18:50.510] INFO: Glicko calculated
+[01:18:50.511] INFO: calculateGlicko worker exited
+[01:18:56.367] INFO: Export H2H Worker started
+[01:18:56.370] INFO: uk26test.db initialized
+[01:18:56.459] INFO: Finished H2H output!
+[01:18:56.459] INFO: Export H2H Worker ended
+[01:18:56.459] INFO: Exported H2H to 2026-08-20T00-18-56-uk26test.csv
+[01:18:56.462] INFO: exportH2H worker exited
+[02:17:31.889] INFO: Loading sets for front-runners-36
+[02:17:31.893] INFO: 59 sets obtained for front-runners-36
+[15:23:22.373] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:23:22.607] INFO: uk26test.db initialized
+[15:27:06.337] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:27:06.341] INFO: uk26test.db initialized
+[15:27:08.095] INFO: Calculate Glicko Worker started
+[15:27:08.099] INFO: uk26test.db initialized
+[15:27:09.154] INFO: Calculate Glicko Worker ended
+[15:27:09.154] INFO: Glicko calculated
+[15:27:09.157] INFO: calculateGlicko worker exited
+[15:27:22.804] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:27:22.808] INFO: uk26test.db initialized
+[15:27:24.215] INFO: Calculate Glicko Worker started
+[15:27:24.218] INFO: uk26test.db initialized
+[15:27:25.187] INFO: Calculate Glicko Worker ended
+[15:27:25.187] INFO: Glicko calculated
+[15:27:25.189] INFO: calculateGlicko worker exited
+[15:27:31.267] INFO: Calculate Glicko Worker started
+[15:27:31.269] INFO: uk26test.db initialized
+[15:27:31.289] INFO: Export H2H Worker started
+[15:27:32.294] INFO: Calculate Glicko Worker ended
+[15:27:32.294] INFO: Glicko calculated
+[15:27:32.296] INFO: calculateGlicko worker exited
+[15:27:32.299] INFO: uk26test.db initialized
+[15:27:32.453] INFO: Finished H2H output!
+[15:27:32.453] INFO: Export H2H Worker ended
+[15:27:32.453] INFO: Exported H2H to 2026-08-20T14-27-32-uk26test.csv
+[15:27:32.455] INFO: exportH2H worker exited
+[15:29:23.231] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:29:23.235] INFO: uk26test.db initialized
+[15:29:43.605] INFO: Add Tournament Worker started
+[15:29:43.608] INFO: uk26test.db initialized
+[15:29:48.521] INFO: Adding BattleBowl - UK National Tournament - Melee Singles
+[15:30:14.939] INFO: Add Tournament Worker ended
+[15:30:14.939] INFO: Added tournament!
+[15:30:14.944] INFO: addTournament worker exited
+[15:30:21.417] INFO: Add Tournament Worker started
+[15:30:21.420] INFO: uk26test.db initialized
+[15:30:26.734] INFO: Adding Bristol's Basement: World - Melee Singles
+[15:30:35.423] INFO: Add Tournament Worker ended
+[15:30:35.423] INFO: Added tournament!
+[15:30:35.426] INFO: addTournament worker exited
+[15:30:44.489] INFO: Calculate Glicko Worker started
+[15:30:44.492] INFO: uk26test.db initialized
+[15:30:49.188] INFO: Calculate Glicko Worker ended
+[15:30:49.189] INFO: Glicko calculated
+[15:30:49.191] INFO: calculateGlicko worker exited
+[15:31:14.746] INFO: Calculate Glicko Worker started
+[15:31:14.750] INFO: uk26test.db initialized
+[15:31:19.212] INFO: Calculate Glicko Worker ended
+[15:31:19.212] INFO: Glicko calculated
+[15:31:19.214] INFO: calculateGlicko worker exited
+[15:32:48.554] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:32:48.558] INFO: uk26test.db initialized
+[15:32:50.114] INFO: Calculate Glicko Worker started
+[15:32:50.117] INFO: uk26test.db initialized
+[15:32:54.770] INFO: Calculate Glicko Worker ended
+[15:32:54.770] INFO: Glicko calculated
+[15:32:54.772] INFO: calculateGlicko worker exited
+[15:32:57.135] INFO: Calculate Glicko Worker started
+[15:32:57.138] INFO: uk26test.db initialized
+[15:33:01.673] INFO: Calculate Glicko Worker ended
+[15:33:01.674] INFO: Glicko calculated
+[15:33:01.676] INFO: calculateGlicko worker exited
+[15:33:01.715] INFO: Export H2H Worker started
+[15:33:01.718] INFO: uk26test.db initialized
+[15:33:03.387] INFO: Finished H2H output!
+[15:33:03.387] INFO: Export H2H Worker ended
+[15:33:03.387] INFO: Exported H2H to 2026-08-20T14-33-03-uk26test.csv
+[15:33:03.389] INFO: exportH2H worker exited
+[15:38:42.040] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:38:42.044] INFO: uk26test.db initialized
+[15:42:44.702] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:42:44.706] INFO: uk26test.db initialized
+[15:43:35.937] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:43:35.941] INFO: uk26test.db initialized
+[15:44:46.848] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:44:46.852] INFO: uk26test.db initialized
+[15:48:55.802] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:48:55.806] INFO: uk26test.db initialized
+[15:50:39.382] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:50:39.386] INFO: uk26test.db initialized
+[15:55:49.711] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:55:49.715] INFO: uk26test.db initialized
+[15:56:39.705] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:56:39.709] INFO: uk26test.db initialized
+[15:58:00.620] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:58:00.624] INFO: uk26test.db initialized
+[15:58:10.603] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:58:10.607] INFO: uk26test.db initialized
+[15:58:52.624] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[15:58:52.628] INFO: uk26test.db initialized
+[16:01:28.165] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:01:28.169] INFO: uk26test.db initialized
+[16:01:52.939] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:01:52.943] INFO: uk26test.db initialized
+[16:02:09.857] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:02:09.861] INFO: uk26test.db initialized
+[16:02:18.254] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:02:18.259] INFO: uk26test.db initialized
+[16:04:55.578] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:04:55.582] INFO: uk26test.db initialized
+[16:08:07.734] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:08:07.739] INFO: uk26test.db initialized
+[16:09:03.613] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:09:03.617] INFO: uk26test.db initialized
+[16:09:41.617] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:09:41.621] INFO: uk26test.db initialized
+[16:11:36.596] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:11:36.600] INFO: uk26test.db initialized
+[16:14:59.698] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:14:59.702] INFO: uk26test.db initialized
+[16:15:25.221] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:15:25.224] INFO: uk26test.db initialized
+[16:15:34.380] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:15:34.384] INFO: uk26test.db initialized
+[16:15:45.351] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:15:45.355] INFO: uk26test.db initialized
+[16:16:41.395] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:16:41.400] INFO: uk26test.db initialized
+[16:17:32.414] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:17:32.418] INFO: uk26test.db initialized
+[16:18:27.627] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:18:27.631] INFO: uk26test.db initialized
+[16:18:58.611] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:18:58.616] INFO: uk26test.db initialized
+[16:19:08.330] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:19:08.334] INFO: uk26test.db initialized
+[16:21:19.740] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:21:19.745] INFO: uk26test.db initialized
+[16:22:20.255] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:22:20.261] INFO: uk26test.db initialized
+[16:22:25.613] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:22:25.618] INFO: uk26test.db initialized
+[16:22:30.935] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:22:30.941] INFO: uk26test.db initialized
+[16:23:22.823] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:23:22.827] INFO: uk26test.db initialized
+[16:24:04.755] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:24:04.759] INFO: uk26test.db initialized
+[16:25:02.986] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:25:02.990] INFO: uk26test.db initialized
+[16:27:06.166] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:27:06.171] INFO: uk26test.db initialized
+[16:27:59.440] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:27:59.444] INFO: uk26test.db initialized
+[16:29:13.625] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:29:13.629] INFO: uk26test.db initialized
+[16:33:19.542] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:33:19.548] INFO: uk26test.db initialized
+[16:38:10.010] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[16:38:10.016] INFO: uk26test.db initialized
+[17:38:21.766] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:38:21.771] INFO: uk26test.db initialized
+[17:40:34.507] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:40:34.511] INFO: uk26test.db initialized
+[17:42:45.034] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:42:45.038] INFO: uk26test.db initialized
+[17:42:58.853] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:42:58.857] INFO: uk26test.db initialized
+[17:44:34.853] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:44:34.858] INFO: uk26test.db initialized
+[17:45:18.725] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:45:18.729] INFO: uk26test.db initialized
+[17:45:42.475] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:45:42.480] INFO: uk26test.db initialized
+[17:47:02.477] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:47:02.481] INFO: uk26test.db initialized
+[17:47:21.430] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:47:21.436] INFO: uk26test.db initialized
+[17:48:54.310] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:48:54.315] INFO: uk26test.db initialized
+[17:49:05.171] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:49:05.177] INFO: uk26test.db initialized
+[17:52:46.970] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:52:46.974] INFO: uk26test.db initialized
+[17:53:03.419] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:53:03.423] INFO: uk26test.db initialized
+[17:53:09.481] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:53:09.485] INFO: uk26test.db initialized
+[17:53:38.609] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:53:38.616] INFO: uk26test.db initialized
+[17:54:43.924] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:54:43.928] INFO: uk26test.db initialized
+[17:54:53.973] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:54:53.978] INFO: uk26test.db initialized
+[17:55:24.312] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:55:24.316] INFO: uk26test.db initialized
+[17:56:03.845] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:56:03.849] INFO: uk26test.db initialized
+[17:56:13.747] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:56:13.751] INFO: uk26test.db initialized
+[17:58:49.142] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:58:49.146] INFO: uk26test.db initialized
+[17:59:13.005] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:59:13.008] INFO: uk26test.db initialized
+[17:59:44.203] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[17:59:44.207] INFO: uk26test.db initialized
+[18:03:38.933] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:03:38.938] INFO: uk26test.db initialized
+[18:05:05.488] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:05:05.491] INFO: uk26test.db initialized
+[18:05:28.238] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:05:28.243] INFO: uk26test.db initialized
+[18:05:38.704] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:05:38.710] INFO: uk26test.db initialized
+[18:09:08.427] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:09:08.430] INFO: uk26test.db initialized
+[18:10:01.278] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:10:01.283] INFO: uk26test.db initialized
+[18:13:28.354] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:13:28.357] INFO: uk26test.db initialized
+[18:15:05.912] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:15:05.916] INFO: uk26test.db initialized
+[18:15:50.798] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:15:50.801] INFO: uk26test.db initialized
+[18:16:07.530] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:16:07.534] INFO: uk26test.db initialized
+[18:18:01.844] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:18:01.848] INFO: uk26test.db initialized
+[18:18:25.974] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:18:25.978] INFO: uk26test.db initialized
+[18:18:39.340] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:18:39.344] INFO: uk26test.db initialized
+[18:20:01.057] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:20:01.061] INFO: uk26test.db initialized
+[18:20:24.363] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:20:24.367] INFO: uk26test.db initialized
+[18:20:38.952] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:20:38.957] INFO: uk26test.db initialized
+[18:22:26.704] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:22:26.708] INFO: uk26test.db initialized
+[18:24:03.856] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:24:03.862] INFO: uk26test.db initialized
+[18:25:05.635] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:25:05.639] INFO: uk26test.db initialized
+[18:25:25.890] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:25:25.894] INFO: uk26test.db initialized
+[18:26:51.116] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:26:51.120] INFO: uk26test.db initialized
+[18:28:48.099] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:28:48.106] INFO: uk26test.db initialized
+[18:29:45.194] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:29:45.198] INFO: uk26test.db initialized
+[18:29:59.182] INFO: Add Tournament Worker started
+[18:29:59.185] INFO: uk26test.db initialized
+[18:30:00.235] INFO: Adding Get On My Level 2026 - Canadian Fighting Game Championships - Super Smash Bros. Melee - Singles
+[18:32:29.458] INFO: Add Tournament Worker ended
+[18:32:29.458] INFO: Added tournament!
+[18:32:29.463] INFO: addTournament worker exited
+[18:32:36.005] INFO: Calculate Glicko Worker started
+[18:32:36.008] INFO: uk26test.db initialized
+[18:33:14.094] INFO: Calculate Glicko Worker ended
+[18:33:14.095] INFO: Glicko calculated
+[18:33:14.097] INFO: calculateGlicko worker exited
+[18:38:36.904] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:38:36.908] INFO: uk26test.db initialized
+[18:38:41.628] INFO: Calculate Glicko Worker started
+[18:38:41.631] INFO: uk26test.db initialized
+[18:39:17.632] INFO: Glicko calculated
+[18:39:17.636] INFO: calculateGlicko worker exited
+[18:39:49.120] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:39:49.124] INFO: uk26test.db initialized
+[18:39:50.228] INFO: Calculate Glicko Worker started
+[18:39:50.231] INFO: uk26test.db initialized
+[18:40:23.282] INFO: Glicko calculated
+[18:40:23.285] INFO: calculateGlicko worker exited
+[18:40:27.312] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[18:40:27.316] INFO: uk26test.db initialized
+[18:40:28.105] INFO: Calculate Glicko Worker started
+[18:40:28.108] INFO: uk26test.db initialized
+[18:41:00.599] INFO: Glicko calculated
+[18:41:00.604] INFO: calculateGlicko worker exited

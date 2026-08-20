@@ -13,6 +13,18 @@
 	--accent: #351b1b;
 }
 
+::-webkit-scrollbar {
+	background-color: var(--bg-color-2);
+}
+
+::-webkit-scrollbar-track {
+	background-color: var(--bg-color-2);
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--bg-color-4);
+}
+
 @font-face {
 	font-family: 'Noto Color Emoji';
 	src: url('fonts/NotoColorEmoji.ttf');
@@ -120,18 +132,6 @@ html {
 	gap: 5px;
 }
 
-.scroll::-webkit-scrollbar {
-	background-color: var(--bg-color-2);
-}
-
-.scroll::-webkit-scrollbar-track {
-	background-color: var(--bg-color-2);
-}
-
-.scroll::-webkit-scrollbar-thumb {
-	background-color: var(--bg-color-4);
-}
-
 button {
 	font-family: inherit;
 	color: white;
@@ -160,10 +160,6 @@ input {
 
 input:focus {
 	outline: none;
-}
-
-td.centered {
-	text-align: center;
 }
 
 /* LEFT SIDE */
@@ -201,33 +197,69 @@ td.centered {
 	background-color: var(--bg-color-2);
 }
 
-div.table {
+div.table-wrapper {
 	display: block;
 	height: 90vh;
-	overflow-y: auto;
 	padding: 5px;
 	background-color: var(--bg-color-2);
+	overflow: hidden;
 }
 
-table.main-table {
+div.table {
+	display: block;
+	height: inherit;
+	overflow: auto;
+}
+
+table {
+	border-collapse: collapse;
 	width: 100%;
 	color: white;
 }
 
-th,
-td {
-	background-color: var(--bg-color-4);
-	padding: 2px 5px;
+thead tr th {
+	position: sticky;
+	top: 0;
 }
 
-.main-table tr,
-.main-table td,
-.main-table th {
+tr,
+td,
+th {
 	height: 25px;
 	line-height: 25px;
 	max-height: 25px;
 	overflow: hidden;
 	white-space: nowrap;
+}
+
+th {
+	background-color: var(--bg-color-5);
+	padding: 2px 5px;
+}
+
+td {
+	background-color: var(--bg-color-4);
+	padding: 2px 5px;
+}
+
+tr:not(.header), td, th {
+	border-style: solid;
+	border-color: transparent;
+	border-width: 0 2px 2px 2px;
+	user-select: text!important;
+}
+
+td.centered {
+	text-align: center;
+}
+
+.main-table table {
+	max-height: 90vh;
+	table-layout: fixed;
+}
+
+#players td:nth-child(-n + 2) {
+	text-align: center;
 }
 
 #tournaments {
@@ -313,7 +345,7 @@ td {
 	font-style: italic;
 }
 
-.in-progress-tournament-name {
+.task-string {
 	text-align: center;
 }
 
@@ -426,6 +458,7 @@ td {
 	color: white;
 	border-radius: 10px;
 	padding: 10px;
+	max-height: 80vh;
 }
 
 #slug-wrapper {

@@ -5,7 +5,6 @@ const path = require('path');
 const logging = require("./logging.js");
 const { start } = require('repl');
 
-var dbName;
 var db;
 
 exports.CSVDIRECTORY = "csv/";
@@ -34,6 +33,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
             Name TEXT,
             Country TEXT,
             Character INTEGER,
+            Rating INTEGER,
             Ignore BOOLEAN
         )`, (e) => { e && reject(e) })
         db.run(`
@@ -114,12 +114,13 @@ exports.addTournament = (tournament) => new Promise((resolve, reject) => {
 
 exports.addPlayer = (player) => new Promise((resolve, reject) => {
     db.run(
-        `INSERT INTO Player(Slug, Name, Country, Character, Ignore) VALUES (?,?,?,?,?)`,
+        `INSERT INTO Player(Slug, Name, Country, Character, Rating, Ignore) VALUES (?,?,?,?,?,?)`,
         [
             player.slug || "00000000",
-            player.name,
+            player.slug ? player.name : "",
             player.country || null,
-            player.character || null,
+            player.character || 0,
+            player.rating || 0,
             player.ignore || false
         ],
         (err) => {
@@ -142,21 +143,23 @@ exports.updatePlayer = (player) => new Promise((resolve, reject) => {
             if (res.length > 0) {
                 updated = 1
                 updatedPlayer = {
-                    slug: res[0].slug,
-                    name: player.name || res[0].name,
-                    country: player.country || res[0].country,
-                    character: player.character || res[0].character,
-                    ignore: player.ignore || res[0].color
+                    slug: res[0].Slug,
+                    name: player.name || res[0].Name,
+                    country: player.country || res[0].Country,
+                    character: player.character || res[0].Character,
+                    rating: player.rating || res[0].Rating,
+                    ignore: player.ignore || res[0].Color
                 }
             }
             addNameAlias(player);
             db.run(
-                `REPLACE INTO players(Slug, Name, Country, Character, Ignore) VALUES (?,?,?,?,?)`,
+                `REPLACE INTO Player(Slug, Name, Country, Character, Rating, Ignore) VALUES (?,?,?,?,?,?)`,
                 [
                     updatedPlayer.slug,
                     updatedPlayer.name,
                     updatedPlayer.country,
                     updatedPlayer.character,
+                    updatedPlayer.rating,
                     updatedPlayer.ignore
                 ], (err) => {
                     if (!err) {
@@ -167,6 +170,22 @@ exports.updatePlayer = (player) => new Promise((resolve, reject) => {
                 }
             )
         })
+});
+
+//Faster query for simply updating ratings
+exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
+    db.run(`UPDATE Player SET Rating = ? WHERE Slug = ?`,
+        [
+            player.rating,
+            player.slug
+        ], (err) => {
+            if (!err) {
+                resolve()
+            } else {
+                resolve(err)
+            }
+        }
+    )
 });
 
 const addNameAlias = (player) => {
@@ -282,12 +301,23 @@ exports.deleteTournament = (tournamentSlug) => new Promise((resolve, reject) => 
     )
 })
 
+exports.resetPlayerRatings = () => new Promise((resolve, reject) => {
+    db.all(`UPDATE Player SET Rating = 0`,
+        (err, res) => {
+            if (err) {
+                reject(err)
+            } else {
+                resolve(res);
+            }
+        });
+});
+
 /*
     GET VALUES
 */
 
 exports.getAllPlayers = (slug) => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Player`,
+    db.all(`SELECT * FROM Player ORDER BY Name`,
         (err, res) => {
             if (err) {
                 reject(err)
@@ -362,7 +392,7 @@ exports.getPlayerNameAliases = (slug) => new Promise((resolve, reject) => {
 });
 
 exports.getAllTournaments = () => new Promise((resolve, reject) => {
-    db.all(`SELECT * FROM Tournament`,
+    db.all(`SELECT * FROM Tournament ORDER BY Date`,
         [],
         (err, res) => {
             if (err) {
@@ -438,11 +468,15 @@ exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
     COMPLEX QUERIES
 */
 exports.exportH2H = (startDate, endDate) => new Promise((resolve, reject) => {
-    let csvContent = "data:text/csv;charset=utf-8,";
+    let csvContent = ",";
     let n1 = 0
     let n2 = 0
     fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true }).then(() => {
-        db.all(`SELECT * FROM Player `, async (err, players) => {
+        //we only care about Rating > 0 as these are players with sets
+        db.all(`SELECT * FROM Player WHERE Rating > 0 `, async (err, players) => {
+            players.sort((a, b) => {
+                return b.Rating - a.Rating
+            })
             //Identifier rows
             n1 = players.length
             for (let player of players) {
@@ -461,7 +495,7 @@ exports.exportH2H = (startDate, endDate) => new Promise((resolve, reject) => {
                     csvContent += `,${score}`
                 }
                 csvContent += "\r\n"
-                console.log(`${++n2}/${n1}`)
+                //console.log(`${++n2}/${n1}`)
             }
             const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
 
@@ -506,6 +540,8 @@ const getScore = (player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INT
         })
     })
 })
+
+
 
 /*
     SPECIFICS
