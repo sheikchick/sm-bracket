@@ -1,5 +1,5 @@
-# sm_bracket
-Tool for getting H2H and other various useful data points for power rankings.
+# sm-bracket
+Tool for creating Glicko rankings, exporting head-to-head records, and other various useful data points from start.gg tournaments. Used primarily for the production of power rankings.
 
 # Running
 1. Run `sm-bracket.exe`
