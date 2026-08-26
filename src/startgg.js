@@ -257,6 +257,7 @@ exports.getEventAttendeePage = (eventId, page, attempt = 1) => new Promise((reso
 					event(id: $eventId){
 						entrants(query:{page: $page, perPage: $perPage}) {
 							nodes {
+								id
 								name
 								isDisqualified
 								participants{

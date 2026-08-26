@@ -1,7 +1,7 @@
 {
   "name": "sm-bracket",
   "productName": "sm-bracket",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "sm-bracket",
   "main": "src/main.js",
   "bin": "src/main.js",
@@ -47,8 +47,7 @@
     "bottleneck": "^2.19.5",
     "csv": "^6.4.1",
     "dotenv": "^17.2.3",
-    "glicko2": "^1.2.1",
-    "sqlite3": "^6.0.1"
+    "glicko2": "^1.2.1"
   },
   "devDependencies": {
     "electron": "^43.4.0",

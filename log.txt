@@ -2621,3 +2621,168 @@
 [00:45:41.506] INFO: Add Tournament Worker ended
 [00:45:41.506] INFO: Added tournament!
 [00:45:41.511] INFO: addTournament worker exited
+[21:12:42.827] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:12:43.335] INFO: uk26test.db initialized
+[21:59:33.297] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:59:33.321] INFO: uk26test.db initialized
+[21:59:54.133] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[21:59:54.162] INFO: uk26test.db initialized
+[22:00:18.693] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:00:18.719] INFO: uk26test.db initialized
+[22:02:09.839] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:02:09.864] INFO: uk26test.db initialized
+[22:02:26.424] INFO: Calculate Glicko Worker started
+[22:02:26.440] INFO: uk26test.db initialized
+[22:02:26.515] INFO: Glicko calculated
+[22:02:26.518] INFO: calculateGlicko worker exited
+[22:02:51.326] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:02:51.341] INFO: uk26test.db initialized
+[22:04:38.286] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:04:38.308] INFO: uk26test.db initialized
+[22:05:15.805] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:05:15.827] INFO: uk26test.db initialized
+[22:06:04.084] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:06:04.108] INFO: uk26test.db initialized
+[22:06:18.884] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:06:18.909] INFO: uk26test.db initialized
+[22:06:30.482] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:06:30.511] INFO: uk26test.db initialized
+[22:08:39.577] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:08:39.601] INFO: uk26test.db initialized
+[22:24:08.177] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:24:08.199] INFO: uk26test.db initialized
+[22:27:03.028] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:27:03.051] INFO: uk26test.db initialized
+[22:27:27.441] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:27:27.462] INFO: uk26test.db initialized
+[22:29:02.076] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:29:02.102] INFO: uk26test.db initialized
+[22:29:26.066] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:29:26.087] INFO: uk26test.db initialized
+[22:31:13.172] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:31:13.193] INFO: uk26test.db initialized
+[22:31:30.964] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:31:30.985] INFO: uk26test.db initialized
+[22:32:18.881] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:32:18.902] INFO: uk26test.db initialized
+[22:32:35.984] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:32:36.006] INFO: uk26test.db initialized
+[22:33:02.438] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:33:02.460] INFO: uk26test.db initialized
+[22:34:11.521] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:34:11.544] INFO: uk26test.db initialized
+[22:34:27.114] INFO: Config wrote - D:\SSBM\sm-bracket\config.json
+[22:34:27.175] INFO: emptySlugTest.db initialized
+[22:34:27.175] INFO: Initialised new DB
+[22:34:27.114] INFO: Updated config
+[22:34:41.570] INFO: Add Tournament Worker started
+[22:34:41.594] INFO: emptySlugTest.db initialized
+[22:34:42.556] INFO: Adding Blockbuster 3 - Melee Singles
+[22:34:43.279] ERROR: Error when adding tournament
+[22:34:43.279] ERROR: Error adding tournament!
+[22:35:25.235] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:35:25.252] INFO: emptySlugTest.db initialized
+[22:35:31.326] INFO: Add Tournament Worker started
+[22:35:31.344] INFO: emptySlugTest.db initialized
+[22:35:31.857] INFO: Adding Blockbuster 3 - Melee Singles
+[22:35:32.293] ERROR: Error when adding tournament
+[22:35:32.294] ERROR: Error adding tournament!
+[22:36:36.109] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:36:36.186] INFO: emptySlugTest.db initialized
+[22:36:43.462] INFO: Add Tournament Worker started
+[22:36:43.487] INFO: emptySlugTest.db initialized
+[22:36:44.074] INFO: Adding Blockbuster 3 - Melee Singles
+[22:36:45.455] INFO: Add Tournament Worker ended
+[22:36:45.456] INFO: Added tournament!
+[22:36:45.460] INFO: addTournament worker exited
+[22:39:28.085] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:39:28.101] INFO: emptySlugTest.db initialized
+[22:39:38.362] INFO: Add Tournament Worker started
+[22:39:38.385] INFO: emptySlugTest.db initialized
+[22:39:39.088] INFO: Adding Blockbuster 3 - Melee Singles
+[22:39:40.058] ERROR: Error when adding tournament
+[22:39:40.058] ERROR: Error adding tournament!
+[22:40:06.945] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:40:06.963] INFO: emptySlugTest.db initialized
+[22:40:17.199] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:40:17.270] INFO: emptySlugTest.db initialized
+[22:40:23.814] INFO: Add Tournament Worker started
+[22:40:23.837] INFO: emptySlugTest.db initialized
+[22:40:24.290] INFO: Adding Blockbuster 3 - Melee Singles
+[22:40:25.152] ERROR: Error adding tournament!
+[22:40:25.152] ERROR: Error when adding tournament
+[22:40:37.652] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:40:37.668] INFO: emptySlugTest.db initialized
+[22:40:46.486] INFO: Add Tournament Worker started
+[22:40:46.504] INFO: emptySlugTest.db initialized
+[22:40:47.033] INFO: Adding Blockbuster 3 - Melee Singles
+[22:40:47.969] ERROR: Error adding tournament!
+[22:40:47.969] ERROR: Error when adding tournament
+[22:41:17.590] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:41:17.659] INFO: emptySlugTest.db initialized
+[22:41:23.749] INFO: Add Tournament Worker started
+[22:41:23.774] INFO: emptySlugTest.db initialized
+[22:41:24.257] INFO: Adding Blockbuster 3 - Melee Singles
+[22:41:25.164] INFO: Add Tournament Worker ended
+[22:41:25.164] INFO: Added tournament!
+[22:41:25.168] INFO: addTournament worker exited
+[22:43:12.576] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:43:12.653] INFO: emptySlugTest.db initialized
+[22:43:36.195] INFO: Add Tournament Worker started
+[22:43:36.221] INFO: emptySlugTest.db initialized
+[22:43:36.706] INFO: Adding Blockbuster 3 - Melee Singles
+[22:43:37.847] INFO: Add Tournament Worker ended
+[22:43:37.847] INFO: Added tournament!
+[22:43:37.850] INFO: addTournament worker exited
+[22:44:25.335] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:44:25.352] INFO: emptySlugTest.db initialized
+[22:44:31.866] INFO: Add Tournament Worker started
+[22:44:31.884] INFO: emptySlugTest.db initialized
+[22:44:32.529] INFO: Adding Blockbuster 3 - Melee Singles
+[22:44:34.143] INFO: Add Tournament Worker ended
+[22:44:34.144] INFO: Added tournament!
+[22:44:34.147] INFO: addTournament worker exited
+[22:46:09.993] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:46:10.068] INFO: emptySlugTest.db initialized
+[22:46:22.709] INFO: Add Tournament Worker started
+[22:46:22.733] INFO: emptySlugTest.db initialized
+[22:46:23.506] INFO: Adding Blockbuster 3 - Melee Singles
+[22:46:24.719] INFO: Add Tournament Worker ended
+[22:46:24.719] INFO: Added tournament!
+[22:46:24.723] INFO: addTournament worker exited
+[22:48:21.784] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:48:21.801] INFO: emptySlugTest.db initialized
+[22:48:28.830] INFO: Add Tournament Worker started
+[22:48:28.848] INFO: emptySlugTest.db initialized
+[22:48:29.345] INFO: Adding Blockbuster 3 - Melee Singles
+[22:48:30.155] INFO: Add Tournament Worker ended
+[22:48:30.155] INFO: Added tournament!
+[22:48:30.160] INFO: addTournament worker exited
+[22:49:20.719] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:49:20.806] INFO: emptySlugTest.db initialized
+[22:50:17.767] INFO: Add Tournament Worker started
+[22:50:17.791] INFO: emptySlugTest.db initialized
+[22:50:18.751] INFO: Adding Blockbuster 3 - Melee Singles
+[22:50:20.149] INFO: Add Tournament Worker ended
+[22:50:20.149] INFO: Added tournament!
+[22:50:20.152] INFO: addTournament worker exited
+[22:57:15.123] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:57:15.142] INFO: emptySlugTest.db initialized
+[22:58:26.734] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:58:26.758] INFO: emptySlugTest.db initialized
+[22:58:57.755] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:58:57.828] INFO: emptySlugTest.db initialized
+[22:59:50.938] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[22:59:50.953] INFO: emptySlugTest.db initialized
+[22:59:59.244] INFO: Add Tournament Worker started
+[22:59:59.262] INFO: emptySlugTest.db initialized
+[23:00:00.133] INFO: Adding Blockbuster 3 - Melee Singles
+[23:00:01.516] INFO: Add Tournament Worker ended
+[23:00:01.516] INFO: Added tournament!
+[23:00:01.520] INFO: addTournament worker exited
+[23:00:47.814] INFO: Calculate Glicko Worker started
+[23:00:47.827] INFO: emptySlugTest.db initialized
+[23:00:47.830] INFO: Glicko calculated
+[23:00:47.832] INFO: calculateGlicko worker exited
+[23:01:02.772] INFO: Config read - D:\SSBM\sm-bracket\config.json
+[23:01:02.791] INFO: emptySlugTest.db initialized

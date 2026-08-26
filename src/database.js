@@ -97,12 +97,13 @@ exports.addTournament = (tournament) => new Promise((resolve, reject) => {
 
 exports.addPlayer = (player) => new Promise((resolve, reject) => {
     try {
+        player.slug = getSlugAlias(player.slug)
         db.prepare(`INSERT INTO Player(slug, name, country, character, rating, ignore) VALUES (?,?,?,?,?,?)`)
             .run(
                 player.slug || "00000000",
                 player.slug ? player.name : "",
-                player.country || null,
-                player.character || 0,
+                player.country || "",
+                player.character || "",
                 player.rating || 0,
                 player.ignore ? 0 : 1
             )
@@ -115,6 +116,7 @@ exports.addPlayer = (player) => new Promise((resolve, reject) => {
 
 exports.updatePlayer = (player) => new Promise((resolve, reject) => {
     try {
+        player.slug = getSlugAlias(player.slug)
         let dbPlayer = db.prepare(`SELECT * FROM Player WHERE slug = ?`)
             .get(player.slug)
         dbPlayer = { ...dbPlayer, ...player }
@@ -135,6 +137,7 @@ exports.updatePlayer = (player) => new Promise((resolve, reject) => {
 //Faster query for simply updating ratings
 exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
     try {
+        player.slug = getSlugAlias(player.slug)
         db.prepare(`UPDATE Player SET Rating = ? WHERE slug = ?`)
             .run(
                 player.rating,
@@ -148,6 +151,7 @@ exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
 
 const addNameAlias = (player) => {
     try {
+        player.slug = getSlugAlias(player.slug)
         db.prepare(`INSERT INTO NameAlias(slug, name) VALUES (?,?)`)
             .run(
                 player.slug,
@@ -167,10 +171,63 @@ exports.getSlugAlias = (slug) => {
     }
 }
 
-//TODO: setSlugAlias
+exports.mergePlayer = (mainSlug, mergedSlug, callback) => new Promise((resolve, reject) => {
+    try {
+        //Set up slug alias
+        db.prepare(`INSERT INTO SlugAlias(mainSlug, mappedSlug) VALUES (?,?)`).run(
+            mainSlug,
+            mergedSlug
+        )
+        //Updated Match slugs
+        db.prepare(`UPDATE Match SET p1Slug = ? WHERE p1Slug = ?`).run(
+            mainSlug,
+            mergedSlug
+        )
+        db.prepare(`UPDATE Match SET p2Slug = ? WHERE p2Slug = ?`).run(
+            mainSlug,
+            mergedSlug
+        )
+        /*In the event where merged players are two seperate attendees at the same event.
+          Theoretically impossible in real-world, but an edge-case that must be handled.*/
+        db.prepare(`DELETE FROM Match WHERE p1Slug = ? AND p2Slug = ?`).run(
+            mainSlug,
+            mainSlug
+        )
+        //Updated TournamentPlacing slugs
+        try {
+            db.prepare(`UPDATE TournamentPlacing SET playerSlug = ? WHERE playerSlug = ?`).run(
+                mainSlug,
+                mergedSlug
+            )
+        } catch (e) {
+            /*Potential for broken PK constraint if merged entrants from same event
+              Delete entry for merged player on that occasion*/
+            db.prepare(`DELETE FROM TournamentPlacing WHERE playerSlug = ?`).run(
+                mergedSlug
+            )
+        }
+        //Updated TournamentPlacing slugs
+        try {
+            db.prepare(`UPDATE NameAlias SET slug = ? WHERE slug = ?`).run(
+                mainSlug,
+                mergedSlug
+            )
+        } catch {
+            //who gaf
+        }
+        //Delete merged player
+        db.prepare(`DELETE FROM Player WHERE slug = ?`).run(
+            mergedSlug
+        )
+    } catch (err) {
+        return slug
+    }
+})
 
 exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
     try {
+        match.p1Slug = getSlugAlias(match.p1Slug)
+        match.p2Slug = getSlugAlias(match.p2Slug)
         db.prepare(`INSERT INTO Match(matchId, tournamentSlug, phase, round, p1Slug, p2Slug, winner, date, ignore) VALUES (?,?,?,?,?,?,?,?,?)`)
             .run(
                 match.matchId,
@@ -193,6 +250,7 @@ exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
 
 exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
     try {
+        placing.playerSlug = getSlugAlias(placing.playerSlug)
         db.prepare(`REPLACE INTO TournamentPlacing(playerSlug, tournamentSlug, placement) VALUES (?,?,?)`)
             .run(
                 placing.playerSlug,
@@ -380,14 +438,14 @@ exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
 /*
     COMPLEX QUERIES
 */
-exports.exportH2H = (startDate, endDate, yBound=0, xBound=0) => new Promise((resolve, reject) => {
+exports.exportH2H = (startDate, endDate, yBound = 0, xBound = 0) => new Promise((resolve, reject) => {
     var startTime = Date.now()
     let csvContent = ",";
     fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true }).then(() => {
         //we only care about Rating > 0 as these are players with sets
         let players = db.prepare(`SELECT * FROM Player WHERE rating > 0 ORDER BY rating`).all()
         //Identifier rows
-        let xPlayers = xBound > 0 ? players.slice(0,xBound) : players
+        let xPlayers = xBound > 0 ? players.slice(0, xBound) : players
         for (let player of xPlayers) {
             csvContent += `,${player.slug}`;
         }
@@ -397,7 +455,7 @@ exports.exportH2H = (startDate, endDate, yBound=0, xBound=0) => new Promise((res
         }
         csvContent += "\r\n"
         //Player rows
-        let yPlayers = yBound > 0 ? players.slice(0,yBound) : players
+        let yPlayers = yBound > 0 ? players.slice(0, yBound) : players
         for (let player of yPlayers) {
             csvContent += `${player.slug},${player.name.replaceAll(",", "")}`
             for (let opponent of xPlayers) {

@@ -79,17 +79,18 @@ const addTournament = async (eventId) => {
         sggPromises.push(startgg.getEventSetsPage(eventId, sPage).then((eventResult) => {
             if(eventResult.data.hasOwnProperty("event")) {
             return Promise.all(eventResult.data.event.sets.nodes.map((set) => {
-                /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually ecist */
+                /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually exist */
                 if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null) && set.slots.length >= 2) {
                     let p1 = set.slots[0].entrant.participants[0]
+                    //entrant.id is always ascending, convert to hex, pad with 0s to length 9 to avoid collision
                     database.addPlayer({
-                        slug: p1.user?.discriminator || "00000000",
-                        name: p1.gamerTag || set.slots[0].entrant.name,
+                        slug: p1.user?.discriminator || String(set.slots[0].entrant.id.toString(16)).padStart(9, "0"),
+                        name: p1.gamerTag || set.slots[0].entrant.name || "",
                         country: p1.user?.location?.country || p1.contactInfo?.country || ""
                     })
                     let p2 = set.slots[1].entrant.participants[0]
                     database.addPlayer({
-                        slug: p2.user?.discriminator || "00000000",
+                        slug: p2.user?.discriminator || String(set.slots[1].entrant.id.toString(16)).padStart(9, "0"),
                         name: p2.gamerTag || set.slots[1].entrant.name,
                         country: p2.user?.location?.country || p2.contactInfo?.country || ""
                     })
@@ -120,13 +121,14 @@ const addTournament = async (eventId) => {
             return Promise.all(eventResult.data.event.entrants.nodes.map((entrant) => {
                 if (entrant?.standing?.placement && !entrant?.isDisqualified) {
                     let p = entrant.participants[0]
+                    let slug = p.user?.discriminator || String(entrant.id.toString(16)).padStart(9, "0")
                     database.addPlayer({
-                        slug: p.user?.discriminator || "00000000",
-                        name: p.gamerTag || entrant.name,
+                        slug: slug,
+                        name: p.gamerTag || entrant.name || "",
                         country: p.user?.location?.country || p.contactInfo?.country || ""
                     })
                     return database.addPlacing({
-                        playerSlug: entrant.participants[0].user?.discriminator || "00000000",
+                        playerSlug: slug || "00000000",
                         tournamentSlug: tournamentSlug,
                         placement: entrant.standing.placement
                     }, () => {

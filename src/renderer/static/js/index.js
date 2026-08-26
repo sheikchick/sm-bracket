@@ -1,4 +1,9 @@
 var selectedTab = 0
+var playerData = {
+    page: 0,
+    sortCol: "rating",
+    sortDesc: true
+}
 var playersPage = 0
 var setsSlug = ""
 var setsName = ""
@@ -13,12 +18,19 @@ $(document).ready(function () {
         populatePlayers();
     })
     $("#players").on("click", "#players-next-page", function () {
-        playersPage++
-        populatePlayers(playersPage)
+        playerData.playersPage++
+        populatePlayers(playerData.playersPage)
     })
     $("#players").on("click", "#players-previous-page", function () {
-        Math.max(0, playersPage--)
-        populatePlayers(playersPage)
+        Math.max(0, playerData.playersPage--)
+        populatePlayers(playerData.playersPage)
+    })
+    $("#players").on("click", "th", function () {
+        if (playerData.sortCol === $(this).attr("col")) {
+            playerData.sortDesc = !playerData.sortDesc
+        }
+        playerData.sortCol = $(this).attr("col")
+        populatePlayers(0);
     })
     $("#show-sets").click(function () {
         $(".main-table").hide()
@@ -278,7 +290,7 @@ function loadStartggTournament(slug) {
                     cellSubmit.appendChild(submitButton)
                 }
             } catch (e) {
-                console.log(e)
+                console.error(e)
                 $("#slug-warning").hide()
             }
         })
@@ -378,6 +390,7 @@ function populateTournaments() {
 }
 
 function populatePlayers(page = 0, scrollTop = true) {
+    playerData.page = page
     selectedTab = 1
     window.electron.getAllPlayers().then((players) => {
         //alphabetical
@@ -388,10 +401,23 @@ function populatePlayers(page = 0, scrollTop = true) {
                 return 1
             return 0
         })
-        //rating
-        players.sort((a, b) => {
-            return b.rating - a.rating
-        })
+        //sort by name first
+        players.sort((a, b) => { return a.name.localeCompare(b.name) })
+        //then by what is requested
+        if (["name", "slug", "character", "country"].includes(playerData.sortCol)) {
+            players.sort((a, b) => {
+                return playerData.sortDesc
+                    ? a[playerData.sortCol].localeCompare(b[playerData.sortCol])
+                    : b[playerData.sortCol].localeCompare(a[playerData.sortCol])
+            })
+        } else {
+            players.sort((a, b) => {
+                return playerData.sortDesc
+                    ? b[playerData.sortCol] - a[playerData.sortCol]
+                    : a[playerData.sortCol] - b[playerData.sortCol]
+            })
+        }
+
         $("#players tr:not(.header)").remove();
         $(".main-table").hide()
 
@@ -490,7 +516,6 @@ function populateSets(slug, name, page) {
                 cellP2.setAttribute("slug", set.p2Slug)
                 set.winner === 1 ? cellP1.style.color = "#ffffbf" : cellP2.style.color = "#ffffbf"
                 cellIgnore.innerHTML = set.ignore === 0 ? "FALSE" : "TRUE"
-                console.log(set.ignore)
             }
             if (((page + 1) * 250) < sets.length) {
                 var row = sTable.insertRow(-1)
@@ -559,7 +584,7 @@ function refreshTab() {
             populateTournaments()
             break;
         case 1:
-            populatePlayers(playersPage, false);
+            populatePlayers(playerData.playersPage, false);
             break;
         default:
             break;
