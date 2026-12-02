@@ -13,8 +13,7 @@ global.rootPath = path.join(__dirname, '..')
 
 const main = async () => {
     await serverConfig.read()
-    const res = await startggFetch({ query: getIntrospectionQuery({ descriptions: true }) })
-    const result = await res.json()
+    const result = await startggFetch({ query: getIntrospectionQuery({ descriptions: true }) })
     if (result.errors || !result.data) {
         console.error(result.errors || result)
         process.exit(1)

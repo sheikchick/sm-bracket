@@ -129,11 +129,15 @@ ipcMain.handle('mergePlayer', async (invokeEvent, mainSlug, mergedSlug) => {
 
 ipcMain.handle('addTournament', async (invokeEvent, id) => {
     return new Promise((resolve, reject) => {
+        // The worker's start.gg requests are sent through this thread's shared limiter (see startgg.js)
+        const startggPort = startgg.createWorkerPort()
         const worker = new Worker(path.join(__dirname, "dbAddTournament.js"), {
             workerData: {
                 id: id,
-                config: global.config
+                config: global.config,
+                startggPort: startggPort
             },
+            transferList: [startggPort]
         });
         worker.on('message', (message) => {
             if (message.error) {

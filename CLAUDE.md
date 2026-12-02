@@ -49,7 +49,8 @@ Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum 
 - `dbCalculateGlicko.js` resets all ratings, then replays matches one tournament at a time, in tournament order, through the `glicko2` library. Each tournament is one rating period.
 
 **start.gg (`src/startgg.js`)**
-- Raw `fetch` GraphQL calls to `https://api.start.gg/gql/alpha`, throttled by a Bottleneck limiter set to 79 requests/min (the API cap is 80). Page fetches retry using an `attempt` parameter.
+- Every request goes through `startggFetch`, which resolves with the parsed JSON. In the main thread it sends requests through a single Bottleneck limiter and retries network errors, 30s timeouts, 429s and 5xx responses with backoff. The limiter starts requests at least 800ms apart, because start.gg's cap of 80 per 60s is a rolling window; don't switch it to a per-minute reservoir. Pass `PRIORITY_HIGH` for requests the user is waiting on in the UI, so they skip ahead of queued imports.
+- Worker threads must not get a limiter of their own: each worker loads its own copy of the module, so concurrent imports would exceed the cap between them. A worker that calls start.gg needs `startgg.createWorkerPort()` passed as `workerData.startggPort` (and in `transferList`). Its `startggFetch` then forwards each request over that port to the main thread's limiter. See the `addTournament` handler in `main.js`.
 - Importing a tournament fetches the event metadata first, then fetches every sets page and entrants page in parallel. DQ'd sets and sets with missing entrants are skipped.
 
 **Renderer (`src/renderer/`)**
