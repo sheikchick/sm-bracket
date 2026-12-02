@@ -20,6 +20,7 @@ var info = null
 database.initDB(global.config.database).then(async () => {
     info = setInterval(() => {
         parentPort.postMessage({
+            name: global.eventName,
             attendees: {
                 current: global.numAttendees,
                 max: global.maxAttendees
@@ -35,6 +36,7 @@ database.initDB(global.config.database).then(async () => {
     await addTournament(workerData.id);
     clearInterval(info)
     parentPort.postMessage({
+        name: global.eventName,
         attendees: {
             current: global.numAttendees,
             max: global.maxAttendees
@@ -51,12 +53,13 @@ database.initDB(global.config.database).then(async () => {
     // Stop the progress messages, or they would keep the worker running
     clearInterval(info)
     parentPort.postMessage({
+        name: global.eventName,
         error: true,
         completed: true,
-        // Shown in the task panel when the event was refused, e.g. a teams event
-        reason: e instanceof UnsupportedEventError ? e.message : undefined
+        // Shown in the task panel and in a bulk import's list of failed events
+        reason: e?.message || String(e)
     });
-    logging.outputError("Error when adding tournament")
+    logging.outputError(`Error when adding event ${workerData.id}: ${e?.message || e}`)
     console.error(e)
 })
 
@@ -66,110 +69,139 @@ const entrantSlug = (entrant) => entrant.participants[0].user?.discriminator || 
 
 class UnsupportedEventError extends Error { }
 
-const addTournament = async (eventId) => {
-    var eventData = await startgg.getEventData(eventId)
-    if (!eventData) {
-        throw new Error(`start.gg returned no event for id ${eventId}`)
+/* Every node of one of the event's paged lists (sets or entrants). `first` is the
+   first page from the first request. If it holds all `total` nodes it's used as is.
+   Otherwise every page is fetched at full size: pages are numbered in perPage steps,
+   so a smaller first page doesn't line up with them. That costs as many requests as
+   fetching only the rest would. onNodes(count) is called as each page arrives. */
+const fetchAllNodes = async (first, total, pageSize, fetchPage, onNodes) => {
+    if (first.length >= total) {
+        onNodes(first.length)
+        return first
     }
-    // Checked here as well as in the Add dialog, so every way of queueing an event is covered
-    if (!startgg.isSinglesEvent(eventData)) {
-        throw new UnsupportedEventError(`${eventData?.name || `Event ${eventId}`} is not a 1v1 event`)
-    }
-    global.maxSets = eventData.sets.pageInfo.total
-    global.numSets = 0
-    global.maxAttendees = eventData.entrants.pageInfo.total
-    global.numAttendees = 0
-    var tournamentSlug = eventData.tournament.slug.replaceAll("tournament/", "")
+    const pages = Math.ceil(total / pageSize)
+    const results = await Promise.all(Array.from({ length: pages }, (_, i) =>
+        fetchPage(i + 1, pageSize).then((nodes) => {
+            onNodes(nodes.length)
+            return nodes
+        })
+    ))
+    return results.flat()
+}
 
-    const maxSetPages = Math.ceil(eventData.sets.pageInfo.total / config.startggPageSize);
-    const maxAttendeePages = Math.ceil(eventData.entrants.pageInfo.total / config.startggPageSize);
+const addTournament = async (eventId) => {
+    const pageSizes = startgg.pageSizes(global.config)
+    // Checked here as well as in the Add dialog, so every way of queueing an event is covered
+    const checkSingles = (event) => {
+        global.eventName = `${event.tournament.name} - ${event.name}`
+        if (!startgg.isSinglesEvent(event)) {
+            throw new UnsupportedEventError(`${global.eventName} is not a 1v1 event`)
+        }
+    }
+    let event
+    try {
+        event = await startgg.getEventFirstPage(
+            eventId,
+            Math.min(pageSizes.sets, startgg.FIRST_SETS_PAGE_SIZE),
+            Math.min(pageSizes.entrants, startgg.FIRST_ENTRANTS_PAGE_SIZE)
+        )
+    } catch (e) {
+        // A team event's entrants cost more and can push the first request over
+        // start.gg's limit: report that it isn't 1v1 rather than the limit error
+        const info = await startgg.getEventInfo(eventId).catch(() => null)
+        if (info) checkSingles(info)
+        throw e
+    }
+    checkSingles(event)
+    global.maxSets = event.sets.pageInfo.total
+    global.numSets = 0
+    global.maxAttendees = event.entrants.pageInfo.total
+    global.numAttendees = 0
+    logging.output(`Adding ${global.eventName}`)
+
+    /* Everything is fetched before anything is written. If a page fails, the import
+       fails with nothing stored, so the event doesn't look imported and a bulk import
+       run again retries it. */
+    const [sets, entrants] = await Promise.all([
+        fetchAllNodes(event.sets.nodes, event.sets.pageInfo.total, pageSizes.sets,
+            (page, perPage) => startgg.getEventSetsPage(eventId, page, perPage),
+            (n) => { global.numSets += n }),
+        fetchAllNodes(event.entrants.nodes, event.entrants.pageInfo.total, pageSizes.entrants,
+            (page, perPage) => startgg.getEventEntrantsPage(eventId, page, perPage),
+            (n) => { global.numAttendees += n }),
+    ])
+
+    const tournamentSlug = event.tournament.slug.replaceAll("tournament/", "")
     await database.addTournament({
         slug: tournamentSlug,
-        name: eventData.tournament.name,
-        date: eventData.tournament.endAt,
-        attendees: eventData.numEntrants
+        name: event.tournament.name,
+        date: event.tournament.endAt,
+        attendees: event.numEntrants
     })
     await database.addEvent({
         id: eventId,
         tournamentSlug: tournamentSlug,
-        name: eventData.name,
-        attendees: eventData.numEntrants
+        name: event.name,
+        attendees: event.numEntrants
     })
 
-    logging.output(`Adding ${eventData.tournament.name} - ${eventData.name}`)
+    // Players are added from the entrants pages, the only ones carrying their details,
+    // once each and only if they have a placing or a set
+    const entrantsById = new Map(entrants.map((entrant) => [entrant.id, entrant]))
+    const addedPlayers = new Set()
+    const addEntrantPlayer = async (entrant) => {
+        const slug = entrantSlug(entrant)
+        if (!addedPlayers.has(slug)) {
+            addedPlayers.add(slug)
+            const p = entrant.participants[0]
+            await database.addPlayer({
+                slug: slug,
+                name: p.gamerTag || entrant.name || "",
+                country: p.user?.location?.country || p.contactInfo?.country || ""
+            })
+        }
+        return slug
+    }
 
-    const sggPromises = []
-    for (let sPage = 1; sPage <= maxSetPages; sPage++) {
-        sggPromises.push(startgg.getEventSetsPage(eventId, sPage).then((eventResult) => {
-            if (!eventResult?.data?.event) {
-                return
-            }
-            return Promise.all(eventResult.data.event.sets.nodes.map((set) => {
-                /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually exist */
-                if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null) && set.slots.length >= 2) {
-                    let e1 = set.slots[0].entrant
-                    let e2 = set.slots[1].entrant
-                    let p1 = e1.participants[0]
-                    database.addPlayer({
-                        slug: entrantSlug(e1),
-                        name: p1.gamerTag || e1.name || "",
-                        country: p1.user?.location?.country || p1.contactInfo?.country || ""
-                    })
-                    let p2 = e2.participants[0]
-                    database.addPlayer({
-                        slug: entrantSlug(e2),
-                        name: p2.gamerTag || e2.name || "",
-                        country: p2.user?.location?.country || p2.contactInfo?.country || ""
-                    })
-                    //Return the progress of addMatch which is the important thing to count
-                    return database.addMatch({
-                        matchId: set.id,
-                        tournamentSlug: tournamentSlug,
-                        eventId: eventId,
-                        phase: set.phaseGroup.phase.name,
-                        round: set.fullRoundText,
-                        p1Slug: entrantSlug(e1),
-                        p2Slug: entrantSlug(e2),
-                        winner: set.winnerId === e1.id ? 1 : 2,
-                        date: set.completedAt,
-                        ignore: false
-                    }, () => { global.numSets++ })
-                } else {
-                    global.numSets++
-                    return
-                }
-            }))
-        }))
+    for (const entrant of entrants) {
+        if (entrant.standing?.placement && !entrant.isDisqualified) {
+            await database.addPlacing({
+                playerSlug: await addEntrantPlayer(entrant),
+                tournamentSlug: tournamentSlug,
+                eventId: eventId,
+                placement: entrant.standing.placement
+            }, () => { })
+        }
     }
-    for (let aPage = 1; aPage <= maxAttendeePages; aPage++) {
-        sggPromises.push(startgg.getEventAttendeePage(eventId, aPage).then((eventResult) => {
-            if (!eventResult?.data?.event) {
-                return
-            }
-            return Promise.all(eventResult.data.event.entrants.nodes.map((entrant) => {
-                if (entrant?.standing?.placement && !entrant?.isDisqualified) {
-                    let p = entrant.participants[0]
-                    let slug = entrantSlug(entrant)
-                    database.addPlayer({
-                        slug: slug,
-                        name: p.gamerTag || entrant.name || "",
-                        country: p.user?.location?.country || p.contactInfo?.country || ""
-                    })
-                    return database.addPlacing({
-                        playerSlug: slug,
-                        tournamentSlug: tournamentSlug,
-                        eventId: eventId,
-                        placement: entrant.standing.placement
-                    }, () => {
-                        global.numAttendees++;
-                    })
-                } else {
-                    global.numAttendees++;
-                    return
-                }
-            }))
-        }))
+
+    let unknownEntrants = 0
+    for (const set of sets) {
+        /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually exist */
+        if (set.displayScore === "DQ" || set.slots.length < 2) {
+            continue
+        }
+        const e1 = entrantsById.get(set.slots[0].entrant?.id)
+        const e2 = entrantsById.get(set.slots[1].entrant?.id)
+        if (!e1 || !e2) {
+            // An empty slot, or an entrant missing from the entrants pages
+            if (set.slots[0].entrant && set.slots[1].entrant) unknownEntrants++
+            continue
+        }
+        await database.addMatch({
+            matchId: set.id,
+            tournamentSlug: tournamentSlug,
+            eventId: eventId,
+            phase: set.phaseGroup.phase.name,
+            round: set.fullRoundText,
+            p1Slug: await addEntrantPlayer(e1),
+            p2Slug: await addEntrantPlayer(e2),
+            winner: set.winnerId === e1.id ? 1 : 2,
+            date: set.completedAt,
+            ignore: false
+        }, () => { })
     }
-    await Promise.all(sggPromises)
+    if (unknownEntrants > 0) {
+        logging.output(`Skipped ${unknownEntrants} sets of ${global.eventName} whose entrants weren't in its entrant list`)
+    }
     await database.removeEmptyLegacyEvent(tournamentSlug)
 }

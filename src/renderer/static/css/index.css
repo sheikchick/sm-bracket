@@ -514,6 +514,73 @@ button.add-event:disabled {
 	width: 4em;
 }
 
+/* BULK ADD EVENTS */
+#bulk-add-tournaments-form {
+	display: none;
+	flex-direction: column;
+	background-color: var(--bg-color-3);
+	gap: 1em;
+	color: white;
+	border-radius: 10px;
+	padding: 10px;
+	width: 40vw;
+}
+
+#bulk-event-ids {
+	font-family: monospace;
+	font-size: 1em;
+	color: white;
+	background-color: var(--bg-color-1);
+	border: none;
+	border-radius: 5px;
+	padding: 8px;
+	height: 40vh;
+	resize: none;
+}
+
+#bulk-warning {
+	display: none;
+	color: rgb(245, 98, 98);
+	overflow-wrap: anywhere;
+}
+
+#bulk-warning.note {
+	color: inherit;
+	font-style: italic;
+}
+
+.bulk-buttons {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	gap: 1em;
+}
+
+.in-progress-task .bulk-current {
+	text-align: center;
+	font-size: 12px;
+	font-style: italic;
+	overflow-wrap: anywhere;
+}
+
+.in-progress-task .bulk-failed {
+	display: none;
+	max-height: 20vh;
+	overflow-y: auto;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.in-progress-task .bulk-failed>div {
+	padding: 2px 0;
+}
+
+.in-progress-task button.bulk-retry {
+	display: none;
+	height: auto;
+	font-size: 0.9em;
+}
+
 /* MERGE PLAYER */
 #merge-player-form {
 	display: none;

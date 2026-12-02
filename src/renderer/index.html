@@ -93,6 +93,7 @@
         </div>
         <div class="right-interface">
             <button class="util" id="add-tournament">Add tournament</button>
+            <button class="util" id="bulk-add-tournaments">Bulk add events</button>
             <button class="util" id="export-h2h">Export H2H</button>
             <button class="util" id="calculate-glicko">Calculate Glicko</button>
             <button class="util" id="merge-players">Merge Players</button>
@@ -136,6 +137,15 @@
                     <tbody>
                     </tbody>
                 </table>
+            </div>
+        </div>
+        <div id="bulk-add-tournaments-form" class="bulk-add">
+            <span>start.gg event ids, separated by commas or new lines</span>
+            <textarea id="bulk-event-ids" spellcheck="false" placeholder="1553026, 1553027&#10;1553028"></textarea>
+            <span id="bulk-warning"></span>
+            <div class="bulk-buttons">
+                <button id="bulk-open-csv">Open .csv</button>
+                <button id="bulk-import-button">Import</button>
             </div>
         </div>
         <div id="delete-tournament-form" class="delete-tournament">

@@ -18,7 +18,7 @@ sm-bracket is an Electron desktop app (Windows-focused) that pulls Super Smash B
 
 ## Runtime files (all relative to `global.rootPath`, all gitignored)
 
-- `config.json` — required at startup. Keys: `startggApiKey`, `startggPageSize` (a string, e.g. `"35"`), `database` (DB name without extension). Editable from the app's settings UI via `updateConfig`. Contains a secret API key: never print or commit it.
+- `config.json` — required at startup. Keys: `startggApiKey`, `startggSetsPageSize` and `startggEntrantsPageSize` (strings, default `"120"` and `"160"`), `database` (DB name without extension). `config.read` migrates older configs that have the single `startggPageSize` key. Editable from the app's settings UI via `updateConfig`. Contains a secret API key: never print or commit it.
 - `data/<database>.db` — SQLite DB (WAL mode). Schema is created in `database.initDB`.
 - `csv/` — H2H export output (`<ISO timestamp>-<database>.csv`). These files can be very large N×N matrices; don't read them in full. Use `head` or targeted searches.
 - `log.txt` — appended by `logging.output`/`outputError`.
@@ -29,7 +29,7 @@ sm-bracket is an Electron desktop app (Windows-focused) that pulls Super Smash B
 [docs/startgg-schema.graphql](docs/startgg-schema.graphql) is the full start.gg GraphQL schema, fetched by introspection. Check it before writing or changing a query instead of relying on memory, especially for:
 - field names and which fields can be null (no `!`)
 - enum values, e.g. `BracketType`
-- filter inputs, e.g. `SetFilters` (used by `getEventSetsPage`) and `EventEntrantPageQuery` (used by `getEventAttendeePage`)
+- filter inputs, e.g. `SetFilters` (used by `getEventSetsPage`) and `EventEntrantPageQuery` (used by `getEventEntrantsPage`)
 
 Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum BracketType`, and read only that block. The whole file is about 15k tokens, so don't read it all. Values that only exist in the data, such as set `state` codes and ruleset IDs, aren't in the schema; test those with a small query. If a field in the schema seems to be missing or wrong, run `npm run schema` to refresh it.
 
@@ -52,9 +52,11 @@ Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum 
 - `dbCalculateGlicko.js` resets all ratings, then replays matches one tournament at a time, in tournament order, through the `glicko2` library. Each tournament (all of its events together) is one rating period.
 
 **start.gg (`src/startgg.js`)**
-- Every request goes through `startggFetch`, which resolves with the parsed JSON. In the main thread it sends requests through a single Bottleneck limiter and retries network errors, 30s timeouts, 429s and 5xx responses with backoff. The limiter starts requests at least 800ms apart, because start.gg's cap of 80 per 60s is a rolling window; don't switch it to a per-minute reservoir. Pass `PRIORITY_HIGH` for requests the user is waiting on in the UI, so they skip ahead of queued imports.
+- Every request goes through `startggFetch`, which resolves with the parsed JSON. In the main thread it sends requests through a single Bottleneck limiter and retries network errors, 30s timeouts and 5xx responses with backoff. A 429 pauses every request for 60s (start.gg sends no `Retry-After`; a full window clears the app's own requests), and a request fails after 3 such pauses. The limiter starts requests at least 800ms apart, because start.gg's cap of 80 per 60s is a rolling window; don't switch it to a per-minute reservoir. Pass `PRIORITY_HIGH` for requests the user is waiting on in the UI, so they skip ahead of queued imports.
 - Worker threads must not get a limiter of their own: each worker loads its own copy of the module, so concurrent imports would exceed the cap between them. A worker that calls start.gg needs `startgg.createWorkerPort()` passed as `workerData.startggPort` (and in `transferList`). Its `startggFetch` then forwards each request over that port to the main thread's limiter. See the `addTournament` handler in `main.js`.
-- Importing a tournament fetches the event metadata first, then fetches every sets page and entrants page in parallel. DQ'd sets and sets with missing entrants are skipped.
+- Importing an event starts with one request for the event's details plus the first page of sets and of entrants (`getEventFirstPage`). A small event needs nothing more. Otherwise every page of that list is fetched again at full size, in parallel. Everything is fetched before anything is written, and a page that still fails after retries fails the whole import, so a failed event leaves nothing stored. DQ'd sets and sets with missing entrants are skipped.
+- start.gg refuses requests that could return more than 1000 objects, counted as perPage × objects per node. A set node costs 8 and an entrant node 6, which is why sets ask only for entrant ids: player details come from the entrants pages. Adding a field to `SET_FIELDS` or `ENTRANT_FIELDS` in `startgg.js` changes the cost; recheck the page sizes and `FIRST_*_PAGE_SIZE` if you do (an oversized request fails with `actual: <count>` in the message).
+- Bulk import (`addEvents`) skips events already in the database and queues the rest through the same queue. `bulkProgress` reports a batch's progress and failures, which the renderer shows as one task.
 
 **Renderer (`src/renderer/`)**
 - Plain HTML with jQuery; no bundler or framework. `index.js` builds the tabs, tables and pagination. `tasks.js` drives the task/notification panel (functions named `create*/complete*/error*Task`). `autocomplete.js` handles player search for merging.

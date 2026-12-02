@@ -1,6 +1,7 @@
-const { app, BrowserWindow, ipcMain, session } = require('electron')
+const { app, BrowserWindow, ipcMain, session, dialog } = require('electron')
 
 const path = require("path")
+const fs = require("fs/promises")
 require('dotenv').config();
 
 const utils = require("./utils.js");
@@ -187,8 +188,10 @@ const runNextImports = () => {
     updateQueuePositions()
 }
 
-// Adding an event that is already queued or running returns the existing import.
-ipcMain.handle('addTournament', (invokeEvent, id) => {
+// Queues an event's import. Adding an event that is already queued or running returns
+// the existing import. Resolves with the worker's last message ({ error, completed, reason }).
+const queueImport = (id) => {
+    id = String(id)
     if (!importJobs[id]) {
         importJobs[id] = new Promise((resolve, reject) => {
             importQueue.push({ id, resolve, reject })
@@ -197,6 +200,77 @@ ipcMain.handle('addTournament', (invokeEvent, id) => {
         runNextImports()
     }
     return importJobs[id]
+}
+
+ipcMain.handle('addTournament', (invokeEvent, id) => queueImport(id))
+
+/* Bulk import: queues a list of event ids. Events already in the database are
+   skipped, so running the same list again only imports what's missing. Progress is
+   kept per batch in bulkImports[batchId] and read with bulkProgress. */
+const bulkImports = {}
+let nextBatchId = 1
+
+ipcMain.handle('addEvents', async (invokeEvent, ids) => {
+    const unique = [...new Set((ids || []).map(String))]
+    const imported = await database.getImportedEventIds(unique)
+    const toImport = unique.filter((id) => !imported.includes(id))
+    const batchId = nextBatchId++
+    const batch = { ids: toImport, skipped: imported.length, done: 0, failed: [] }
+    bulkImports[batchId] = batch
+    logging.output(`Bulk import ${batchId}: ${toImport.length} events queued, ${imported.length} already imported`)
+    for (const id of toImport) {
+        queueImport(id)
+            .then((result) => {
+                if (result?.error) {
+                    batch.failed.push({ id, name: result.name, reason: result.reason || "Import failed" })
+                }
+            }, (e) => {
+                batch.failed.push({ id, reason: `Import worker stopped (code ${e?.code})` })
+            })
+            .finally(() => {
+                batch.done++
+                if (batch.done === batch.ids.length) {
+                    logging.output(`Bulk import ${batchId} finished: ${batch.done - batch.failed.length} added, ${batch.failed.length} failed`)
+                }
+            })
+    }
+    return { batchId, queued: toImport.length, skipped: imported.length }
+})
+
+// { total, done, skipped, failed: [{ id, name, reason }], current: { id, progress } or null }
+ipcMain.handle('bulkProgress', (invokeEvent, batchId) => {
+    const batch = bulkImports[batchId]
+    if (!batch) {
+        return null
+    }
+    // The batch's running import, if one is; the queue runs them in list order
+    const currentId = batch.ids.find((id) => importJobs[id] && !global.events[id]?.queued)
+    return {
+        total: batch.ids.length,
+        done: batch.done,
+        skipped: batch.skipped,
+        failed: batch.failed,
+        current: currentId ? { id: currentId, progress: global.events[currentId] || {} } : null
+    }
+})
+
+// Lets the user pick a .csv file and returns its text, or null if they cancel
+ipcMain.handle('openCsv', async (invokeEvent) => {
+    const window = BrowserWindow.fromWebContents(invokeEvent.sender)
+    const { canceled, filePaths } = await dialog.showOpenDialog(window, {
+        title: "Open event ids",
+        filters: [{ name: "CSV files", extensions: ["csv", "txt"] }, { name: "All files", extensions: ["*"] }],
+        properties: ["openFile"]
+    })
+    if (canceled || filePaths.length === 0) {
+        return null
+    }
+    try {
+        return await fs.readFile(filePaths[0], "utf8")
+    } catch (e) {
+        logging.outputError(`Error reading ${filePaths[0]} - ${e}`)
+        return { error: String(e?.message || e) }
+    }
 })
 
 const runImportWorker = (id) => {

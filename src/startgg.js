@@ -11,8 +11,6 @@ const logging = require("./logging.js");
 
 const STARTGG_URL = 'https://api.start.gg/gql/alpha'
 
-const STATEARRAY = "[3]"
-
 global.sggFetchTimestamp = 0
 
 // Waits before each retry of a failed request. A request is tried once, then
@@ -38,27 +36,74 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
    of time, and priority only reorders jobs that aren't committed yet. With 3, a
    PRIORITY_HIGH request waits at most ~2.4s, and the full rate holds as long as
    responses take under ~2.4s. */
+const MIN_TIME_MS = 800
 const startggLimiter = isMainThread ? new Bottleneck({
-	minTime: 800,
+	minTime: MIN_TIME_MS,
 	maxConcurrent: 3
 }) : null
 
-const send = (body, priority) => startggLimiter.schedule({ priority }, () => fetch(STARTGG_URL, {
-	method: 'POST',
-	headers: {
-		'Authorization': 'Bearer ' + global.config.startggApiKey,
-		'Content-Type': 'application/json',
-	},
-	body: JSON.stringify(body),
-	signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-}))
+/* Rate limiting (HTTP 429). The 800ms spacing keeps the app under the cap, so a 429
+   means something else is using the same API key, or start.gg's limit changed.
+   Measured in Dec 2026: the 81st request in 60s gets a 429 with no Retry-After or
+   rate-limit headers, the block lasts until the oldest request in the window is 60s
+   old, and the refused requests don't seem to count. So on a 429 every request
+   pauses for a full window (RATE_LIMIT_PAUSE_MS), which clears it of the app's own
+   requests. A request is retried after at most RATE_LIMIT_RETRIES pauses, then
+   fails, so a key that stays blocked fails imports instead of stalling them. */
+const RATE_LIMIT_PAUSE_MS = 60 * 1000
+const RATE_LIMIT_RETRIES = 3
+let pausedUntil = 0
+let lastSendAt = 0
 
-// Main thread: sends the request through the limiter. Network errors, timeouts, rate
-// limiting (429) and server errors (5xx) are retried with backoff, each attempt going
+/* Waits out a rate-limit pause, then for this request's turn: requests are sent at
+   least MIN_TIME_MS apart. Bottleneck spaces when jobs start, but the jobs that
+   waited through a pause would all end it at once, and without this they'd reach
+   start.gg together. */
+const waitForTurn = async () => {
+	if (Date.now() < pausedUntil) {
+		await sleep(pausedUntil - Date.now())
+	}
+	const slot = Math.max(lastSendAt + MIN_TIME_MS, Date.now())
+	lastSendAt = slot
+	if (slot > Date.now()) {
+		await sleep(slot - Date.now())
+	}
+	// A 429 while this request waited started another pause
+	if (Date.now() < pausedUntil) {
+		return waitForTurn()
+	}
+}
+
+// Starts a pause unless one is running. Requests already in flight when start.gg
+// started refusing get a 429 too; they don't extend the pause.
+const pauseForRateLimit = (message) => {
+	if (Date.now() < pausedUntil) return
+	pausedUntil = Date.now() + RATE_LIMIT_PAUSE_MS
+	logging.output(`start.gg rate limit hit (${message || "no message"}), pausing all requests for ${RATE_LIMIT_PAUSE_MS / 1000}s`)
+}
+
+const send = (body, priority) => startggLimiter.schedule({ priority }, async () => {
+	await waitForTurn()
+	return fetch(STARTGG_URL, {
+		method: 'POST',
+		headers: {
+			'Authorization': 'Bearer ' + global.config.startggApiKey,
+			'Content-Type': 'application/json',
+		},
+		body: JSON.stringify(body),
+		signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+	})
+})
+
+// Main thread: sends the request through the limiter. A 429 pauses every request (see
+// above) and is retried up to RATE_LIMIT_RETRIES times. Network errors, timeouts and
+// server errors (5xx) are retried after each of RETRY_DELAYS_MS. Each attempt goes
 // through the limiter again. After the last retry the error is thrown, or the failed
 // response's body is returned.
 const fetchInMainThread = async (body, priority = exports.PRIORITY_DEFAULT) => {
-	for (let attempt = 0; ; attempt++) {
+	let errorRetries = 0
+	let rateLimitRetries = 0
+	for (;;) {
 		let response = null
 		let result = null
 		let error = null
@@ -69,14 +114,25 @@ const fetchInMainThread = async (body, priority = exports.PRIORITY_DEFAULT) => {
 		} catch (err) {
 			error = err
 		}
-		const retryable = error !== null || response.status === 429 || response.status >= 500
-		if (!retryable || attempt >= RETRY_DELAYS_MS.length) {
+
+		if (response?.status === 429) {
+			if (rateLimitRetries >= RATE_LIMIT_RETRIES) {
+				logging.outputError(`start.gg request still rate limited after ${RATE_LIMIT_RETRIES} pauses, giving up`)
+				return result || { success: false, message: "Rate limit exceeded" }
+			}
+			rateLimitRetries++
+			pauseForRateLimit(result?.message)
+			continue
+		}
+
+		const retryable = error !== null || response.status >= 500
+		if (!retryable || errorRetries >= RETRY_DELAYS_MS.length) {
 			if (error) throw error
 			return result
 		}
-		const delay = RETRY_DELAYS_MS[attempt]
+		const delay = RETRY_DELAYS_MS[errorRetries++]
 		const cause = response && !response.ok ? `HTTP ${response.status}` : error.message
-		logging.output(`start.gg request failed (${cause}), retrying in ${delay / 1000}s (retry ${attempt + 1}/${RETRY_DELAYS_MS.length})`)
+		logging.output(`start.gg request failed (${cause}), retrying in ${delay / 1000}s (retry ${errorRetries}/${RETRY_DELAYS_MS.length})`)
 		await sleep(delay)
 	}
 }
@@ -180,111 +236,130 @@ exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) 
 	}
 });
 
-exports.getEventData = (eventId) => new Promise((resolve, reject) => {
-	this.startggFetch({
-			query: `
-				query EventMatches($eventId: ID!){
-					event(id: $eventId){
-						name
-						type
-						teamRosterSize {
-							maxPlayers
-						}
-						entrants{
-							pageInfo {
-								total
-							}
-						}
-						sets {
-							pageInfo {
-								total
-								totalPages
-							}
-						}
-						numEntrants
-						tournament {
-							name
-							slug
-							endAt
-						}
-						updatedAt
-					}
-				}
-			`,
-			variables: {
-				eventId: eventId
-			},
-		})
-		.then((result) => {
-			resolve(result.data.event)
-		})
-		.catch(reject);
-});
+/* Event import queries.
+   start.gg refuses a request that could return more than 1000 objects. It counts
+   perPage × the objects in one node, whether or not the page is full. Measured costs:
+   a set node is 8 objects and an entrant node 6, so the largest pages that fit are
+   124 sets and 166 entrants. Sets carry only entrant ids: the players' details come
+   from the entrants pages, which list every entrant of the event. */
+const SET_FIELDS = `
+	id
+	fullRoundText
+	phaseGroup { phase { name } }
+	slots { entrant { id } }
+	displayScore
+	completedAt
+	winnerId`
+const ENTRANT_FIELDS = `
+	id
+	name
+	isDisqualified
+	participants {
+		gamerTag
+		contactInfo { country }
+		user { discriminator location { country } }
+	}
+	standing { placement }`
+// Completed (state 3) sets that have entrants
+const SETS_ARGS = `sortType: MAGIC, filters: { hideEmpty: true, state: [3] }`
 
-exports.getEventSetsPage = (eventId, page) => new Promise((resolve, reject) => {
-	this.startggFetch({
-			query: `
-				query EventMatches($eventId: ID!, $page: Int!, $perPage: Int!){
-					event(id: $eventId){
-						sets(
-							page: $page
-							perPage: $perPage
-							sortType: MAGIC
-							filters: {
-								hideEmpty: ${true}
-								state: ${STATEARRAY}
-							}
-						) {
-							nodes {
-								id
-								fullRoundText
-								phaseGroup {
-									bracketType
-									displayIdentifier
-									phase {
-										name
-									}
-								}
-								slots {
-									entrant {
-										id
-										name
-										participants {
-											gamerTag
-											contactInfo {
-												country
-											}
-											user {
-												discriminator
-												location {
-													country
-												}
-											}
-										}
-									}
-								}
-								displayScore
-								completedAt
-								winnerId
-							}
-						}
+// Page sizes when config.json doesn't set them, a little under the largest that fit
+exports.DEFAULT_SETS_PAGE_SIZE = 120
+exports.DEFAULT_ENTRANTS_PAGE_SIZE = 160
+// The first request holds the event's details and both first pages, which have to
+// share the 1000 objects: 60 × 8 + 80 × 6 = 960, plus the event's own objects.
+exports.FIRST_SETS_PAGE_SIZE = 60
+exports.FIRST_ENTRANTS_PAGE_SIZE = 80
+
+// Page sizes from the config (whose values are strings), falling back to the defaults
+exports.pageSizes = (config) => {
+	const size = (value, fallback) => {
+		const n = parseInt(value, 10)
+		return n > 0 ? n : fallback
+	}
+	return {
+		sets: size(config?.startggSetsPageSize, exports.DEFAULT_SETS_PAGE_SIZE),
+		entrants: size(config?.startggEntrantsPageSize, exports.DEFAULT_ENTRANTS_PAGE_SIZE),
+	}
+}
+
+// The event from a response, or an error with start.gg's reason when there is none
+const eventFrom = (result, eventId) => {
+	const event = result?.data?.event
+	if (!event) {
+		const reason = result?.errors?.[0]?.message || result?.message || "no event returned"
+		throw new Error(`start.gg: ${reason} (event ${eventId})`)
+	}
+	return event
+}
+
+/* The event's details plus the first page of its sets and of its entrants, in one
+   request: a small event needs no other. Each list's pageInfo.total counts the nodes
+   its query matches, so it says whether more pages are needed. Rejects if the
+   request fails or start.gg returns no event.
+   The cost also grows with the participants per entrant, so a team event can go over
+   the limit here: getEventInfo tells whether that's the reason. */
+exports.getEventFirstPage = async (eventId, setsPerPage, entrantsPerPage) => {
+	const result = await this.startggFetch({
+		query: `
+			query EventFirstPage($eventId: ID!, $setsPerPage: Int!, $entrantsPerPage: Int!) {
+				event(id: $eventId) {
+					name
+					type
+					teamRosterSize { maxPlayers }
+					numEntrants
+					tournament { name slug endAt }
+					sets(page: 1, perPage: $setsPerPage, ${SETS_ARGS}) {
+						pageInfo { total }
+						nodes { ${SET_FIELDS} }
+					}
+					entrants(query: { page: 1, perPage: $entrantsPerPage }) {
+						pageInfo { total }
+						nodes { ${ENTRANT_FIELDS} }
 					}
 				}
-			`,
-			variables: {
-				eventId: eventId,
-				page: page,
-				perPage: global.config.startggPageSize
-			},
-		})
-		.then((result) => {
-			resolve(result)
-		})
-		.catch((e) => {
-			logging.outputError(e)
-			resolve()
-		})
-});
+			}
+		`,
+		variables: { eventId, setsPerPage, entrantsPerPage },
+	})
+	return eventFrom(result, eventId)
+}
+
+// Only the event's name and the fields isSinglesEvent needs
+exports.getEventInfo = async (eventId) => {
+	const result = await this.startggFetch({
+		query: `
+			query EventInfo($eventId: ID!) {
+				event(id: $eventId) {
+					name
+					type
+					teamRosterSize { maxPlayers }
+					tournament { name }
+				}
+			}
+		`,
+		variables: { eventId },
+	})
+	return eventFrom(result, eventId)
+}
+
+// One page of an event's completed sets. Rejects if the page can't be fetched, so an
+// import never silently misses sets.
+exports.getEventSetsPage = async (eventId, page, perPage) => {
+	const result = await this.startggFetch({
+		query: `
+			query EventSets($eventId: ID!, $page: Int!, $perPage: Int!) {
+				event(id: $eventId) {
+					sets(page: $page, perPage: $perPage, ${SETS_ARGS}) {
+						nodes { ${SET_FIELDS} }
+					}
+				}
+			}
+		`,
+		variables: { eventId, page, perPage },
+	})
+	return eventFrom(result, eventId).sets.nodes
+}
 
 exports.getSet = (setId) => new Promise((resolve, reject) => {
 	this.startggFetch({
@@ -332,44 +407,19 @@ exports.getSet = (setId) => new Promise((resolve, reject) => {
 		.catch(reject);
 });
 
-exports.getEventAttendeePage = (eventId, page) => new Promise((resolve, reject) => {
-	this.startggFetch({
-			query: `
-				query EventMatches($eventId: ID!, $page: Int!, $perPage: Int!){
-					event(id: $eventId){
-						entrants(query:{page: $page, perPage: $perPage}) {
-							nodes {
-								id
-								name
-								isDisqualified
-								participants{
-									gamerTag
-									user {
-										discriminator
-										location {
-											country
-										}
-									}
-								}
-								standing {
-									placement
-								}
-							}
-						}
+// One page of an event's entrants. Rejects if the page can't be fetched.
+exports.getEventEntrantsPage = async (eventId, page, perPage) => {
+	const result = await this.startggFetch({
+		query: `
+			query EventEntrants($eventId: ID!, $page: Int!, $perPage: Int!) {
+				event(id: $eventId) {
+					entrants(query: { page: $page, perPage: $perPage }) {
+						nodes { ${ENTRANT_FIELDS} }
 					}
 				}
-			`,
-			variables: {
-				eventId: eventId,
-				page: page,
-				perPage: global.config.startggPageSize
-			},
-		})
-		.then((result) => {
-			resolve(result)
-		})
-		.catch((e) => {
-			logging.outputError(e)
-			resolve()
-		})
-});
+			}
+		`,
+		variables: { eventId, page, perPage },
+	})
+	return eventFrom(result, eventId).entrants.nodes
+}

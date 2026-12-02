@@ -208,14 +208,41 @@ $(document).ready(function () {
         $("#events").hide()
     })
     $("#bulk-add-tournaments").click(function () {
-        $("#fullscreen-wrapper").css("display", "flex")
-        $("#bulk-add-tournaments-form").css("display", "flex")
-        $("#interface").css("opacity", "0.25")
-
-        $("#api-warning").hide()
-        $("#slug-warning").hide()
-        $("#tournament-wrapper").hide()
-        $("#events").hide()
+        openBulkAddDialog()
+    })
+    $("#bulk-open-csv").click(function () {
+        window.electron.openCsv().then((text) => {
+            if (text === null) {
+                return
+            }
+            if (text?.error) {
+                showBulkWarning(`Couldn't read the file: ${text.error}`)
+                return
+            }
+            let column = eventIdColumn(text)
+            $("#bulk-event-ids").val(column ? column.ids.join("\n") : text)
+            column ? showBulkWarning(`Loaded the '${column.name}' column (${column.ids.length} ids)`, true) : showBulkWarning(null)
+        })
+    })
+    $("#bulk-import-button").click(function () {
+        let { ids, invalid } = parseEventIds($("#bulk-event-ids").val())
+        if (invalid.length) {
+            let shown = invalid.slice(0, 5).join(", ") + (invalid.length > 5 ? `, and ${invalid.length - 5} more` : "")
+            showBulkWarning(`Not event ids: ${shown}. Remove them and try again.`)
+            return
+        }
+        if (ids.length === 0) {
+            showBulkWarning("Enter at least one event id")
+            return
+        }
+        closeDialog()
+        startBulkImport(ids)
+    })
+    // Opens the bulk dialog with the failed events filled in. Stops the click from
+    // also clearing the task.
+    $("body").on("click", "button.bulk-retry", function (el) {
+        el.stopPropagation()
+        openBulkAddDialog($(this).attr("event-ids"))
     })
     $("#merge-players").click(function () {
         getDBAutocomplete()
@@ -257,28 +284,7 @@ $(document).ready(function () {
         if (id && !$(this).prop("disabled")) {
             // The dialog stays open so more of the tournament's events can be added
             $(this).text("Queued").prop("disabled", true)
-            $(`#ip-${id}`).remove()
-            $("#in-progress-tasks").append(createAddTournamentTask(id, $(this).attr("task-name") || "Add tournament"))
-            var refreshInterval = setInterval(() => {
-                window.electron.tournamentProgress(id).then((resp) => {
-                    updateAddTournamentTask(id, resp)
-                })
-            }, 500)
-            window.electron.addTournament(id)
-                .then((resp) => {
-                    if (resp.error) {
-                        errorAddTournamentTask(id, resp.reason)
-                    } else {
-                        updateAddTournamentTask(id, resp, true)
-                    }
-                    clearInterval(refreshInterval)
-                })
-                .catch((e) => {
-                    console.error("Error in addTournament")
-                    console.error(e)
-                    errorAddTournamentTask(id)
-                    clearInterval(refreshInterval)
-                })
+            queueEventImport(id, $(this).attr("task-name") || "Add tournament")
         }
     });
     /* ALERT EXIT HANDLER */
@@ -295,6 +301,132 @@ $(document).ready(function () {
     $("#show-tournaments").click()
     autocompleteListneners()
 })
+
+// Queues one event's import, with its own task in the task panel
+function queueEventImport(id, taskName) {
+    $(`#ip-${id}`).remove()
+    $("#in-progress-tasks").append(createAddTournamentTask(id, taskName))
+    var refreshInterval = setInterval(() => {
+        window.electron.tournamentProgress(id).then((resp) => {
+            updateAddTournamentTask(id, resp)
+        })
+    }, 500)
+    window.electron.addTournament(id)
+        .then((resp) => {
+            if (resp.error) {
+                errorAddTournamentTask(id, resp.reason)
+            } else {
+                updateAddTournamentTask(id, resp, true)
+            }
+            clearInterval(refreshInterval)
+        })
+        .catch((e) => {
+            console.error("Error in addTournament")
+            console.error(e)
+            errorAddTournamentTask(id)
+            clearInterval(refreshInterval)
+        })
+}
+
+/* BULK ADD EVENTS */
+
+// ids: optional text to put in the box, replacing what's there
+function openBulkAddDialog(ids) {
+    $("#fullscreen-wrapper").css("display", "flex")
+    $("#bulk-add-tournaments-form").css("display", "flex")
+    $("#interface").css("opacity", "0.25")
+    if (ids !== undefined) {
+        $("#bulk-event-ids").val(ids)
+    }
+    showBulkWarning(null)
+    $("#bulk-event-ids").focus()
+}
+
+function closeDialog() {
+    $("#fullscreen-wrapper").hide()
+    $("#interface").css("opacity", "1")
+    $("#fullscreen-wrapper>div").hide()
+}
+
+// text: null hides the message. note: shown as information rather than an error.
+function showBulkWarning(text, note = false) {
+    $("#bulk-warning").text(text || "").toggleClass("note", note).toggle(Boolean(text))
+}
+
+// Event ids separated by commas or new lines (any whitespace too). Duplicates are
+// dropped. invalid: the entries that aren't whole numbers.
+function parseEventIds(text) {
+    let ids = []
+    let invalid = []
+    for (let token of String(text).split(/[\s,]+/)) {
+        token = token.replace(/^["']|["']$/g, "")
+        if (token === "") {
+            continue
+        }
+        if (/^\d+$/.test(token)) {
+            ids.includes(token) || ids.push(token)
+        } else {
+            invalid.push(token)
+        }
+    }
+    return { ids, invalid }
+}
+
+/* If a CSV's first row is a header naming an event id column (eventId, event_id,
+   "Event ID", event...), returns { name, ids } with that column's values, so a file
+   that also lists tournament ids doesn't queue those as events. Otherwise null. */
+function eventIdColumn(text) {
+    let lines = String(text).split(/\r?\n/).filter((line) => line.trim() !== "")
+    if (lines.length < 2) {
+        return null
+    }
+    let unquote = (cell) => cell.trim().replace(/^["']|["']$/g, "").trim()
+    let header = lines[0].split(",").map(unquote)
+    let index = header.findIndex((name) => /^event([\s_-]*id)?$/i.test(name))
+    if (index === -1) {
+        return null
+    }
+    let ids = lines.slice(1)
+        .map((line) => unquote(line.split(",")[index] || ""))
+        .filter((cell) => cell !== "")
+    return { name: header[index], ids }
+}
+
+// Queues the events as one batch with a single task, and follows it until every event is done
+function startBulkImport(ids) {
+    window.electron.addEvents(ids)
+        .then(({ batchId, queued, skipped }) => {
+            $("#in-progress-tasks").append(createBulkImportTask(batchId, queued, skipped))
+            let lastDone = 0
+            let poll = () => window.electron.bulkProgress(batchId).then((progress) => {
+                if (!progress) {
+                    clearInterval(refreshInterval)
+                    errorBulkImportTask(batchId, "Bulk import not found")
+                    return
+                }
+                if (progress.done >= progress.total) {
+                    clearInterval(refreshInterval)
+                    completeBulkImportTask(batchId, progress)
+                    return
+                }
+                updateBulkImportTask(batchId, progress)
+                // Show newly imported events as they finish
+                if (progress.done > lastDone) {
+                    lastDone = progress.done
+                    refreshTab()
+                }
+            })
+            var refreshInterval = setInterval(poll, 1000)
+            poll()
+        })
+        .catch((e) => {
+            console.error("Error in addEvents")
+            console.error(e)
+            let key = `start-${Date.now()}`
+            $("#in-progress-tasks").append(createBulkImportTask(key, ids.length, 0))
+            errorBulkImportTask(key)
+        })
+}
 
 function loadStartggTournament(slug) {
     window.electron.getTournamentEvents(slug)

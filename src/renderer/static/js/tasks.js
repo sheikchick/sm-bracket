@@ -75,6 +75,88 @@ function errorAddTournamentTask(tournamentSlug, reason) {
     refreshTab()
 }
 
+/* BULK IMPORT: one task for a whole list of events */
+function createBulkImportTask(batchId, queued, skipped) {
+    let task = $(`<div class="in-progress-task" id="ip-bulk-${batchId}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
+                <span class="task-name">Task - Bulk Add Events</span>
+                <span class="task-string"></span>
+                <span class="bulk-current"></span>
+                <div class="events progress-bar-background">
+                    <div class="progress-bar-label">
+                        <span class="tag">Events</span>
+                        <span class="count">0/${queued}</span>
+                        <span class="percent">0%</span>
+                    </div>
+                    <div class="events progress-bar"></div>
+                </div>
+                <div class="bulk-failed"></div>
+                <button class="bulk-retry">Retry failed events</button>
+            </div>`)
+    task.children(".task-string").text(`${queued} queued` + (skipped ? `, ${skipped} already imported` : ""))
+    return task
+}
+
+// progress: what bulkProgress returns
+function updateBulkImportTask(batchId, progress) {
+    let task = $(`#ip-bulk-${batchId}`)
+    if (!progress || task.attr("completed")) {
+        return
+    }
+    let percent = Math.round((progress.done / progress.total) * 100) || 0
+    task.find(".events>.progress-bar-label>.count").text(`${progress.done}/${progress.total}`)
+    task.find(".events>.progress-bar-label>.percent").text(`${percent}%`)
+    task.find(".events.progress-bar").css({ width: `${percent}%` })
+
+    let failed = progress.failed.length
+    task.children(".task-string").text(`${progress.done - failed} added` + (failed ? `, ${failed} failed` : "")
+        + ` of ${progress.total}` + (progress.skipped ? `, ${progress.skipped} already imported` : ""))
+
+    let current = progress.current
+    if (current) {
+        let p = current.progress || {}
+        let detail = p.sets?.max ? ` - sets ${p.sets.current}/${p.sets.max}, entrants ${p.attendees.current}/${p.attendees.max}` : ""
+        task.children(".bulk-current").text(`${p.name || `Event ${current.id}`}${detail}`)
+    } else {
+        task.children(".bulk-current").text("")
+    }
+}
+
+// Shows the result. If events failed, lists them with the reasons and offers to retry them.
+function completeBulkImportTask(batchId, progress) {
+    let task = $(`#ip-bulk-${batchId}`)
+    let failed = progress?.failed || []
+    task.attr({ completed: true })
+    task.addClass(failed.length ? "error" : "completed")
+    task.children(".task-name").text(failed.length ? `Completed with errors - Bulk Add Events` : `Completed Task - Bulk Add Events`)
+    task.children(".bulk-current").text("")
+    task.children(".progress-bar-background").hide()
+    if (progress) {
+        task.children(".task-string").text(`${progress.total - failed.length} added` + (failed.length ? `, ${failed.length} failed` : "")
+            + (progress.skipped ? `, ${progress.skipped} already imported` : ""))
+    }
+    if (failed.length) {
+        let list = task.children(".bulk-failed").empty().show()
+        for (let f of failed) {
+            list.append($("<div></div>").text(`${f.id}${f.name ? ` (${f.name})` : ""}: ${f.reason}`))
+        }
+        task.children(".bulk-retry").attr("event-ids", failed.map((f) => f.id).join("\n")).show()
+    }
+    refreshTab()
+}
+
+function errorBulkImportTask(batchId, reason) {
+    let task = $(`#ip-bulk-${batchId}`)
+    task.attr({ completed: true })
+    task.addClass("error")
+    task.children(".task-name").text(`Error in Task - Bulk Add Events`)
+    task.children(".task-string").text(reason || "Error starting the bulk import")
+    task.children(".bulk-current").text("")
+    task.children(".progress-bar-background").hide()
+}
+
 // Task element ids can't hold every character a slug or event id might, so keep only the safe ones
 function deleteTaskKey(kind, id) {
     return `delete-${kind}-${String(id).replace(/[^A-Za-z0-9_-]/g, "_")}`
