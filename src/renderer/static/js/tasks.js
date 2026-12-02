@@ -25,6 +25,15 @@ function createAddTournamentTask(tournamentSlug, tournamentName) {
 }
 
 function updateAddTournamentTask(tournamentSlug, progress, completed = false) {
+    // A progress poll can still answer after the task has finished; ignore it
+    if (!completed && $(`#ip-${tournamentSlug}`).attr("completed")) {
+        return
+    }
+    if (!completed) {
+        $(`#ip-${tournamentSlug}>.task-name`).text(progress?.queued
+            ? `Queued Task - Add Tournament (#${progress.queued} in queue)`
+            : `Task - Add Tournament`)
+    }
     let attendeesMax = progress?.["attendees"]?.["max"] || 0
     let setsMax = progress?.["sets"]?.["max"] || 0
 

@@ -127,7 +127,51 @@ ipcMain.handle('mergePlayer', async (invokeEvent, mainSlug, mergedSlug) => {
 
 //Workers
 
-ipcMain.handle('addTournament', async (invokeEvent, id) => {
+/* Tournament imports are queued and run one at a time. start.gg's rate limit caps
+   the total speed anyway, so running imports in parallel only makes every import
+   finish late, with more workers writing to the DB at once. While an event waits,
+   global.events[id] is { queued: <position, from 1> }, which tournamentProgress
+   returns to the renderer. */
+const MAX_CONCURRENT_IMPORTS = 1
+const importQueue = []      // jobs waiting: { id, resolve, reject }
+const importJobs = {}       // event id -> promise, for every queued or running import
+let runningImports = 0
+
+const updateQueuePositions = () => {
+    importQueue.forEach((job, i) => {
+        global.events[job.id] = { queued: i + 1 }
+    })
+}
+
+const runNextImports = () => {
+    while (runningImports < MAX_CONCURRENT_IMPORTS && importQueue.length > 0) {
+        const job = importQueue.shift()
+        runningImports++
+        global.events[job.id] = {}
+        runImportWorker(job.id)
+            .then(job.resolve, job.reject)
+            .finally(() => {
+                runningImports--
+                delete importJobs[job.id]
+                runNextImports()
+            })
+    }
+    updateQueuePositions()
+}
+
+// Adding an event that is already queued or running returns the existing import.
+ipcMain.handle('addTournament', (invokeEvent, id) => {
+    if (!importJobs[id]) {
+        importJobs[id] = new Promise((resolve, reject) => {
+            importQueue.push({ id, resolve, reject })
+        })
+        logging.output(`Queued event ${id} for import (${importQueue.length} waiting, ${runningImports} running)`)
+        runNextImports()
+    }
+    return importJobs[id]
+})
+
+const runImportWorker = (id) => {
     return new Promise((resolve, reject) => {
         // The worker's start.gg requests are sent through this thread's shared limiter (see startgg.js)
         const startggPort = startgg.createWorkerPort()
@@ -160,10 +204,14 @@ ipcMain.handle('addTournament', async (invokeEvent, id) => {
         worker.on('exit', (code) => {
             if (code !== 0)
                 reject({ code: code });
+            // Settles the promise if the worker exited without reporting completion,
+            // so the import queue can't stall (no effect if already settled)
+            global.events[id] = {}
+            resolve({ error: true, completed: true })
             logging.output("addTournament worker exited")
         });
     });
-})
+}
 
 ipcMain.handle('exportH2H', async (invokeEvent, startDate, endDate, yBound, xBound) => {
     return new Promise((resolve, reject) => {

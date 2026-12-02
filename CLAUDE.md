@@ -39,6 +39,7 @@ Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum 
 - `src/main.js` (Electron main) reads the config, calls `initDB`, creates the window, and registers all `ipcMain.handle` channels.
 - `src/preload.js` exposes those channels to the renderer as `window.electron.*` via `contextBridge`. To add a feature, add the handler in `main.js`, expose it in `preload.js`, then call it from the renderer.
 - Long-running jobs run in `worker_threads`: `dbAddTournament.js`, `dbExportH2H.js` and `dbCalculateGlicko.js`. Each worker gets `config` through `workerData`, recomputes `global.rootPath` and opens its **own** better-sqlite3 connection with `initDB`. Workers send `{error, completed, ...}` messages. For add-tournament, intermediate progress messages are stored in `global.events[id]`, and the renderer polls them through the `tournamentProgress` channel.
+- Tournament imports go through a queue in `main.js` and run one at a time (`MAX_CONCURRENT_IMPORTS`). While an event waits, `global.events[id]` is `{ queued: <position> }`. Adding an event that is already queued or running returns the existing import. Batch imports should add events to this queue rather than spawning workers directly.
 
 **Data layer (`src/database.js`)**
 - The module holds a single `db` handle and uses the synchronous better-sqlite3 API. Every exported function is still wrapped in a Promise. Many functions resolve, rather than reject, with the error, so callers often can't tell that something failed.
