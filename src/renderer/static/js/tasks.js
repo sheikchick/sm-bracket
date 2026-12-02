@@ -31,7 +31,7 @@ function updateAddTournamentTask(tournamentSlug, progress, completed = false) {
     }
     if (!completed) {
         $(`#ip-${tournamentSlug}>.task-name`).text(progress?.queued
-            ? `Queued Task - Add Tournament (#${progress.queued} in queue)`
+            ? `Queued #${progress.queued} - Add Tournament`
             : `Task - Add Tournament`)
     }
     let attendeesMax = progress?.["attendees"]?.["max"] || 0
