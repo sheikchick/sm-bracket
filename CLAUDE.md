@@ -43,11 +43,13 @@ Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum 
 
 **Data layer (`src/database.js`)**
 - The module holds a single `db` handle and uses the synchronous better-sqlite3 API. Every exported function is still wrapped in a Promise. Many functions resolve, rather than reject, with the error, so callers often can't tell that something failed.
-- Tables: `Player`, `NameAlias`, `SlugAlias`, `Tournament`, `Match`, `TournamentPlacing`.
+- Tables: `Player`, `NameAlias`, `SlugAlias`, `Tournament`, `Event`, `Match`, `TournamentPlacing`.
+- A tournament holds one or more imported start.gg events. `Event.id` is the start.gg event id (stored as TEXT). `Match` and `TournamentPlacing` rows carry both `tournamentSlug` and `eventId`; placings are keyed by `(playerSlug, eventId)`. Deleting a tournament's last event deletes the tournament.
+- Databases from before events were tracked are migrated in `initDB` (`migrateToEvents`): each tournament gets a stand-in event with id `legacy-<tournament slug>`. Re-importing the real event moves its sets over (`addMatch` upserts on `matchId`), and `removeEmptyLegacyEvent` then deletes the stand-in.
 - Player identity is the start.gg user `discriminator` (8 chars). Entrants with no user account get a synthetic slug: the entrant id in hex, padded to 9 chars so it can't collide with a real discriminator.
 - Player merging: `mergePlayer` records `mappedSlug → mainSlug` in `SlugAlias` and rewrites the `Match`, `TournamentPlacing` and `NameAlias` rows to the main slug. Every insert path runs slugs through `getSlugAlias`, so later imports land on the merged player.
 - `exportH2H` includes only players with `rating > 0`, so Glicko must be calculated before exporting. `xBound`/`yBound` limit the matrix to the first N players in rating order. Dates are Unix seconds; the renderer passes milliseconds and `main.js` divides by 1000.
-- `dbCalculateGlicko.js` resets all ratings, then replays matches one tournament at a time, in tournament order, through the `glicko2` library. Each tournament is one rating period.
+- `dbCalculateGlicko.js` resets all ratings, then replays matches one tournament at a time, in tournament order, through the `glicko2` library. Each tournament (all of its events together) is one rating period.
 
 **start.gg (`src/startgg.js`)**
 - Every request goes through `startggFetch`, which resolves with the parsed JSON. In the main thread it sends requests through a single Bottleneck limiter and retries network errors, 30s timeouts, 429s and 5xx responses with backoff. The limiter starts requests at least 800ms apart, because start.gg's cap of 80 per 60s is a rolling window; don't switch it to a per-minute reservoir. Pass `PRIORITY_HIGH` for requests the user is waiting on in the UI, so they skip ahead of queued imports.

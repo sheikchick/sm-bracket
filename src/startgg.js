@@ -128,6 +128,12 @@ exports.createWorkerPort = () => {
 	return port2
 }
 
+/* Only 1v1 events can be imported: the import reads one player per entrant. Event.type
+   1 means each entrant is a single participant (the values aren't in the schema), and
+   teamRosterSize is checked too in case a team event is marked type 1. The event needs
+   the type and teamRosterSize { maxPlayers } fields. */
+exports.isSinglesEvent = (event) => event?.type === 1 && !(event?.teamRosterSize?.maxPlayers > 1)
+
 exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) => {
 	if (global.config.startggApiKey) {
 		this.startggFetch({
@@ -180,6 +186,10 @@ exports.getEventData = (eventId) => new Promise((resolve, reject) => {
 				query EventMatches($eventId: ID!){
 					event(id: $eventId){
 						name
+						type
+						teamRosterSize {
+							maxPlayers
+						}
 						entrants{
 							pageInfo {
 								total

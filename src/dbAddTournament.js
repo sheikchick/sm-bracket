@@ -16,8 +16,9 @@ global.rootPath = IS_DEV ?
     );
 
 logging.output("Add Tournament Worker started")
+var info = null
 database.initDB(global.config.database).then(async () => {
-    const info = setInterval(() => {
+    info = setInterval(() => {
         parentPort.postMessage({
             attendees: {
                 current: global.numAttendees,
@@ -32,7 +33,7 @@ database.initDB(global.config.database).then(async () => {
         })
     }, 500)
     await addTournament(workerData.id);
-    clearTimeout(info)
+    clearInterval(info)
     parentPort.postMessage({
         attendees: {
             current: global.numAttendees,
@@ -47,16 +48,33 @@ database.initDB(global.config.database).then(async () => {
     });
     logging.output("Add Tournament Worker ended")
 }).catch((e) => {
+    // Stop the progress messages, or they would keep the worker running
+    clearInterval(info)
     parentPort.postMessage({
         error: true,
-        completed: true
+        completed: true,
+        // Shown in the task panel when the event was refused, e.g. a teams event
+        reason: e instanceof UnsupportedEventError ? e.message : undefined
     });
     logging.outputError("Error when adding tournament")
     console.error(e)
 })
 
+// Player slug for an entrant: the start.gg user discriminator, or for entrants without
+// an account the entrant id in hex, padded to 9 chars so it can't collide with a discriminator
+const entrantSlug = (entrant) => entrant.participants[0].user?.discriminator || String(entrant.id.toString(16)).padStart(9, "0")
+
+class UnsupportedEventError extends Error { }
+
 const addTournament = async (eventId) => {
     var eventData = await startgg.getEventData(eventId)
+    if (!eventData) {
+        throw new Error(`start.gg returned no event for id ${eventId}`)
+    }
+    // Checked here as well as in the Add dialog, so every way of queueing an event is covered
+    if (!startgg.isSinglesEvent(eventData)) {
+        throw new UnsupportedEventError(`${eventData?.name || `Event ${eventId}`} is not a 1v1 event`)
+    }
     global.maxSets = eventData.sets.pageInfo.total
     global.numSets = 0
     global.maxAttendees = eventData.entrants.pageInfo.total
@@ -71,38 +89,48 @@ const addTournament = async (eventId) => {
         date: eventData.tournament.endAt,
         attendees: eventData.numEntrants
     })
+    await database.addEvent({
+        id: eventId,
+        tournamentSlug: tournamentSlug,
+        name: eventData.name,
+        attendees: eventData.numEntrants
+    })
 
     logging.output(`Adding ${eventData.tournament.name} - ${eventData.name}`)
 
     const sggPromises = []
     for (let sPage = 1; sPage <= maxSetPages; sPage++) {
         sggPromises.push(startgg.getEventSetsPage(eventId, sPage).then((eventResult) => {
-            if(eventResult.data.hasOwnProperty("event")) {
+            if (!eventResult?.data?.event) {
+                return
+            }
             return Promise.all(eventResult.data.event.sets.nodes.map((set) => {
                 /* Some start.gg tournaments are broken beyond belief (ie: LSTF) so we need to check both entrants actually exist */
                 if (set.displayScore !== "DQ" && !set.slots.some(slot => slot.entrant === null) && set.slots.length >= 2) {
-                    let p1 = set.slots[0].entrant.participants[0]
-                    //entrant.id is always ascending, convert to hex, pad with 0s to length 9 to avoid collision
+                    let e1 = set.slots[0].entrant
+                    let e2 = set.slots[1].entrant
+                    let p1 = e1.participants[0]
                     database.addPlayer({
-                        slug: p1.user?.discriminator || String(set.slots[0].entrant.id.toString(16)).padStart(9, "0"),
-                        name: p1.gamerTag || set.slots[0].entrant.name || "",
+                        slug: entrantSlug(e1),
+                        name: p1.gamerTag || e1.name || "",
                         country: p1.user?.location?.country || p1.contactInfo?.country || ""
                     })
-                    let p2 = set.slots[1].entrant.participants[0]
+                    let p2 = e2.participants[0]
                     database.addPlayer({
-                        slug: p2.user?.discriminator || String(set.slots[1].entrant.id.toString(16)).padStart(9, "0"),
-                        name: p2.gamerTag || set.slots[1].entrant.name,
+                        slug: entrantSlug(e2),
+                        name: p2.gamerTag || e2.name || "",
                         country: p2.user?.location?.country || p2.contactInfo?.country || ""
                     })
                     //Return the progress of addMatch which is the important thing to count
                     return database.addMatch({
                         matchId: set.id,
                         tournamentSlug: tournamentSlug,
+                        eventId: eventId,
                         phase: set.phaseGroup.phase.name,
                         round: set.fullRoundText,
-                        p1Slug: set.slots[0].entrant.participants[0].user?.discriminator || "00000000",
-                        p2Slug: set.slots[1].entrant.participants[0].user?.discriminator || "00000000",
-                        winner: set.winnerId === set.slots[0].entrant.id ? 1 : 2,
+                        p1Slug: entrantSlug(e1),
+                        p2Slug: entrantSlug(e2),
+                        winner: set.winnerId === e1.id ? 1 : 2,
                         date: set.completedAt,
                         ignore: false
                     }, () => { global.numSets++ })
@@ -111,25 +139,26 @@ const addTournament = async (eventId) => {
                     return
                 }
             }))
-        } else {
-
-        }
         }))
     }
     for (let aPage = 1; aPage <= maxAttendeePages; aPage++) {
         sggPromises.push(startgg.getEventAttendeePage(eventId, aPage).then((eventResult) => {
+            if (!eventResult?.data?.event) {
+                return
+            }
             return Promise.all(eventResult.data.event.entrants.nodes.map((entrant) => {
                 if (entrant?.standing?.placement && !entrant?.isDisqualified) {
                     let p = entrant.participants[0]
-                    let slug = p.user?.discriminator || String(entrant.id.toString(16)).padStart(9, "0")
+                    let slug = entrantSlug(entrant)
                     database.addPlayer({
                         slug: slug,
                         name: p.gamerTag || entrant.name || "",
                         country: p.user?.location?.country || p.contactInfo?.country || ""
                     })
                     return database.addPlacing({
-                        playerSlug: slug || "00000000",
+                        playerSlug: slug,
                         tournamentSlug: tournamentSlug,
+                        eventId: eventId,
                         placement: entrant.standing.placement
                     }, () => {
                         global.numAttendees++;
@@ -141,5 +170,6 @@ const addTournament = async (eventId) => {
             }))
         }))
     }
-    return Promise.all(sggPromises)
+    await Promise.all(sggPromises)
+    await database.removeEmptyLegacyEvent(tournamentSlug)
 }

@@ -63,7 +63,7 @@ const createMainWindow = () => {
 
 ipcMain.handle('getAllTournaments', async () => {
     try {
-        const tournaments = await database.getAllTournaments()
+        const tournaments = await database.getAllTournamentsWithEvents()
         return tournaments
     } catch (e) {
         logging.outputError(e)
@@ -83,8 +83,15 @@ ipcMain.handle('getAllPlayers', async () => {
 
 ipcMain.handle('getTournamentEvents', async (invokeEvent, slug) => {
     try {
-        const events = await startgg.getTournamentEvents(utils.extractSlug(slug))
-        return events
+        const tournament = await startgg.getTournamentEvents(utils.extractSlug(slug))
+        // Mark the events already in the database, and the ones queued or running
+        const imported = await database.getImportedEventIds((tournament?.events || []).map((e) => e.id))
+        for (let event of tournament?.events || []) {
+            event.supported = startgg.isSinglesEvent(event)
+            event.imported = imported.includes(String(event.id))
+            event.importing = Boolean(importJobs[event.id])
+        }
+        return tournament
     } catch (e) {
         logging.outputError(e)
         return { error: e }
@@ -104,6 +111,27 @@ ipcMain.handle('loadTournamentSets', async (invokeEvent, slug) => {
     } catch (e) {
         logging.outputError(e)
         return {}
+    }
+})
+
+ipcMain.handle('loadEventSets', async (invokeEvent, eventId) => {
+    try {
+        logging.output("Loading sets for event " + eventId)
+        const sets = await database.getMatchesByEventJoined(eventId)
+        logging.output(sets.length + " sets obtained for event " + eventId)
+        return sets
+    } catch (e) {
+        logging.outputError(e)
+        return {}
+    }
+})
+
+ipcMain.handle('deleteEvent', async (invokeEvent, eventId) => {
+    try {
+        await database.deleteEvent(eventId)
+        return { error: false }
+    } catch (e) {
+        return { error: true }
     }
 })
 
@@ -185,7 +213,7 @@ const runImportWorker = (id) => {
         });
         worker.on('message', (message) => {
             if (message.error) {
-                logging.outputError(`Error adding tournament!`)
+                logging.outputError(message.reason ? `Did not add event ${id}: ${message.reason}` : `Error adding tournament!`)
                 global.events[id] = {}
                 resolve(message)
             } else if (message.completed) {

@@ -47,6 +47,7 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
             CREATE TABLE if NOT EXISTS Match (
                 matchId TEXT PRIMARY KEY,
                 tournamentSlug TEXT,
+                eventId TEXT,
                 phase TEXT,
                 round TEXT,
                 p1Slug CHAR(8),
@@ -55,25 +56,84 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
                 date INTEGER,
                 ignore BOOLEAN,
                 FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug),
+                FOREIGN KEY (eventId) REFERENCES Event(id),
                 FOREIGN KEY (p1Slug) REFERENCES Player(slug),
                 FOREIGN KEY (p1Slug) REFERENCES Player(slug)
+            )`).run()
+        db.prepare(`
+            CREATE TABLE if NOT EXISTS Event (
+                id TEXT PRIMARY KEY,
+                tournamentSlug TEXT NOT NULL,
+                name TEXT,
+                attendees INTEGER,
+                FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug)
             )`).run()
         db.prepare(`
             CREATE TABLE if NOT EXISTS TournamentPlacing (
                 playerSlug CHAR(8),
                 tournamentSlug TEXT,
+                eventId TEXT,
                 placement INTEGER,
-                PRIMARY KEY (playerSlug, tournamentSlug),
+                PRIMARY KEY (playerSlug, eventId),
                 FOREIGN KEY (playerSlug) REFERENCES Player(slug),
-                FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug)
+                FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug),
+                FOREIGN KEY (eventId) REFERENCES Event(id)
             );`).run()
+        migrateToEvents()
         logging.output(`${name}.db initialized`)
         resolve()
     } catch (err) {
         logging.output(`${name}.db failed to initialize`)
+        console.error(err)
         reject()
     }
 });
+
+/* Databases made before events were tracked have one event per tournament, with no
+   event id stored. Each of those tournaments gets a stand-in event with the id
+   LEGACY_EVENT_PREFIX + tournament slug, and its matches and placings are moved to it.
+   Importing the real event later takes its matches over (see addMatch), and
+   removeEmptyLegacyEvent then deletes the stand-in. */
+const LEGACY_EVENT_PREFIX = "legacy-"
+exports.LEGACY_EVENT_PREFIX = LEGACY_EVENT_PREFIX
+const LEGACY_EVENT_NAME = "Earlier import (event not recorded)"
+
+const hasColumn = (table, column) => db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === column)
+
+const migrateToEvents = () => {
+    const matchNeedsMigration = !hasColumn("Match", "eventId")
+    const placingNeedsMigration = !hasColumn("TournamentPlacing", "eventId")
+    if (!matchNeedsMigration && !placingNeedsMigration) {
+        return
+    }
+    db.transaction(() => {
+        db.prepare(`INSERT OR IGNORE INTO Event(id, tournamentSlug, name, attendees)
+            SELECT ? || slug, slug, ?, attendees FROM Tournament`).run(LEGACY_EVENT_PREFIX, LEGACY_EVENT_NAME)
+        if (matchNeedsMigration) {
+            db.prepare(`ALTER TABLE Match ADD COLUMN eventId TEXT REFERENCES Event(id)`).run()
+            db.prepare(`UPDATE Match SET eventId = ? || tournamentSlug WHERE eventId IS NULL`).run(LEGACY_EVENT_PREFIX)
+        }
+        if (placingNeedsMigration) {
+            // The primary key changes, so the table has to be rebuilt
+            db.prepare(`
+                CREATE TABLE TournamentPlacing_new (
+                    playerSlug CHAR(8),
+                    tournamentSlug TEXT,
+                    eventId TEXT,
+                    placement INTEGER,
+                    PRIMARY KEY (playerSlug, eventId),
+                    FOREIGN KEY (playerSlug) REFERENCES Player(slug),
+                    FOREIGN KEY (tournamentSlug) REFERENCES Tournament(slug),
+                    FOREIGN KEY (eventId) REFERENCES Event(id)
+                )`).run()
+            db.prepare(`INSERT INTO TournamentPlacing_new(playerSlug, tournamentSlug, eventId, placement)
+                SELECT playerSlug, tournamentSlug, ? || tournamentSlug, placement FROM TournamentPlacing`).run(LEGACY_EVENT_PREFIX)
+            db.prepare(`DROP TABLE TournamentPlacing`).run()
+            db.prepare(`ALTER TABLE TournamentPlacing_new RENAME TO TournamentPlacing`).run()
+        }
+    })()
+    logging.output(`Migrated ${dbName}.db to store events`)
+}
 
 /*
     ADD VALUES
@@ -81,12 +141,31 @@ exports.initDB = (name) => new Promise((resolve, reject) => {
 
 exports.addTournament = (tournament) => new Promise((resolve, reject) => {
     try {
-        db.prepare(`INSERT INTO Tournament(slug, name, date, attendees) VALUES (?,?,?,?)`)
+        // A tournament is added again for each of its events: keep the row, refresh its details
+        db.prepare(`INSERT INTO Tournament(slug, name, date, attendees) VALUES (?,?,?,?)
+            ON CONFLICT(slug) DO UPDATE SET name = excluded.name, date = excluded.date`)
             .run(
                 tournament.slug,
                 tournament.name,
                 tournament.date,
                 tournament.attendees
+            )
+        resolve()
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
+})
+
+exports.addEvent = (event) => new Promise((resolve, reject) => {
+    try {
+        db.prepare(`INSERT INTO Event(id, tournamentSlug, name, attendees) VALUES (?,?,?,?)
+            ON CONFLICT(id) DO UPDATE SET tournamentSlug = excluded.tournamentSlug, name = excluded.name, attendees = excluded.attendees`)
+            .run(
+                String(event.id),
+                event.tournamentSlug,
+                event.name,
+                event.attendees
             )
         resolve()
     } catch (err) {
@@ -235,10 +314,14 @@ exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
     try {
         match.p1Slug = this.getSlugAlias(match.p1Slug)
         match.p2Slug = this.getSlugAlias(match.p2Slug)
-        db.prepare(`INSERT INTO Match(matchId, tournamentSlug, phase, round, p1Slug, p2Slug, winner, date, ignore) VALUES (?,?,?,?,?,?,?,?,?)`)
+        /* A set that is already stored keeps its data but moves to this event. This is how
+           re-importing an event takes its sets back from a legacy stand-in event. */
+        db.prepare(`INSERT INTO Match(matchId, tournamentSlug, eventId, phase, round, p1Slug, p2Slug, winner, date, ignore) VALUES (?,?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(matchId) DO UPDATE SET tournamentSlug = excluded.tournamentSlug, eventId = excluded.eventId`)
             .run(
                 match.matchId,
                 match.tournamentSlug,
+                String(match.eventId),
                 match.phase,
                 match.round,
                 match.p1Slug,
@@ -258,10 +341,11 @@ exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
 exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
     try {
         placing.playerSlug = this.getSlugAlias(placing.playerSlug)
-        db.prepare(`REPLACE INTO TournamentPlacing(playerSlug, tournamentSlug, placement) VALUES (?,?,?)`)
+        db.prepare(`REPLACE INTO TournamentPlacing(playerSlug, tournamentSlug, eventId, placement) VALUES (?,?,?,?)`)
             .run(
                 placing.playerSlug,
                 placing.tournamentSlug,
+                String(placing.eventId),
                 placing.placement,
             )
         callback()
@@ -278,13 +362,63 @@ exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
 
 exports.deleteTournament = (tournamentSlug) => new Promise((resolve, reject) => {
     try {
-        db.prepare(`DELETE FROM TournamentPlacing WHERE tournamentSlug = ?`).run(tournamentSlug)
-        db.prepare(`DELETE FROM Match WHERE tournamentSlug = ?`).run(tournamentSlug)
-        db.prepare(`DELETE FROM Tournament WHERE slug = ?`).run(tournamentSlug)
+        db.transaction(() => {
+            db.prepare(`DELETE FROM TournamentPlacing WHERE tournamentSlug = ?`).run(tournamentSlug)
+            db.prepare(`DELETE FROM Match WHERE tournamentSlug = ?`).run(tournamentSlug)
+            db.prepare(`DELETE FROM Event WHERE tournamentSlug = ?`).run(tournamentSlug)
+            db.prepare(`DELETE FROM Tournament WHERE slug = ?`).run(tournamentSlug)
+        })()
         resolve()
     } catch (err) {
         console.error(err)
         reject(err)
+    }
+})
+
+// Deletes one event's sets and placings. The tournament goes too once it has no events left.
+const deleteEventNow = (eventId) => {
+    eventId = String(eventId)
+    const event = db.prepare(`SELECT tournamentSlug FROM Event WHERE id = ?`).get(eventId)
+    db.prepare(`DELETE FROM TournamentPlacing WHERE eventId = ?`).run(eventId)
+    db.prepare(`DELETE FROM Match WHERE eventId = ?`).run(eventId)
+    db.prepare(`DELETE FROM Event WHERE id = ?`).run(eventId)
+    if (event) {
+        const remaining = db.prepare(`SELECT COUNT(*) AS n FROM Event WHERE tournamentSlug = ?`).get(event.tournamentSlug).n
+        if (remaining === 0) {
+            db.prepare(`DELETE FROM TournamentPlacing WHERE tournamentSlug = ?`).run(event.tournamentSlug)
+            db.prepare(`DELETE FROM Match WHERE tournamentSlug = ?`).run(event.tournamentSlug)
+            db.prepare(`DELETE FROM Tournament WHERE slug = ?`).run(event.tournamentSlug)
+        }
+    }
+}
+
+exports.deleteEvent = (eventId) => new Promise((resolve, reject) => {
+    try {
+        db.transaction(deleteEventNow)(eventId)
+        resolve()
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
+})
+
+// After an event import: deletes the tournament's legacy stand-in event if the import took all its sets.
+exports.removeEmptyLegacyEvent = (tournamentSlug) => new Promise((resolve, reject) => {
+    try {
+        const legacyId = LEGACY_EVENT_PREFIX + tournamentSlug
+        const sets = db.prepare(`SELECT COUNT(*) AS n FROM Match WHERE eventId = ?`).get(legacyId).n
+        const exists = db.prepare(`SELECT 1 FROM Event WHERE id = ?`).get(legacyId)
+        if (exists && sets === 0) {
+            db.transaction(() => {
+                db.prepare(`DELETE FROM TournamentPlacing WHERE eventId = ?`).run(legacyId)
+                db.prepare(`DELETE FROM Event WHERE id = ?`).run(legacyId)
+            })()
+            logging.output(`Replaced the earlier import of ${tournamentSlug} with its event`)
+        }
+        resolve()
+    } catch (err) {
+        console.error(err)
+        resolve(err)
     }
 })
 
@@ -384,6 +518,47 @@ exports.getAllTournaments = () => new Promise((resolve, reject) => {
     }
 });
 
+// Tournaments, newest first, each with its events ({ id, name, attendees, sets }) in .events
+exports.getAllTournamentsWithEvents = () => new Promise((resolve, reject) => {
+    try {
+        let tournaments = db.prepare(`SELECT * FROM Tournament ORDER BY date DESC`).all()
+        let events = db.prepare(`
+            SELECT Event.id, Event.tournamentSlug, Event.name, Event.attendees,
+                (SELECT COUNT(*) FROM Match WHERE Match.eventId = Event.id) AS sets
+            FROM Event
+            ORDER BY Event.attendees DESC, Event.name`).all()
+        let bySlug = {}
+        for (let tournament of tournaments) {
+            tournament.events = []
+            bySlug[tournament.slug] = tournament
+        }
+        for (let event of events) {
+            event.legacy = event.id.startsWith(LEGACY_EVENT_PREFIX)
+            bySlug[event.tournamentSlug]?.events.push(event)
+        }
+        resolve(tournaments)
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
+});
+
+// The ids (strings) of the given events that are already in the database
+exports.getImportedEventIds = (eventIds) => new Promise((resolve, reject) => {
+    try {
+        if (eventIds.length === 0) {
+            resolve([])
+            return
+        }
+        let ids = eventIds.map(String)
+        let rows = db.prepare(`SELECT id FROM Event WHERE id IN ${formatArray(ids)}`).all(...ids)
+        resolve(rows.map((r) => r.id))
+    } catch (err) {
+        console.error(err)
+        reject(err)
+    }
+});
+
 exports.getTournament = (slug) => new Promise((resolve, reject) => {
     try {
         let tournament = db.prepare(`SELECT * FROM Tournament WHERE slug = ?`)
@@ -406,11 +581,10 @@ exports.getMatchesByTournament = (slug) => new Promise((resolve, reject) => {
     }
 });
 
-exports.getMatchesByTournamentJoined = (slug) => new Promise((resolve, reject) => {
-    try {
-        let matches = db.prepare(
-            `SELECT Match.matchId AS id,
+const MATCHES_JOINED_SELECT = `SELECT Match.matchId AS id,
             Match.tournamentSlug AS tournamentSlug,
+            Match.eventId AS eventId,
+            Event.name AS eventName,
             Match.phase AS phase,
             Match.round AS round,
             Match.p1Slug AS p1Slug,
@@ -420,9 +594,23 @@ exports.getMatchesByTournamentJoined = (slug) => new Promise((resolve, reject) =
             Match.winner AS winner,
             Match.ignore AS ignore
             FROM Match
+            LEFT JOIN Event ON Match.eventId = Event.id
             LEFT JOIN Player AS p1 ON Match.p1Slug = p1.slug
-            LEFT JOIN Player AS p2 ON Match.p2Slug = p2.slug
-            WHERE Match.tournamentSlug = ?`)
+            LEFT JOIN Player AS p2 ON Match.p2Slug = p2.slug`
+
+exports.getMatchesByEventJoined = (eventId) => new Promise((resolve, reject) => {
+    try {
+        let matches = db.prepare(`${MATCHES_JOINED_SELECT} WHERE Match.eventId = ?`).all(String(eventId))
+        resolve(matches)
+    } catch (err) {
+        console.error(err)
+        resolve(err)
+    }
+});
+
+exports.getMatchesByTournamentJoined = (slug) => new Promise((resolve, reject) => {
+    try {
+        let matches = db.prepare(`${MATCHES_JOINED_SELECT} WHERE Match.tournamentSlug = ?`)
             .all(slug)
         resolve(matches)
     } catch (err) {

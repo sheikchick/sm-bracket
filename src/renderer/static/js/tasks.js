@@ -60,39 +60,52 @@ function updateAddTournamentTask(tournamentSlug, progress, completed = false) {
     }
 }
 
-function errorAddTournamentTask(tournamentSlug) {
+// reason: optional text explaining why the event was not added
+function errorAddTournamentTask(tournamentSlug, reason) {
     $(`#ip-${tournamentSlug}`).attr({ completed: true })
     $(`#ip-${tournamentSlug}`).addClass("error")
     $(`#ip-${tournamentSlug}>.task-name`).text(`Error in Task - Add Tournament`)
 
     $(`#ip-${tournamentSlug}>.progress-bar-background>.progress-bar-label`).html(`ERROR`)
     $(`#ip-${tournamentSlug}>.progress-bar-background>.progress-bar-label`).css({ "background-color": "#FF0000" })
+    if (reason) {
+        $(`#ip-${tournamentSlug}>.task-string`).text(reason)
+        $(`#ip-${tournamentSlug}>.progress-bar-background`).hide()
+    }
     refreshTab()
 }
 
-function createDeleteTournamentTask(tournamentSlug, tournamentName) {
-    return `<div class="in-progress-task" id="ip-${tournamentSlug}">
+// Task element ids can't hold every character a slug or event id might, so keep only the safe ones
+function deleteTaskKey(kind, id) {
+    return `delete-${kind}-${String(id).replace(/[^A-Za-z0-9_-]/g, "_")}`
+}
+
+// label: "Tournament" or "Event"
+function createDeleteTask(taskKey, name, label) {
+    let task = $(`<div class="in-progress-task" id="ip-${taskKey}">
                 <div class="in-progress-task-inner">
                     <span>Click to clear</span>
                 </div>
-                <span class="task-name">Task - Delete Tournament</span>
-                <span class="task-string">${tournamentName}</span>
-            </div>`
+                <span class="task-name">Task - Delete ${label}</span>
+                <span class="task-string"></span>
+            </div>`)
+    task.children(".task-string").text(name)
+    return task
 }
 
-function completeDeleteTournamentTask(tournamentSlug) {
-    $(`#ip-${tournamentSlug}`).attr({ completed: true })
-    $(`#ip-${tournamentSlug}`).addClass("completed")
-    $(`#ip-${tournamentSlug}>.task-name`).text(`Completed Task - Delete Tournament`)
-    $(`#ip-${tournamentSlug}>.task-string`).text(`'${tournamentSlug}' deleted`)
+function completeDeleteTask(taskKey, name, label) {
+    $(`#ip-${taskKey}`).attr({ completed: true })
+    $(`#ip-${taskKey}`).addClass("completed")
+    $(`#ip-${taskKey}>.task-name`).text(`Completed Task - Delete ${label}`)
+    $(`#ip-${taskKey}>.task-string`).text(`'${name}' deleted`)
     refreshTab()
 }
 
-function errorDeleteTournamentTask(tournamentSlug) {
-    $(`#ip-${tournamentSlug}`).attr({ completed: true })
-    $(`#ip-${tournamentSlug}`).addClass("error")
-    $(`#ip-${tournamentSlug}>.task-name`).text(`Error in Task - Delete Tournament`)
-    $(`#ip-${tournamentSlug}>.task-string`).text(`Error deleting '${tournamentSlug}'`)
+function errorDeleteTask(taskKey, name, label) {
+    $(`#ip-${taskKey}`).attr({ completed: true })
+    $(`#ip-${taskKey}`).addClass("error")
+    $(`#ip-${taskKey}>.task-name`).text(`Error in Task - Delete ${label}`)
+    $(`#ip-${taskKey}>.task-string`).text(`Error deleting '${name}'`)
     refreshTab()
 }
 

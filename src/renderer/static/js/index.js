@@ -5,9 +5,12 @@ var playerData = {
     sortDesc: true
 }
 var playersPage = 0
-var setsSlug = ""
+// What the Sets tab shows: { kind: "tournament", id: <slug> } or { kind: "event", id: <event id> }
+var setsSource = null
 var setsName = ""
 var setsPage = 0
+// Slugs of the tournaments whose events are shown in the Tournaments tab
+var expandedTournaments = new Set()
 
 $(document).ready(function () {
     /* LEFT SIDE */
@@ -38,50 +41,78 @@ $(document).ready(function () {
     })
     $("#sets").on("click", "#sets-next-page", function () {
         setsPage++
-        populateSets(setsSlug, setsName, setsPage)
+        populateSets(setsSource, setsName, setsPage)
     })
     $("#sets").on("click", "#sets-previous-page", function () {
         Math.max(0, setsPage--)
-        populateSets(setsSlug, setsName, setsPage)
+        populateSets(setsSource, setsName, setsPage)
     })
     $(".tab-selector").click(function () {
         $('.tab-selector').removeClass('selected');
         $(this).addClass('selected');
     })
     $("body").on("click", "button.load-tournament", function () {
-        setsSlug = $(this).attr("tournament-slug")
+        setsPage = 0
+        setsSource = { kind: "tournament", id: $(this).attr("tournament-slug") }
         setsName = $(this).attr("tournament-name")
-        populateSets(setsSlug, setsName, 0)
+        populateSets(setsSource, setsName, 0)
     });
-    //DELETE TOURNAMENT
-    $("body").on("click", "td>button.delete-tournament", function () {
+    $("body").on("click", "button.load-event", function () {
+        setsPage = 0
+        setsSource = { kind: "event", id: $(this).attr("event-id") }
+        setsName = $(this).attr("event-name")
+        populateSets(setsSource, setsName, 0)
+    });
+    //SHOW / HIDE A TOURNAMENT'S EVENTS
+    $("#tournaments").on("click", "tr.tournament-row", function (el) {
+        if ($(el.target).closest("button").length) {
+            return
+        }
         let slug = $(this).attr("tournament-slug")
-        let name = $(this).attr("tournament-name")
+        let expanded = !expandedTournaments.has(slug)
+        expanded ? expandedTournaments.add(slug) : expandedTournaments.delete(slug)
+        $(this).toggleClass("expanded", expanded)
+        $("#tournaments tr.event-row").filter(function () {
+            return $(this).attr("tournament-slug") === slug
+        }).toggle(expanded)
+    });
+    //DELETE TOURNAMENT OR EVENT
+    $("#tournaments").on("click", "td>button.delete-tournament, td>button.delete-event", function () {
+        let isEvent = $(this).hasClass("delete-event")
+        let id = isEvent ? $(this).attr("event-id") : $(this).attr("tournament-slug")
+        let name = isEvent ? $(this).attr("event-name") : $(this).attr("tournament-name")
+        let eventCount = Number($(this).attr("event-count")) || 0
+        let warning = !isEvent && eventCount > 1 ? `${name} and its ${eventCount} events` : name
         $("#fullscreen-wrapper").css("display", "flex")
         $("#delete-tournament-form").css("display", "flex")
         $("#interface").css("opacity", "0.25")
-        $("#delete-tournament-name").text(name)
-        $(".delete-wrapper>.yes").attr({ slug: slug, name: name })
+        $("#delete-tournament-name").text(warning)
+        $(".delete-wrapper>.yes").attr({ kind: isEvent ? "event" : "tournament", "delete-id": id, name: name })
     });
     $(".delete-wrapper>.yes").on("click", function () {
-        let slug = $(this).attr("slug")
+        let kind = $(this).attr("kind")
+        let id = $(this).attr("delete-id")
         let name = $(this).attr("name")
         $("#fullscreen-wrapper").hide()
         $("#interface").css("opacity", "1")
 
         $("#fullscreen-wrapper>div").hide()
-        $("#in-progress-tasks").append(createDeleteTournamentTask(slug, name))
-        window.electron.deleteTournament(slug)
+        let label = kind === "event" ? "Event" : "Tournament"
+        let taskKey = deleteTaskKey(kind, id)
+        $(`#ip-${taskKey}`).remove()
+        $("#in-progress-tasks").append(createDeleteTask(taskKey, name, label))
+        let request = kind === "event" ? window.electron.deleteEvent(id) : window.electron.deleteTournament(id)
+        request
             .then((resp) => {
                 if (resp.error) {
-                    errorDeleteTournamentTask(slug)
+                    errorDeleteTask(taskKey, name, label)
                 } else {
-                    completeDeleteTournamentTask(slug)
+                    completeDeleteTask(taskKey, name, label)
                 }
             }).catch((e) => {
-                console.error("Error in deleteTournament")
+                console.error(`Error deleting ${kind}`)
                 console.error(e)
-                errorDeleteTournamentTask(slug)
+                errorDeleteTask(taskKey, name, label)
             })
     });
     $(".delete-wrapper>.no").on("click", function () {
@@ -223,11 +254,11 @@ $(document).ready(function () {
     });
     $("body").on("click", ".add-event", function () {
         let id = $(this).attr("event-id")
-        if (id) {
-            $("#fullscreen-wrapper").hide()
-            $("#interface").css("opacity", "1")
-            $("#fullscreen-wrapper>div").hide()
-            $("#in-progress-tasks").append(createAddTournamentTask(id, $(this).attr("tournament-name") || "Add tournament"))
+        if (id && !$(this).prop("disabled")) {
+            // The dialog stays open so more of the tournament's events can be added
+            $(this).text("Queued").prop("disabled", true)
+            $(`#ip-${id}`).remove()
+            $("#in-progress-tasks").append(createAddTournamentTask(id, $(this).attr("task-name") || "Add tournament"))
             var refreshInterval = setInterval(() => {
                 window.electron.tournamentProgress(id).then((resp) => {
                     updateAddTournamentTask(id, resp)
@@ -236,7 +267,7 @@ $(document).ready(function () {
             window.electron.addTournament(id)
                 .then((resp) => {
                     if (resp.error) {
-                        errorAddTournamentTask(id)
+                        errorAddTournamentTask(id, resp.reason)
                     } else {
                         updateAddTournamentTask(id, resp, true)
                     }
@@ -290,7 +321,11 @@ function loadStartggTournament(slug) {
                 $("#events").show()
                 $("#add-tournament-form>.table").show()
                 $("#slug-warning").hide()
+                // 1v1 events first, greyed-out ones last; within each group the order is unchanged
                 let events = tournament.events.sort((a, b) => {
+                    if (a.supported !== b.supported) {
+                        return a.supported ? -1 : 1
+                    }
                     let id = a?.videogame?.id - b?.videogame?.id
                     if (id != 0) {
                         return id
@@ -310,12 +345,28 @@ function loadStartggTournament(slug) {
                     cellSubmit.classList.add("centered")
 
                     var submitButton = document.createElement("button")
-                    submitButton.innerHTML = "Add"
                     submitButton.classList.add("add-event")
+                    if (!event.supported) {
+                        // Only 1v1 events can be imported
+                        row.classList.add("unsupported")
+                        row.title = "Only 1v1 events can be added"
+                        submitButton.textContent = "1v1 only"
+                        submitButton.disabled = true
+                    } else if (event.importing) {
+                        submitButton.textContent = "Queued"
+                        submitButton.disabled = true
+                    } else if (event.imported) {
+                        // Importing again refreshes the event's sets and placings
+                        submitButton.textContent = "Re-add"
+                        submitButton.title = "Already imported. Adding it again updates it."
+                        submitButton.classList.add("imported")
+                    } else {
+                        submitButton.textContent = "Add"
+                    }
                     submitButton.setAttribute("event-id", event.id)
-                    submitButton.setAttribute("tournament-name", tournament.name)
+                    submitButton.setAttribute("task-name", `${tournament.name} - ${event.name}`)
 
-                    cellName.innerHTML = event.name
+                    cellName.textContent = event.name
                     cellType.innerHTML = `${event?.videogame?.name || "Unknown"} - ${event?.type === 1 ? "1v1" : "Teams"}`
                     cellEntrants.innerHTML = event.numEntrants
                     cellSubmit.appendChild(submitButton)
@@ -390,7 +441,11 @@ function populateTournaments() {
 
         var tTable = document.getElementById("tournaments").getElementsByTagName('tbody')[0]
         for (let tournament of tournaments) {
+            let expanded = expandedTournaments.has(tournament.slug)
             var row = tTable.insertRow(-1)
+            row.classList.add("tournament-row")
+            row.classList.toggle("expanded", expanded)
+            row.setAttribute("tournament-slug", tournament.slug)
 
             var cellName = row.insertCell(0)
             var cellDate = row.insertCell(1)
@@ -400,21 +455,68 @@ function populateTournaments() {
             cellDelete.classList.add("centered")
 
             var loadButton = document.createElement("button")
-            loadButton.innerHTML = "Load"
+            loadButton.textContent = tournament.events.length > 1 ? "Load all" : "Load"
             loadButton.classList.add("load-tournament")
             loadButton.setAttribute("tournament-name", tournament.name)
             loadButton.setAttribute("tournament-slug", tournament.slug)
 
             var deleteButton = document.createElement("button")
             deleteButton.innerHTML = `<i class="fa-solid fa-trash-can"></i>`
+            deleteButton.title = "Delete the tournament and all its events"
             deleteButton.classList.add("delete-tournament")
             deleteButton.setAttribute("tournament-name", tournament.name)
             deleteButton.setAttribute("tournament-slug", tournament.slug)
+            deleteButton.setAttribute("event-count", tournament.events.length)
 
-            cellName.innerHTML = tournament.name
-            cellDate.innerHTML = new Date(tournament.date * 1000).toLocaleDateString("en-CA") //god bless Canada using YYYY-MM-DD 
+            var caret = document.createElement("span")
+            caret.classList.add("expand-caret")
+            caret.innerHTML = `<i class="fa-solid fa-caret-right"></i>`
+            var name = document.createElement("span")
+            name.textContent = tournament.name
+            var count = document.createElement("span")
+            count.classList.add("event-count")
+            count.textContent = `${tournament.events.length} event${tournament.events.length === 1 ? "" : "s"}`
+            cellName.append(caret, name, count)
+            cellDate.innerHTML = new Date(tournament.date * 1000).toLocaleDateString("en-CA") //god bless Canada using YYYY-MM-DD
             cellLoad.appendChild(loadButton)
             cellDelete.appendChild(deleteButton)
+
+            for (let event of tournament.events) {
+                var eRow = tTable.insertRow(-1)
+                eRow.classList.add("event-row")
+                eRow.setAttribute("tournament-slug", tournament.slug)
+                eRow.style.display = expanded ? "" : "none"
+
+                var eCellName = eRow.insertCell(0)
+                var eCellInfo = eRow.insertCell(1)
+                var eCellLoad = eRow.insertCell(2)
+                eCellLoad.classList.add("centered")
+                var eCellDelete = eRow.insertCell(3)
+                eCellDelete.classList.add("centered")
+
+                let fullName = `${tournament.name} - ${event.name}`
+                var eLoadButton = document.createElement("button")
+                eLoadButton.textContent = "Load"
+                eLoadButton.classList.add("load-event")
+                eLoadButton.setAttribute("event-id", event.id)
+                eLoadButton.setAttribute("event-name", fullName)
+
+                var eDeleteButton = document.createElement("button")
+                eDeleteButton.innerHTML = `<i class="fa-solid fa-trash-can"></i>`
+                eDeleteButton.title = "Delete this event"
+                eDeleteButton.classList.add("delete-event")
+                eDeleteButton.setAttribute("event-id", event.id)
+                eDeleteButton.setAttribute("event-name", fullName)
+
+                eCellName.textContent = event.name
+                if (event.legacy) {
+                    eCellName.classList.add("legacy")
+                    eCellName.title = "Imported before events were recorded. Add the event again to replace this entry."
+                }
+                eCellInfo.textContent = `${event.attendees ?? "?"} entrants, ${event.sets} sets`
+                eCellLoad.appendChild(eLoadButton)
+                eCellDelete.appendChild(eDeleteButton)
+            }
         }
         $("#tournaments").show()
     })
@@ -497,10 +599,15 @@ function populatePlayers(page = 0, scrollTop = true) {
     })
 }
 
-function populateSets(slug, name, page) {
+function populateSets(source, name, page) {
     selectedTab = 3
-    if (slug) {
-        window.electron.loadTournamentSets(slug).then((sets) => {
+    if (source) {
+        let request = source.kind === "event"
+            ? window.electron.loadEventSets(source.id)
+            : window.electron.loadTournamentSets(source.id)
+        request.then((sets) => {
+            // When sets come from more than one event, say which event each is from
+            let multipleEvents = new Set(sets.map((set) => set.eventId)).size > 1
             sets.sort((a, b) => {
                 return a.id - b.id
             })
@@ -513,8 +620,7 @@ function populateSets(slug, name, page) {
             $("div.table").scrollTop()
 
             var sTable = document.getElementById("sets").getElementsByTagName('tbody')[0]
-            sTable.setAttribute("slug", slug)
-            $("#tournament-sets-name").html(name)
+            $("#tournament-sets-name").text(name)
             if (page > 0) {
                 var row = sTable.insertRow(-1)
                 var cell = row.insertCell()
@@ -539,7 +645,7 @@ function populateSets(slug, name, page) {
                 cellIgnore.classList.add("centered")
 
                 cellN.innerHTML = n++
-                cellPhase.innerHTML = set.phase
+                cellPhase.textContent = multipleEvents ? `${set.eventName} - ${set.phase}` : set.phase
                 cellRound.innerHTML = set.round
                 cellP1.innerHTML = set.p1Name
                 cellP1.setAttribute("slug", set.p1Slug)

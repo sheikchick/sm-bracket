@@ -281,12 +281,72 @@ td.centered {
 	display: none;
 }
 
-.delete-tournament {
+.delete-tournament,
+.delete-event {
 	background-color: var(--button-red-color);
 }
 
-.delete-tournament:hover {
+.delete-tournament:hover,
+.delete-event:hover {
 	background-color: var(--button-red-color-hover);
+}
+
+/* Tournament rows expand to show their events */
+#tournaments tr.tournament-row {
+	cursor: pointer;
+}
+
+#tournaments tr.tournament-row:hover>td {
+	background-color: var(--bg-color-5);
+}
+
+#tournaments .expand-caret {
+	display: inline-block;
+	width: 1em;
+	margin-right: 6px;
+	text-align: center;
+	transition: transform 0.15s;
+}
+
+#tournaments tr.expanded .expand-caret {
+	transform: rotate(90deg);
+}
+
+#tournaments .event-count {
+	margin-left: 10px;
+	font-size: 0.8em;
+	opacity: 0.6;
+}
+
+#tournaments tr.event-row>td {
+	background-color: var(--bg-color-3);
+}
+
+#tournaments tr.event-row>td:first-child {
+	padding-left: calc(5px + 1em + 6px + 12px);
+}
+
+#tournaments tr.event-row>td:nth-child(2) {
+	font-size: 0.85em;
+	opacity: 0.8;
+}
+
+#tournaments td.legacy {
+	font-style: italic;
+	opacity: 0.7;
+}
+
+button.add-event.imported {
+	opacity: 0.7;
+}
+
+#events tr.unsupported>td {
+	opacity: 0.4;
+}
+
+button.add-event:disabled {
+	opacity: 0.5;
+	cursor: default;
 }
 
 /* RIGHT SIDE */
