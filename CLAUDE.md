@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+sm-bracket is an Electron desktop app (Windows-focused) that pulls Super Smash Bros. Melee tournament results from the start.gg GraphQL API into a local SQLite database, then produces power-ranking data: head-to-head (H2H) CSV matrices and Glicko-2 ratings.
+
+## Commands
+
+- `npm install` — install deps (`better-sqlite3` is a native module; it must be built for Electron's Node ABI).
+- `npm start` — run the app (`electron src/main.js`).
+- `npm run package` — build a Windows portable exe into `dist/` via electron-builder. `npm run app:dir` builds unpacked.
+- `npm run schema` — re-fetch the start.gg schema into `docs/` (see below). It uses the API key from `config.json`.
+- There are no tests or linter. `npm run sets` points at `src/startggStats.js`, which is gitignored and normally absent.
+
+`NODE_ENV=development` (set in `.env`, loaded by `dotenv` in `main.js`) is required when running from source. Without it, `global.rootPath` resolves to `PORTABLE_EXECUTABLE_DIR`/`APPIMAGE` (packaged-exe paths) and startup fails.
+
+## Runtime files (all relative to `global.rootPath`, all gitignored)
+
+- `config.json` — required at startup. Keys: `startggApiKey`, `startggPageSize` (a string, e.g. `"35"`), `database` (DB name without extension). Editable from the app's settings UI via `updateConfig`. Contains a secret API key: never print or commit it.
+- `data/<database>.db` — SQLite DB (WAL mode). Schema is created in `database.initDB`.
+- `csv/` — H2H export output (`<ISO timestamp>-<database>.csv`). These files can be very large N×N matrices; don't read them in full. Use `head` or targeted searches.
+- `log.txt` — appended by `logging.output`/`outputError`.
+- `misc/`, `stats/` — ad-hoc data, not used by the app code.
+
+## start.gg API reference
+
+[docs/startgg-schema.graphql](docs/startgg-schema.graphql) is the full start.gg GraphQL schema, fetched by introspection. Check it before writing or changing a query instead of relying on memory, especially for:
+- field names and which fields can be null (no `!`)
+- enum values, e.g. `BracketType`
+- filter inputs, e.g. `SetFilters` (used by `getEventSetsPage`) and `EventEntrantPageQuery` (used by `getEventAttendeePage`)
+
+Search it for the type you need, e.g. `^type Set `, `^input SetFilters`, `^enum BracketType`, and read only that block. The whole file is about 15k tokens, so don't read it all. Values that only exist in the data, such as set `state` codes and ruleset IDs, aren't in the schema; test those with a small query. If a field in the schema seems to be missing or wrong, run `npm run schema` to refresh it.
+
+## Architecture
+
+**Process layout**
+- `src/main.js` (Electron main) reads the config, calls `initDB`, creates the window, and registers all `ipcMain.handle` channels.
+- `src/preload.js` exposes those channels to the renderer as `window.electron.*` via `contextBridge`. To add a feature, add the handler in `main.js`, expose it in `preload.js`, then call it from the renderer.
+- Long-running jobs run in `worker_threads`: `dbAddTournament.js`, `dbExportH2H.js` and `dbCalculateGlicko.js`. Each worker gets `config` through `workerData`, recomputes `global.rootPath` and opens its **own** better-sqlite3 connection with `initDB`. Workers send `{error, completed, ...}` messages. For add-tournament, intermediate progress messages are stored in `global.events[id]`, and the renderer polls them through the `tournamentProgress` channel.
+
+**Data layer (`src/database.js`)**
+- The module holds a single `db` handle and uses the synchronous better-sqlite3 API. Every exported function is still wrapped in a Promise. Many functions resolve, rather than reject, with the error, so callers often can't tell that something failed.
+- Tables: `Player`, `NameAlias`, `SlugAlias`, `Tournament`, `Match`, `TournamentPlacing`.
+- Player identity is the start.gg user `discriminator` (8 chars). Entrants with no user account get a synthetic slug: the entrant id in hex, padded to 9 chars so it can't collide with a real discriminator.
+- Player merging: `mergePlayer` records `mappedSlug → mainSlug` in `SlugAlias` and rewrites the `Match`, `TournamentPlacing` and `NameAlias` rows to the main slug. Every insert path runs slugs through `getSlugAlias`, so later imports land on the merged player.
+- `exportH2H` includes only players with `rating > 0`, so Glicko must be calculated before exporting. `xBound`/`yBound` limit the matrix to the first N players in rating order. Dates are Unix seconds; the renderer passes milliseconds and `main.js` divides by 1000.
+- `dbCalculateGlicko.js` resets all ratings, then replays matches one tournament at a time, in tournament order, through the `glicko2` library. Each tournament is one rating period.
+
+**start.gg (`src/startgg.js`)**
+- Raw `fetch` GraphQL calls to `https://api.start.gg/gql/alpha`, throttled by a Bottleneck limiter set to 79 requests/min (the API cap is 80). Page fetches retry using an `attempt` parameter.
+- Importing a tournament fetches the event metadata first, then fetches every sets page and entrants page in parallel. DQ'd sets and sets with missing entrants are skipped.
+
+**Renderer (`src/renderer/`)**
+- Plain HTML with jQuery; no bundler or framework. `index.js` builds the tabs, tables and pagination. `tasks.js` drives the task/notification panel (functions named `create*/complete*/error*Task`). `autocomplete.js` handles player search for merging.
+- Vendored minified libraries (jQuery, FontAwesome) live in `static/js/`. Don't edit them.

@@ -246,15 +246,18 @@ td {
 td.table-change-page {
 	background-color: var(--button-color);
 }
+
 td.table-change-page:hover {
 	background-color: var(--button-color-hover);
 }
 
-tr:not(.header), td, th {
+tr:not(.header),
+td,
+th {
 	border-style: solid;
 	border-color: transparent;
 	border-width: 0 2px 2px 2px;
-	user-select: text!important;
+	user-select: text !important;
 }
 
 td.centered {
@@ -411,11 +414,13 @@ td.centered {
 	border-radius: 10px;
 	padding: 10px;
 }
+
 #config-form>.item {
 	display: flex;
 	flex-direction: column;
 	gap: 0.2em;
 }
+
 #config-form>.item>input[type="checkbox"] {
 	width: 20%;
 }
@@ -447,6 +452,82 @@ td.centered {
 
 .export-h2h-bound {
 	width: 4em;
+}
+
+/* MERGE PLAYER */
+#merge-player-form {
+	display: none;
+	flex-direction: column;
+	background-color: var(--bg-color-3);
+	gap: 1em;
+	color: white;
+	border-radius: 10px;
+	padding: 10px;
+}
+
+.option-wrapper {
+	display: flex;
+	flex-direction: row;
+	gap: 1em;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.autocomplete-wrapper {
+	position: relative;
+}
+
+.autocomplete {
+	position: absolute;
+	left: 0px;
+	top: 36px;
+	display: none;
+	width: 216px;
+	background-color: var(--bg-color-1);
+	color: white;
+	border-radius: 0 0 5px 5px;
+	text-align: right;
+	font-style: italic;
+	z-index: 1;
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+.autocomplete::-webkit-scrollbar {
+	border-radius: 5px;
+}
+
+.autocomplete::-webkit-scrollbar-track {
+	border-radius: 5px;
+}
+
+.autocomplete::-webkit-scrollbar-thumb {
+	border-radius: 5px;
+}
+
+.autocomplete ul {
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+.autocomplete ul li {
+	padding: 5px;
+	height: 20px;
+}
+
+.autocomplete ul li:hover {
+	background: var(--bg-color-2);
+	border-radius: 5px;
+}
+
+.merge-player-name {
+	width: 200px;
+}
+
+.merge-player-name:read-only {
+	text-align: right;
+	font-family: monospace;
 }
 
 /* ADD TOURNAMENT */

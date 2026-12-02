@@ -186,6 +186,36 @@ $(document).ready(function () {
         $("#tournament-wrapper").hide()
         $("#events").hide()
     })
+    $("#merge-players").click(function () {
+        getDBAutocomplete()
+        $("#fullscreen-wrapper").css("display", "flex")
+        $("#merge-player-form").css("display", "flex")
+        $("#interface").css("opacity", "0.25")
+    })
+    $("#merge-player-button").click(function () {
+        let mainPlayer = {
+            name: $("#merge-main-player").attr("name"),
+            slug: $("#merge-main-player").attr("slug")
+        }
+        let mergedPlayer = {
+            name: $("#merge-merged-player").attr("name"),
+            slug: $("#merge-merged-player").attr("slug")
+        }
+        console.log(mainPlayer)
+        if (mainPlayer.slug && mergedPlayer.slug) {
+            $("#fullscreen-wrapper").hide()
+            $("#interface").css("opacity", "1")
+            $("#fullscreen-wrapper>div").hide()
+            window.electron.mergePlayer(mainPlayer.slug, mergedPlayer.slug)
+                .then((resp) => {
+                    if (resp.error) {
+                        $("#in-progress-tasks").append(errorMergedPlayerTask(mainPlayer, mergedPlayer))
+                    } else {
+                        $("#in-progress-tasks").append(completeMergedPlayerTask(mainPlayer, mergedPlayer))
+                    }
+                })
+        }
+    })
     $("#load-startgg-tournament").on("click", function () {
         console.log("Add tournament")
         loadStartggTournament(sanitizeInput($("#tournament-slug").val()))
@@ -232,6 +262,7 @@ $(document).ready(function () {
         window.top.close();
     })
     $("#show-tournaments").click()
+    autocompleteListneners()
 })
 
 function loadStartggTournament(slug) {

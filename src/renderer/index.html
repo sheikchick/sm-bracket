@@ -10,6 +10,7 @@
     <script src="static/js/solid.min.js"></script>
     <script src="static/js/index.js" defer></script>
     <script src="static/js/tasks.js" defer></script>
+    <script src="static/js/autocomplete.js" defer></script>
 </head>
 
 <body>
@@ -94,6 +95,7 @@
             <button class="util" id="add-tournament">Add tournament</button>
             <button class="util" id="export-h2h">Export H2H</button>
             <button class="util" id="calculate-glicko">Calculate Glicko</button>
+            <button class="util" id="merge-players">Merge Players</button>
             <hr class="solid">
             <button class="util" id="settings">Configure</button>
             <button class="util" id="exit">Exit</button>
@@ -163,6 +165,27 @@
                 </div>
             </div>
             <button id="export-h2h-button">Export H2H data</button>
+        </div>
+        <div id="merge-player-form" class="merge-player">
+            <div class="option-wrapper">
+                <div class="autocomplete-wrapper">
+                    <input type="text" id="merge-main-player-input" placeholder="Main player" class="merge-player-name"
+                        onKeyUp="showResults('main', this.value)" />
+                    <div id="main-autocomplete" class="autocomplete"></div>
+                </div>
+                <span>←</span>
+                <div class="autocomplete-wrapper">
+                    <input type="text" id="merge-merged-player-input" placeholder="Merged player"
+                        class="merge-player-name" onKeyUp="showResults('merged', this.value)" />
+                    <div id="merged-autocomplete" class="autocomplete"></div>
+                </div>
+            </div>
+            <div class="option-wrapper">
+                <input type="text" id="merge-main-player" class="merge-player-name" style="background-color: var(--task-complete);" readonly />
+                <span>←</span>
+                <input type="text" id="merge-merged-player" class="merge-player-name" style="background-color: var(--task-error);" readonly />
+            </div>
+            <button id="merge-player-button">Merge players</button>
         </div>
         <div id="config-form" class="config">
 

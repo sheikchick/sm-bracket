@@ -8,6 +8,7 @@
   "scripts": {
     "start": "electron src/main.js",
     "sets": "node src/startggStats.js",
+    "schema": "node src/fetchSchema.js",
     "app:dir": "electron-builder --dir ",
     "package": "electron-builder"
   },
@@ -51,6 +52,7 @@
   },
   "devDependencies": {
     "electron": "^43.4.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "graphql": "^17.1.0"
   }
 }

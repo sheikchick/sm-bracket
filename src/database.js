@@ -97,7 +97,7 @@ exports.addTournament = (tournament) => new Promise((resolve, reject) => {
 
 exports.addPlayer = (player) => new Promise((resolve, reject) => {
     try {
-        player.slug = getSlugAlias(player.slug)
+        player.slug = this.getSlugAlias(player.slug)
         db.prepare(`INSERT INTO Player(slug, name, country, character, rating, ignore) VALUES (?,?,?,?,?,?)`)
             .run(
                 player.slug || "00000000",
@@ -116,7 +116,7 @@ exports.addPlayer = (player) => new Promise((resolve, reject) => {
 
 exports.updatePlayer = (player) => new Promise((resolve, reject) => {
     try {
-        player.slug = getSlugAlias(player.slug)
+        player.slug = this.getSlugAlias(player.slug)
         let dbPlayer = db.prepare(`SELECT * FROM Player WHERE slug = ?`)
             .get(player.slug)
         dbPlayer = { ...dbPlayer, ...player }
@@ -137,7 +137,7 @@ exports.updatePlayer = (player) => new Promise((resolve, reject) => {
 //Faster query for simply updating ratings
 exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
     try {
-        player.slug = getSlugAlias(player.slug)
+        player.slug = this.getSlugAlias(player.slug)
         db.prepare(`UPDATE Player SET Rating = ? WHERE slug = ?`)
             .run(
                 player.rating,
@@ -151,7 +151,7 @@ exports.updatePlayerRating = (player) => new Promise((resolve, reject) => {
 
 const addNameAlias = (player) => {
     try {
-        player.slug = getSlugAlias(player.slug)
+        player.slug = this.getSlugAlias(player.slug)
         db.prepare(`INSERT INTO NameAlias(slug, name) VALUES (?,?)`)
             .run(
                 player.slug,
@@ -164,8 +164,8 @@ const addNameAlias = (player) => {
 
 exports.getSlugAlias = (slug) => {
     try {
-        let mainSlug = db.prepare(`SELECT mainSlug FROM SlugAlias WHERE mappedSlug = ?`).get(slug)
-        return (mainSlug || slug)
+        let row = db.prepare(`SELECT mainSlug FROM SlugAlias WHERE mappedSlug = ?`).get(slug)
+        return (row?.mainSlug || slug)
     } catch (err) {
         return (slug)
     }
@@ -173,6 +173,11 @@ exports.getSlugAlias = (slug) => {
 
 exports.mergePlayer = (mainSlug, mergedSlug, callback) => new Promise((resolve, reject) => {
     try {
+        //Replace existing slug aliases
+        db.prepare(`UPDATE SlugAlias SET mainSlug = ? WHERE mainSlug = ?`).run(
+            mainSlug,
+            mergedSlug
+        )
         //Set up slug alias
         db.prepare(`INSERT INTO SlugAlias(mainSlug, mappedSlug) VALUES (?,?)`).run(
             mainSlug,
@@ -219,15 +224,17 @@ exports.mergePlayer = (mainSlug, mergedSlug, callback) => new Promise((resolve, 
         db.prepare(`DELETE FROM Player WHERE slug = ?`).run(
             mergedSlug
         )
+        resolve(mainSlug)
     } catch (err) {
-        return slug
+        console.error(err)
+        reject(mergedSlug)
     }
 })
 
 exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
     try {
-        match.p1Slug = getSlugAlias(match.p1Slug)
-        match.p2Slug = getSlugAlias(match.p2Slug)
+        match.p1Slug = this.getSlugAlias(match.p1Slug)
+        match.p2Slug = this.getSlugAlias(match.p2Slug)
         db.prepare(`INSERT INTO Match(matchId, tournamentSlug, phase, round, p1Slug, p2Slug, winner, date, ignore) VALUES (?,?,?,?,?,?,?,?,?)`)
             .run(
                 match.matchId,
@@ -250,7 +257,7 @@ exports.addMatch = (match, callback) => new Promise((resolve, reject) => {
 
 exports.addPlacing = (placing, callback) => new Promise((resolve, reject) => {
     try {
-        placing.playerSlug = getSlugAlias(placing.playerSlug)
+        placing.playerSlug = this.getSlugAlias(placing.playerSlug)
         db.prepare(`REPLACE INTO TournamentPlacing(playerSlug, tournamentSlug, placement) VALUES (?,?,?)`)
             .run(
                 placing.playerSlug,
@@ -499,9 +506,9 @@ function getScore(player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INT
             endDate
         )
     for (let match of matches) {
-        if ((match.p1Slug = player.slug && match.winner === 1) || (match.p2Slug = player.slug && match.winner === 2)) {
+        if ((match.p1Slug === player.slug && match.winner === 1) || (match.p2Slug === player.slug && match.winner === 2)) {
             p1Score++
-        } else if ((match.p1Slug = opponent.slug && match.winner === 1) || (match.p2Slug = opponent.slug && match.winner === 2)) {
+        } else if ((match.p1Slug === opponent.slug && match.winner === 1) || (match.p2Slug === opponent.slug && match.winner === 2)) {
             p2Score++
         }
     }

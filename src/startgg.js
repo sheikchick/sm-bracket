@@ -13,7 +13,17 @@ const startggLimiter = new Bottleneck({
 	maxConcurrent: 10 /* needed for consistency */
 })
 
-exports.getTournamentEvents = (tournamentSlug) => new Promise((resolve, reject) => {
+// Sends a raw GraphQL body ({ query, variables }) through the limiter. Resolves with the fetch Response.
+exports.startggFetch = (body) => startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
+	method: 'POST',
+	headers: {
+		'Authorization': 'Bearer ' + global.config.startggApiKey,
+		'Content-Type': 'application/json',
+	},
+	body: JSON.stringify(body),
+}))
+
+exports.getTournamentEvents =(tournamentSlug) => new Promise((resolve, reject) => {
 	if (global.config.startggApiKey) {
 		startggLimiter.schedule(() => fetch('https://api.start.gg/gql/alpha', {
 			method: 'POST',

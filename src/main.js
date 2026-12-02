@@ -116,6 +116,15 @@ ipcMain.handle('deleteTournament', async (invokeEvent, slug) => {
     }
 })
 
+ipcMain.handle('mergePlayer', async (invokeEvent, mainSlug, mergedSlug) => {
+    try {
+        await database.mergePlayer(mainSlug, mergedSlug)
+        return { error: false }
+    } catch (e) {
+        return { error: true }
+    }
+})
+
 //Workers
 
 ipcMain.handle('addTournament', async (invokeEvent, id) => {

@@ -123,6 +123,26 @@ function createCalculateGlickoTask(date) {
             </div>`
 }
 
+function completeMergedPlayerTask(main, merged) {
+    return `<div class="in-progress-task completed" completed="true" id="ip-merge-player-${main.slug}-${merged.slug}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
+                <span class="task-name">Completed Task - Merge Player</span>
+                <span class="task-string">Merged ${merged.name} into ${main.name}</span>
+            </div>`
+}
+
+function errorMergedPlayerTask(main, merged) {
+    return `<div class="in-progress-task error" completed="true" id="ip-merge-player-${main.slug}-${merged.slug}">
+                <div class="in-progress-task-inner">
+                    <span>Click to clear</span>
+                </div>
+                <span class="task-name">Error in Task - Merge Player</span>
+                <span class="task-string">Error merging ${merged.name} into ${main.name}</span>
+            </div>`
+}
+
 function completeCalculateGlickoTask(date) {
     $(`#ip-calculate-glicko-${date}`).attr({ completed: true })
     $(`#ip-calculate-glicko-${date}`).addClass("completed")
