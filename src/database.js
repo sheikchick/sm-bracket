@@ -1,4 +1,7 @@
 const fs = require("node:fs/promises");
+const { createWriteStream } = require("node:fs");
+const { once } = require("node:events");
+const { finished } = require("node:stream/promises");
 const path = require('path');
 
 const logging = require("./logging.js");
@@ -633,74 +636,68 @@ exports.getPlacingsByTournament = (slug) => new Promise((resolve, reject) => {
 /*
     COMPLEX QUERIES
 */
-exports.exportH2H = (startDate, endDate, yBound = 0, xBound = 0) => new Promise((resolve, reject) => {
-    var startTime = Date.now()
-    let csvContent = ",";
-    fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true }).then(() => {
-        //we only care about Rating > 0 as these are players with sets
-        let players = db.prepare(`SELECT * FROM Player WHERE rating > 0 ORDER BY rating`).all()
+exports.exportH2H = async (startDate = 0, endDate = Number.MAX_SAFE_INTEGER, yBound = 0, xBound = 0) => {
+    const startTime = Date.now()
+    await fs.mkdir(path.join(global.rootPath, this.CSVDIRECTORY), { recursive: true })
+
+    //we only care about Rating > 0 as these are players with sets
+    const players = db.prepare(`SELECT slug, name FROM Player WHERE rating > 0 ORDER BY rating DESC`).all()
+    const xPlayers = xBound > 0 ? players.slice(0, xBound) : players
+    const yPlayers = yBound > 0 ? players.slice(0, yBound) : players
+    const wins = getWinCounts(startDate, endDate)
+
+    const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
+    const fileName = `${date}-${global.config.database}.csv`
+    const out = createWriteStream(path.join(global.rootPath, this.CSVDIRECTORY, fileName))
+    //Respect backpressure so the whole matrix is never buffered in memory
+    const write = async (line) => {
+        if (!out.write(line)) await once(out, "drain")
+    }
+
+    try {
         //Identifier rows
-        let xPlayers = xBound > 0 ? players.slice(0, xBound) : players
-        for (let player of xPlayers) {
-            csvContent += `,${player.slug}`;
-        }
-        csvContent += "\r\n,"
-        for (let player of players) {
-            csvContent += `,${player.name.replaceAll(",", "")}`;
-        }
-        csvContent += "\r\n"
+        await write("," + xPlayers.map(p => `,${p.slug}`).join("") + "\r\n")
+        await write("," + xPlayers.map(p => `,${csvName(p)}`).join("") + "\r\n")
         //Player rows
-        let yPlayers = yBound > 0 ? players.slice(0, yBound) : players
-        for (let player of yPlayers) {
-            csvContent += `${player.slug},${player.name.replaceAll(",", "")}`
-            for (let opponent of xPlayers) {
-                let score = getScore(player, opponent, startDate, endDate)
-                csvContent += `,${score}`
-            }
-            csvContent += "\r\n"
+        for (const player of yPlayers) {
+            const cells = xPlayers.map(opponent => player.slug === opponent.slug ?
+                "-" :
+                `${wins.get(`${player.slug}|${opponent.slug}`) || 0} - ${wins.get(`${opponent.slug}|${player.slug}`) || 0}`
+            )
+            await write(`${player.slug},${csvName(player)},${cells.join(",")}\r\n`)
         }
-        const date = new Date().toISOString().split('.')[0].replaceAll(":", "-")
-
-        fs.writeFile(path.join(global.rootPath, this.CSVDIRECTORY, `${date}-${global.config.database}.csv`), csvContent)
-            .then(() => {
-                logging.output("Finished H2H output!")
-                var endTime = Date.now()
-                logging.log(`Export H2H took ${Math.round((endTime - startTime) / 100) / 10} seconds`)
-                resolve(`${date}-${global.config.database}.csv`)
-            })
-            .catch(e => {
-                logging.outputError(e)
-            })
-    })
-        .catch(err => {
-            console.error(err)
-        })
-})
-
-function getScore(player, opponent, startDate = 0, endDate = Number.MAX_SAFE_INTEGER) {
-    if (player.slug === opponent.slug) {
-        return ("-")
+        out.end()
+        await finished(out)
+    } catch (e) {
+        out.destroy()
+        logging.outputError(e)
+        throw e
     }
-    let p1Score = 0
-    let p2Score = 0
-    let matches = db.prepare(`SELECT * FROM Match WHERE ((p1Slug = ? AND p2Slug = ?) OR (p1Slug = ? AND p2Slug = ?)) AND ignore = ? AND (date BETWEEN ? AND ?)`)
-        .all(
-            player.slug,
-            opponent.slug,
-            opponent.slug,
-            player.slug,
-            0,
-            startDate,
-            endDate
-        )
-    for (let match of matches) {
-        if ((match.p1Slug === player.slug && match.winner === 1) || (match.p2Slug === player.slug && match.winner === 2)) {
-            p1Score++
-        } else if ((match.p1Slug === opponent.slug && match.winner === 1) || (match.p2Slug === opponent.slug && match.winner === 2)) {
-            p2Score++
-        }
+
+    logging.output("Finished H2H output!")
+    logging.log(`Export H2H took ${Math.round((Date.now() - startTime) / 100) / 10} seconds`)
+    return fileName
+}
+
+function csvName(player) {
+    return player.name.replaceAll(",", "")
+}
+
+//Set wins in the date range, keyed "winnerSlug|loserSlug", from one pass over Match
+function getWinCounts(startDate, endDate) {
+    const rows = db.prepare(`
+        SELECT
+            CASE winner WHEN 1 THEN p1Slug ELSE p2Slug END AS winnerSlug,
+            CASE winner WHEN 1 THEN p2Slug ELSE p1Slug END AS loserSlug,
+            COUNT(*) AS wins
+        FROM Match
+        WHERE ignore = 0 AND winner IN (1, 2) AND date BETWEEN ? AND ?
+        GROUP BY winnerSlug, loserSlug`).all(startDate, endDate)
+    const wins = new Map()
+    for (const row of rows) {
+        wins.set(`${row.winnerSlug}|${row.loserSlug}`, row.wins)
     }
-    return (`${p1Score} - ${p2Score}`)
+    return wins
 }
 
 
